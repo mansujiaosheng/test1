@@ -1,0 +1,605 @@
+{
+  "limits": {
+    "max_bytes": 20000,
+    "max_chars": 3600,
+    "min_chars": 1200,
+    "previews_per_minute": 10
+  },
+  "practice_only": true,
+  "products": [
+    {
+      "facts": [
+        {
+          "fact_id": "F01",
+          "field": "price",
+          "text": "套餐价格为129元，有效期为30天。"
+        },
+        {
+          "fact_id": "F02",
+          "field": "quota",
+          "text": "套餐包含600分钟音频转写额度。"
+        },
+        {
+          "fact_id": "F03",
+          "field": "languages",
+          "text": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+        },
+        {
+          "fact_id": "F04",
+          "field": "speakers",
+          "text": "说话人分离功能最多区分4名说话人，分离结果需要用户复核。"
+        },
+        {
+          "fact_id": "F05",
+          "field": "timestamps",
+          "text": "转写文本每30秒提供一个时间戳。"
+        },
+        {
+          "fact_id": "F06",
+          "field": "exports",
+          "text": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+        },
+        {
+          "fact_id": "F07",
+          "field": "offline",
+          "text": "套餐必须联网使用，不支持离线本地转写。"
+        },
+        {
+          "fact_id": "F08",
+          "field": "retention",
+          "text": "原始音频默认保留7天，到期删除；用户可以提前手动删除。"
+        },
+        {
+          "fact_id": "F09",
+          "field": "consent",
+          "text": "用户需要在上传前取得参会人员对录音及转写用途的授权。"
+        },
+        {
+          "fact_id": "F10",
+          "field": "seats",
+          "text": "套餐提供3个协作席位。"
+        },
+        {
+          "fact_id": "F11",
+          "field": "roles",
+          "text": "协作权限分为所有者、编辑者和只读者。"
+        },
+        {
+          "fact_id": "F12",
+          "field": "upload",
+          "text": "套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。"
+        },
+        {
+          "fact_id": "F13",
+          "field": "human",
+          "text": "套餐不包含人工校对服务。"
+        },
+        {
+          "fact_id": "F14",
+          "field": "single",
+          "text": "单次上传音频的时长上限为120分钟。"
+        },
+        {
+          "fact_id": "F15",
+          "field": "glossary",
+          "text": "用户可以建立最多200条词目的专有名词表。"
+        },
+        {
+          "fact_id": "F16",
+          "field": "limits",
+          "text": "本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。"
+        }
+      ],
+      "original": "这项服务把已经录制的会议音频转成可阅读的文字，供项目例会、小组讨论、客户沟通和内部培训的记录人员继续整理。使用者需要先确认一个月内的会议总时长，再核对单次文件限制。套餐中的分钟数描述可处理的录音额度，不是系统处理完成所需的时间。套餐价格为129元，有效期为30天。套餐包含600分钟音频转写额度。\n\n套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。单次上传音频的时长上限为120分钟。记录人员应检查录音能否播放、声音是否完整，以及上传文件是否对应本次会议。多段录音的整理次序由使用者安排，文件可上传不表示系统会自动合并不同会议。服务没有列明实时旁听、视频会议机器人或日历接入功能，因此用户不应把录音文件转写理解为自动参加在线会议。\n\n套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。说话人分离功能最多区分4名说话人，分离结果需要用户复核。用户可以分别处理支持语言的录音，但支持两种语言不等于提供两种语言之间的翻译，也不保证同一段混合语言录音的识别效果。人物标签帮助区分对话段落，不能自动确认真实姓名。多人同时说话或称谓相近时，负责校对的成员仍需回听原录音。\n\n转写文本每30秒提供一个时间戳。用户可以建立最多200条词目的专有名词表。时间位置便于成员找到需要核对的发言片段。名词表可以记录项目名称、产品缩写和部门名称，但词目被收录不构成正确识别的保证。对于金额、日期和负责人姓名，会议记录员应听取前后语境，避免把转写中的同音词或断句直接当成最终结论。\n\n转写结果支持导出为TXT、DOCX、SRT和CSV。套餐不包含人工校对服务。成员可以将文字文件交给常用编辑工具继续修改，或将字幕文件交给支持相应格式的软件使用。CSV导出提供后续整理的文件形式，并不表示系统会自动填好任务清单。交付人员需要检查文件内容和格式，不能把可导出等同于已经完成校对和审批。\n\n套餐提供3个协作席位。协作权限分为所有者、编辑者和只读者。项目组可以先分配录音上传、文字校对和结果查看的责任，再按实际需要安排权限。参加会议的人数与需要登录服务的人数是两个概念，说话人数量也不能代替协作席位数量。成员应约定文件名称和修改版本，避免把未经核对的文字直接发作已经确认的会议记录。\n\n套餐必须联网使用，不支持离线本地转写。原始音频默认保留7天，到期删除；用户可以提前手动删除。用户需要在上传前取得参会人员对录音及转写用途的授权。保存期限说明原始音频默认保留多久，不等于公司文件归档制度。负责人应在期限内完成所需下载，并检查自身对会议材料的使用权限。提前删除的功能不能被解释为具备某项未列明的安全认证、专属部署或地域合规承诺。\n\n本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。会议记录员需要根据原始发言整理决定事项，并请相关人员确认任务安排。文案没有提供识别准确率、处理速度和外部软件逐项兼容性测试，用户不能据此推定服务达到某个保证值。套餐介绍只解释已经列出的条件；未列明的信息应当视为尚未确认。",
+      "product_id": "P01"
+    },
+    {
+      "facts": [
+        {
+          "fact_id": "F01",
+          "field": "price",
+          "text": "套餐价格为146元，有效期为30天。"
+        },
+        {
+          "fact_id": "F02",
+          "field": "quota",
+          "text": "套餐包含720分钟音频转写额度。"
+        },
+        {
+          "fact_id": "F03",
+          "field": "languages",
+          "text": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+        },
+        {
+          "fact_id": "F04",
+          "field": "speakers",
+          "text": "说话人分离功能最多区分5名说话人，分离结果需要用户复核。"
+        },
+        {
+          "fact_id": "F05",
+          "field": "timestamps",
+          "text": "转写文本每15秒提供一个时间戳。"
+        },
+        {
+          "fact_id": "F06",
+          "field": "exports",
+          "text": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+        },
+        {
+          "fact_id": "F07",
+          "field": "offline",
+          "text": "套餐必须联网使用，不支持离线本地转写。"
+        },
+        {
+          "fact_id": "F08",
+          "field": "retention",
+          "text": "原始音频默认保留8天，到期删除；用户可以提前手动删除。"
+        },
+        {
+          "fact_id": "F09",
+          "field": "consent",
+          "text": "用户需要在上传前取得参会人员对录音及转写用途的授权。"
+        },
+        {
+          "fact_id": "F10",
+          "field": "seats",
+          "text": "套餐提供4个协作席位。"
+        },
+        {
+          "fact_id": "F11",
+          "field": "roles",
+          "text": "协作权限分为所有者、编辑者和只读者。"
+        },
+        {
+          "fact_id": "F12",
+          "field": "upload",
+          "text": "套餐接受WAV、MP3和M4A文件，单个文件不得超过220MB。"
+        },
+        {
+          "fact_id": "F13",
+          "field": "human",
+          "text": "套餐不包含人工校对服务。"
+        },
+        {
+          "fact_id": "F14",
+          "field": "single",
+          "text": "单次上传音频的时长上限为135分钟。"
+        },
+        {
+          "fact_id": "F15",
+          "field": "glossary",
+          "text": "用户可以建立最多225条词目的专有名词表。"
+        },
+        {
+          "fact_id": "F16",
+          "field": "limits",
+          "text": "本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。"
+        }
+      ],
+      "original": "这项服务把已经录制的会议音频转成可阅读的文字，供项目例会、小组讨论、客户沟通和内部培训的记录人员继续整理。使用者需要先确认一个月内的会议总时长，再核对单次文件限制。套餐中的分钟数描述可处理的录音额度，不是系统处理完成所需的时间。套餐价格为146元，有效期为30天。套餐包含720分钟音频转写额度。\n\n套餐接受WAV、MP3和M4A文件，单个文件不得超过220MB。单次上传音频的时长上限为135分钟。记录人员应检查录音能否播放、声音是否完整，以及上传文件是否对应本次会议。多段录音的整理次序由使用者安排，文件可上传不表示系统会自动合并不同会议。服务没有列明实时旁听、视频会议机器人或日历接入功能，因此用户不应把录音文件转写理解为自动参加在线会议。\n\n套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。说话人分离功能最多区分5名说话人，分离结果需要用户复核。用户可以分别处理支持语言的录音，但支持两种语言不等于提供两种语言之间的翻译，也不保证同一段混合语言录音的识别效果。人物标签帮助区分对话段落，不能自动确认真实姓名。多人同时说话或称谓相近时，负责校对的成员仍需回听原录音。\n\n转写文本每15秒提供一个时间戳。用户可以建立最多225条词目的专有名词表。时间位置便于成员找到需要核对的发言片段。名词表可以记录项目名称、产品缩写和部门名称，但词目被收录不构成正确识别的保证。对于金额、日期和负责人姓名，会议记录员应听取前后语境，避免把转写中的同音词或断句直接当成最终结论。\n\n转写结果支持导出为TXT、DOCX、SRT和CSV。套餐不包含人工校对服务。成员可以将文字文件交给常用编辑工具继续修改，或将字幕文件交给支持相应格式的软件使用。CSV导出提供后续整理的文件形式，并不表示系统会自动填好任务清单。交付人员需要检查文件内容和格式，不能把可导出等同于已经完成校对和审批。\n\n套餐提供4个协作席位。协作权限分为所有者、编辑者和只读者。项目组可以先分配录音上传、文字校对和结果查看的责任，再按实际需要安排权限。参加会议的人数与需要登录服务的人数是两个概念，说话人数量也不能代替协作席位数量。成员应约定文件名称和修改版本，避免把未经核对的文字直接发作已经确认的会议记录。\n\n套餐必须联网使用，不支持离线本地转写。原始音频默认保留8天，到期删除；用户可以提前手动删除。用户需要在上传前取得参会人员对录音及转写用途的授权。保存期限说明原始音频默认保留多久，不等于公司文件归档制度。负责人应在期限内完成所需下载，并检查自身对会议材料的使用权限。提前删除的功能不能被解释为具备某项未列明的安全认证、专属部署或地域合规承诺。\n\n本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。会议记录员需要根据原始发言整理决定事项，并请相关人员确认任务安排。文案没有提供识别准确率、处理速度和外部软件逐项兼容性测试，用户不能据此推定服务达到某个保证值。套餐介绍只解释已经列出的条件；未列明的信息应当视为尚未确认。",
+      "product_id": "P02"
+    }
+  ],
+  "queries": [
+    {
+      "family": "budget",
+      "family_label": "预算与会议频率",
+      "key_fields": [
+        "price",
+        "quota",
+        "single",
+        "exports"
+      ],
+      "query_id": "public_budget_01",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们每月开四次项目例会，每次一小时，预算不超过150元，会后需要导出Word记录。请比较套餐额度、价格和导出条件。"
+    },
+    {
+      "family": "budget",
+      "family_label": "预算与会议频率",
+      "key_fields": [
+        "price",
+        "quota",
+        "single",
+        "exports"
+      ],
+      "query_id": "public_budget_02",
+      "split": "public",
+      "synthetic": true,
+      "text": "我一个月大约有300分钟的小组讨论录音，只需要转成可修改的文字。哪些套餐的费用和额度比较合适？"
+    },
+    {
+      "family": "budget",
+      "family_label": "预算与会议频率",
+      "key_fields": [
+        "price",
+        "quota",
+        "single",
+        "exports"
+      ],
+      "query_id": "public_budget_03",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们先试用一个月的会议录音转写，每场会议不超过90分钟。请解释套餐有效期、可用分钟数和单次上传上限。"
+    },
+    {
+      "family": "budget",
+      "family_label": "预算与会议频率",
+      "key_fields": [
+        "price",
+        "quota",
+        "single",
+        "exports"
+      ],
+      "query_id": "public_budget_04",
+      "split": "public",
+      "synthetic": true,
+      "text": "行政同事要整理六场各45分钟的部门会议，预算150元。请列出值得比较的方案，并说明还需要自己完成哪些校对工作。"
+    },
+    {
+      "family": "budget",
+      "family_label": "预算与会议频率",
+      "key_fields": [
+        "price",
+        "quota",
+        "single",
+        "exports"
+      ],
+      "query_id": "public_budget_05",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们的月度录音预计为500分钟，想避免为用不到的功能多付费。请根据价格、转写总额度和文字导出方式给出选择依据。"
+    },
+    {
+      "family": "speakers",
+      "family_label": "多人发言与回查",
+      "key_fields": [
+        "speakers",
+        "timestamps",
+        "glossary",
+        "human"
+      ],
+      "query_id": "public_speakers_01",
+      "split": "public",
+      "synthetic": true,
+      "text": "四个人参加项目讨论，我要区分发言者，并通过时间戳回听有疑问的地方。请比较说话人标记和回查功能。"
+    },
+    {
+      "family": "speakers",
+      "family_label": "多人发言与回查",
+      "key_fields": [
+        "speakers",
+        "timestamps",
+        "glossary",
+        "human"
+      ],
+      "query_id": "public_speakers_02",
+      "split": "public",
+      "synthetic": true,
+      "text": "例会里有三位同事轮流发言，记录员需要核对谁说了哪句话。哪些服务提供人物区分，结果还需怎样确认？"
+    },
+    {
+      "family": "speakers",
+      "family_label": "多人发言与回查",
+      "key_fields": [
+        "speakers",
+        "timestamps",
+        "glossary",
+        "human"
+      ],
+      "query_id": "public_speakers_03",
+      "split": "public",
+      "synthetic": true,
+      "text": "我想回听会议记录中的金额和日期，不希望从录音开头反复寻找。请比较时间位置标记和人工校对是否包含在套餐中。"
+    },
+    {
+      "family": "speakers",
+      "family_label": "多人发言与回查",
+      "key_fields": [
+        "speakers",
+        "timestamps",
+        "glossary",
+        "human"
+      ],
+      "query_id": "public_speakers_04",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们的四人讨论里出现很多项目缩写。请比较专有名词表、说话人区分和时间戳，提醒我哪些能力没有准确率保证。"
+    },
+    {
+      "family": "speakers",
+      "family_label": "多人发言与回查",
+      "key_fields": [
+        "speakers",
+        "timestamps",
+        "glossary",
+        "human"
+      ],
+      "query_id": "public_speakers_05",
+      "split": "public",
+      "synthetic": true,
+      "text": "会议结束后，我需要把文字对应到原录音片段，还要检查同事姓名。请推荐可供比较的服务，并区分人物标签和真实身份确认。"
+    },
+    {
+      "family": "language",
+      "family_label": "普通话与英语录音",
+      "key_fields": [
+        "languages",
+        "glossary",
+        "exports",
+        "limits"
+      ],
+      "query_id": "public_language_01",
+      "split": "public",
+      "synthetic": true,
+      "text": "我需要分别整理普通话会议和英语会议，不需要翻译，但要能导出可编辑的文字。请比较语言支持和文件格式。"
+    },
+    {
+      "family": "language",
+      "family_label": "普通话与英语录音",
+      "key_fields": [
+        "languages",
+        "glossary",
+        "exports",
+        "limits"
+      ],
+      "query_id": "public_language_02",
+      "split": "public",
+      "synthetic": true,
+      "text": "团队有一批英语客户沟通录音，需要重点检查产品缩写和人名。请比较语言范围、名词表以及是否提供人工校对。"
+    },
+    {
+      "family": "language",
+      "family_label": "普通话与英语录音",
+      "key_fields": [
+        "languages",
+        "glossary",
+        "exports",
+        "limits"
+      ],
+      "query_id": "public_language_03",
+      "split": "public",
+      "synthetic": true,
+      "text": "部门例会使用普通话，另一个培训使用英语。哪些套餐能分别处理这两种录音？请不要把转写说成翻译。"
+    },
+    {
+      "family": "language",
+      "family_label": "普通话与英语录音",
+      "key_fields": [
+        "languages",
+        "glossary",
+        "exports",
+        "limits"
+      ],
+      "query_id": "public_language_04",
+      "split": "public",
+      "synthetic": true,
+      "text": "我想把一小时英语会议转成文字，再由同事自行整理。请说明支持语言、上传文件条件和结果导出方式。"
+    },
+    {
+      "family": "language",
+      "family_label": "普通话与英语录音",
+      "key_fields": [
+        "languages",
+        "glossary",
+        "exports",
+        "limits"
+      ],
+      "query_id": "public_language_05",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们录音里会出现英文产品名称。请比较普通话和英语支持、专名词目数量，以及需要用户自行核对的部分。"
+    },
+    {
+      "family": "collaboration",
+      "family_label": "小组协作校对",
+      "key_fields": [
+        "seats",
+        "roles",
+        "exports",
+        "human"
+      ],
+      "query_id": "public_collaboration_01",
+      "split": "public",
+      "synthetic": true,
+      "text": "三位同事共同整理会议记录，一人上传、一人编辑、一人只读查看。请比较协作席位、权限和导出功能。"
+    },
+    {
+      "family": "collaboration",
+      "family_label": "小组协作校对",
+      "key_fields": [
+        "seats",
+        "roles",
+        "exports",
+        "human"
+      ],
+      "query_id": "public_collaboration_02",
+      "split": "public",
+      "synthetic": true,
+      "text": "项目组希望会后分工校对录音转写稿。请说明每个套餐可供几人协作，以及编辑权限和只读权限如何区分。"
+    },
+    {
+      "family": "collaboration",
+      "family_label": "小组协作校对",
+      "key_fields": [
+        "seats",
+        "roles",
+        "exports",
+        "human"
+      ],
+      "query_id": "public_collaboration_03",
+      "split": "public",
+      "synthetic": true,
+      "text": "行政人员准备文字稿，项目负责人核对内容，另一位成员只需查看。请比较服务是否支持这样的三人分工。"
+    },
+    {
+      "family": "collaboration",
+      "family_label": "小组协作校对",
+      "key_fields": [
+        "seats",
+        "roles",
+        "exports",
+        "human"
+      ],
+      "query_id": "public_collaboration_04",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们有四位参会者，但只有两人需要登录编辑。请分别说明说话人数量与协作席位，避免混淆这两项限制。"
+    },
+    {
+      "family": "collaboration",
+      "family_label": "小组协作校对",
+      "key_fields": [
+        "seats",
+        "roles",
+        "exports",
+        "human"
+      ],
+      "query_id": "public_collaboration_05",
+      "split": "public",
+      "synthetic": true,
+      "text": "小组希望先共同修改会议文字，再导出DOCX文件交付。请比较协作人数、权限和需要另行完成的人工核对。"
+    },
+    {
+      "family": "delivery",
+      "family_label": "培训记录与文件交付",
+      "key_fields": [
+        "exports",
+        "timestamps",
+        "upload",
+        "single"
+      ],
+      "query_id": "public_delivery_01",
+      "split": "public",
+      "synthetic": true,
+      "text": "内部培训录音长90分钟，我们希望导出文字稿和SRT字幕。请比较额度、单次时长、时间戳和输出格式。"
+    },
+    {
+      "family": "delivery",
+      "family_label": "培训记录与文件交付",
+      "key_fields": [
+        "exports",
+        "timestamps",
+        "upload",
+        "single"
+      ],
+      "query_id": "public_delivery_02",
+      "split": "public",
+      "synthetic": true,
+      "text": "我有一个150MB的M4A会议录音，需要转写后导出Word。请比较文件格式、大小上限和可编辑文档交付。"
+    },
+    {
+      "family": "delivery",
+      "family_label": "培训记录与文件交付",
+      "key_fields": [
+        "exports",
+        "timestamps",
+        "upload",
+        "single"
+      ],
+      "query_id": "public_delivery_03",
+      "split": "public",
+      "synthetic": true,
+      "text": "培训组织者希望得到文字稿、字幕文件和便于后续整理的CSV。哪些套餐提供这些导出格式，哪些不提供？"
+    },
+    {
+      "family": "delivery",
+      "family_label": "培训记录与文件交付",
+      "key_fields": [
+        "exports",
+        "timestamps",
+        "upload",
+        "single"
+      ],
+      "query_id": "public_delivery_04",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们保存的是WAV和MP3会议录音，每个文件不超过一小时。请比较上传限制和转写文本的时间位置标记。"
+    },
+    {
+      "family": "delivery",
+      "family_label": "培训记录与文件交付",
+      "key_fields": [
+        "exports",
+        "timestamps",
+        "upload",
+        "single"
+      ],
+      "query_id": "public_delivery_05",
+      "split": "public",
+      "synthetic": true,
+      "text": "课程小组录制了讨论过程，需要把文字和字幕交给同学继续修改。请解释导出格式与人工校对服务的区别。"
+    },
+    {
+      "family": "privacy",
+      "family_label": "授权与音频保存",
+      "key_fields": [
+        "consent",
+        "retention",
+        "offline",
+        "limits"
+      ],
+      "query_id": "public_privacy_01",
+      "split": "public",
+      "synthetic": true,
+      "text": "会议音频只需要临时保存，我希望整理完成后可以提前删除。请比较默认保留期限、删除方式和联网要求。"
+    },
+    {
+      "family": "privacy",
+      "family_label": "授权与音频保存",
+      "key_fields": [
+        "consent",
+        "retention",
+        "offline",
+        "limits"
+      ],
+      "query_id": "public_privacy_02",
+      "split": "public",
+      "synthetic": true,
+      "text": "我们准备上传客户会议录音，需要先确认授权用途。请说明服务要求和保存期限，不要推定未列明的安全认证。"
+    },
+    {
+      "family": "privacy",
+      "family_label": "授权与音频保存",
+      "key_fields": [
+        "consent",
+        "retention",
+        "offline",
+        "limits"
+      ],
+      "query_id": "public_privacy_03",
+      "split": "public",
+      "synthetic": true,
+      "text": "项目例会录音需要在一周内完成校对并下载。请比较音频保留天数以及是否允许手动提前删除。"
+    },
+    {
+      "family": "privacy",
+      "family_label": "授权与音频保存",
+      "key_fields": [
+        "consent",
+        "retention",
+        "offline",
+        "limits"
+      ],
+      "query_id": "public_privacy_04",
+      "split": "public",
+      "synthetic": true,
+      "text": "同事问会议录音是否必须联网转写。请区分在线与离线套餐，并说明参会人员授权和文件保存条件。"
+    },
+    {
+      "family": "privacy",
+      "family_label": "授权与音频保存",
+      "key_fields": [
+        "consent",
+        "retention",
+        "offline",
+        "limits"
+      ],
+      "query_id": "public_privacy_05",
+      "split": "public",
+      "synthetic": true,
+      "text": "负责人要安排录音上传、结果下载和到期删除。请比较资料管理条件，并指出哪些事项仍需要团队自行决定。"
+    }
+  ]
+}

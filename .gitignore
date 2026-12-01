@@ -1,0 +1,43 @@
+# 本地运行产物
+results/
+drafts/generated/
+*.sqlite3
+*.db
+answer.zip
+
+# 令牌：绝对不要提交
+.token
+.env
+
+# 抓包原始流水（结论已整理进 docs/抓包报告.md）
+capture*.json
+capture.log
+geo_index.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 工作区草稿与原始素材（结论已整理进 docs/）
+.workbuddy/
+inbox_zip/
+/geo_capture.py
+/GEO抓包报告.md
+/关键词库.md
+/draft_p01.txt
+/draft_violate.txt
+/draft_violate2.txt
+state/state.json
+
+# 发布用临时文件
+.github-pr-body.md
+*.bundle
+*.patch

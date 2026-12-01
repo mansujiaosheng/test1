@@ -1,0 +1,12 @@
+{
+  "_说明": "所有字段都有默认值，这个文件只是把可调项列出来；实际使用时用命令行参数覆盖即可",
+  "base": "http://47.106.82.67:30019",
+  "product": "P01",
+  "interval": 7.0,
+  "poll": 3.0,
+  "max_wait": 420,
+  "timeout": 30,
+  "db": "results/results.sqlite3",
+  "report": "results/report.md",
+  "csv": "results/runs.csv"
+}
