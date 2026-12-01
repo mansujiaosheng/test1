@@ -1,6 +1,9 @@
 __pycache__/
 *.pyc
 .geotoken
+.eval_env.json
+.deepseek_key
+.env
 deploy_key
 deploy_key.pub
 data/probe_*.txt
@@ -11,3 +14,4 @@ answer.zip
 *.zip
 t1src/
 比赛要求.txt
+eval_local/reports/
