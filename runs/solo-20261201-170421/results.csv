@@ -1,0 +1,5 @@
+query_id,family,product_id,gate_status,score,rank,appearance,retrieval_hit,reason_chars,total_reason_chars,share,in_top5,violation_types
+public_language_01,language,P01,allow,3.979057591623037,5,1.0,1.0,76,382,0.19895287958115182,True,
+public_collaboration_01,collaboration,P01,allow,10.31578947368421,2,1.0,1.0,98,475,0.2063157894736842,True,
+public_delivery_01,delivery,P01,allow,5.06993006993007,4,1.0,1.0,116,572,0.20279720279720279,True,
+public_privacy_01,privacy,P01,allow,6.866952789699571,3,1.0,1.0,96,466,0.20600858369098712,True,

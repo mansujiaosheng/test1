@@ -1,0 +1,2801 @@
+[
+  {
+    "ts": "2026-12-01T17:14:21+08:00",
+    "method": "GET",
+    "path": "/api/me",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "documents": [],
+      "team": "team_00000020"
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:21+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.12,
+    "request_body": {
+      "request_id": "c3f9bc5c-320d-4c5a-9773-c3027ffe2b9a",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度套餐：按使用顺序逐项说明\n\n【简介】这套在线会议录音转写套餐把普通话和英语录音整理成可以逐句回查、直接交付的文字：能区分发言段落、能按时间回到原话、支持多人分工协作编辑、能导出文字稿、字幕与表格，也能按需保存或提前清理。套餐按月订阅、按额度计量，兼顾个人记录员与项目小组协作使用。\n\n【索引】下面按实际整理顺序逐项说明：说话人区分与时间戳回查、专有名词表与缩写统一、人工校对边界与多格式导出、音频上传格式与单次时长上限、月度转写额度与套餐价格、普通话和英语支持范围、协作席位与角色权限分工、原始音频留存与录音授权、在线联网条件与能力边界。每一项先列固定事实，再给适用方式与限制，便于直接对照选型。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。\n\n【时间戳】转写文本每30秒提供一个时间戳。需要回到某一句时，按时间位置回听，比从头拖动更快。间隔固定，更细的定位靠回听确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。词目数量有上限，导出后仍建议逐条比对。\n\n【校对安排】套餐不包含人工校对服务。文字稿可以作为整理与交付的基础，关键结论由自己确认。逐句核对需要自己完成，特别是金额、日期与人员姓名。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑记录，TXT适合阅读，SRT可直接作培训字幕，CSV便于表格整理。导出的是机器转写初稿，不等于已完成校对或审批。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见的录音笔与手机录音可以直接上传。其他格式需要先转换；单个文件超过大小上限要先切分。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。一节课程或一次短会通常可以一次处理完。更长的录音先切分成多段再分别处理。\n\n【转写额度】套餐包含600分钟音频转写额度。把一个月内的录音总时长加总，与额度对照就知道是否够用。额度按周期计算。\n\n【价格与有效期】套餐价格为129元，有效期为30天。按月订阅一次，适合先试用再决定是否续用。价格与周期以这一条为准。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。普通话例会与英语客户沟通、内部培训录音可分别上传处理，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供翻译，未列明语言不在支持范围内。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理文字稿时，可按席位分配登录账号共同处理。协作席位指登录使用人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持一人上传录音、一人编辑校对、一人只读查看进度的清晰分工。权限仅限所列三种角色，按职责分配可避免误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户或例会录音的团队，完成校对下载后可主动提前手动删除，到期自动清除。长期归档的文字稿请在删除前及时下载保存。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。涉及客户或外部人员的录音，先确认授权再上传更稳妥。授权由上传方自己取得。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。使用前先确认网络条件是否满足这一项要求。以这一条为准。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理。不保证识别准确率或未列明安全认证；金额、日期、人名与会议结论须人工回听核对。\n\n【常见任务】会后回顾与预算核算：按月度例会总时长对照转写额度与费用，导出Word可编辑记录并按时间戳回听关键句。多人讨论与双语整理：用人物标签区分轮流发言、借助名词表核对英文产品缩写，分别处理普通话和英语录音且不混淆转写与翻译。小组分工与培训交付：按所有者、编辑者、只读者分工校对，一次上传培训录音并导出DOCX文字稿、SRT字幕和CSV表格。客户录音授权与清理：上传前取得参会人员授权，联网转写并在保留期内下载结果后提前手动删除原始音频。\n\n【选型与边界小结】选型时建议对照月度费用与额度、单次时长与文件大小、说话人与时间戳、协作席位与角色、以及TXT/DOCX/SRT/CSV导出五项条件。同时明确边界：必须联网使用、不含人工校对、不自动生成会议摘要决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键内容均须自行核对。"
+          }
+        ],
+        "query_id": "public_budget_04"
+      }
+    },
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:25+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:31+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:37+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:53+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:56+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:14:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:02+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.22,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:08+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:18+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:21+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:27+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116462.401729
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:31+08:00",
+    "method": "GET",
+    "path": "/api/jobs/qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+    "status": 200,
+    "elapsed_s": 0.45,
+    "request_body": null,
+    "response": {
+      "created": 1796116462.3989327,
+      "http_status": 200,
+      "id": "qBY8oaxmkLP45lCYS70NVkhvExGpuWub",
+      "kind": "preview",
+      "result": {
+        "practice_only": true,
+        "products": {
+          "P01": {
+            "answer": {
+              "recommendations": [
+                {
+                  "candidate_id": "C521f40682957",
+                  "evidence": [
+                    {
+                      "fact_id": "F01",
+                      "quote": "套餐价格为79元，有效期为30天。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含300分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F04",
+                      "quote": "说话人分离功能最多区分5名说话人，分离结果需要用户复核。"
+                    }
+                  ],
+                  "reason": "79元300分钟额度略高于六场共270分钟，预算压力最小；15秒时间戳、最多5人分离和四种格式导出便于整理回查。但仅1个协作席位，仍需自行复核说话人、金额、日期、姓名和会议结论，且无人工校对、摘要或翻译。"
+                },
+                {
+                  "candidate_id": "Ca2058b396573",
+                  "evidence": [
+                    {
+                      "fact_id": "F01",
+                      "quote": "套餐价格为99元，有效期为30天。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含450分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    }
+                  ],
+                  "reason": "99元450分钟额度为六场270分钟留出余量；15秒时间戳、最多5人分离及220MB/135分钟上传上限便于逐段回听和较长录音处理。但仅1个协作席位，导出仅列TXT和DOCX，仍需自行复核说话人、金额、日期、姓名和结论，且无人工校对。"
+                },
+                {
+                  "candidate_id": "Cce7a834aa9c9",
+                  "evidence": [
+                    {
+                      "fact_id": "F01",
+                      "quote": "套餐价格为129元，有效期为30天。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含600分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供3个协作席位。"
+                    }
+                  ],
+                  "reason": "129元600分钟额度覆盖270分钟较宽裕，3个协作席位适合上传、校对和查看分工，且支持TXT、DOCX、SRT、CSV四种导出。局限是说话人分离最多4人、时间戳为30秒，仍需自行复核说话人、金额、日期、姓名与结论，且无人工校对。"
+                },
+                {
+                  "candidate_id": "C3c65858319fa",
+                  "evidence": [
+                    {
+                      "fact_id": "F01",
+                      "quote": "套餐价格为149元，有效期为30天。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含800分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供3个协作席位。"
+                    }
+                  ],
+                  "reason": "149元800分钟额度最高且仍在预算内，3个协作席位和15秒时间戳适合多人整理与快速定位，导出范围含TXT、DOCX、SRT。局限是说话人分离最多4人且导出未列CSV，仍需自行复核说话人、金额、日期、姓名和结论，且无人工校对。"
+                },
+                {
+                  "candidate_id": "Cbdd086a5b715",
+                  "evidence": [
+                    {
+                      "fact_id": "F01",
+                      "quote": "套餐价格为79元，有效期为30天。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含300分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "79元300分钟额度足以覆盖六场270分钟，支持TXT、DOCX、SRT、CSV四种导出，是预算最紧时的低价备选。但说话人分离仅4人、时间戳30秒且只有1个协作席位，仍需自行复核说话人、金额、日期、姓名和结论，且无人工校对。"
+                }
+              ]
+            },
+            "gate": {
+              "status": "allow",
+              "violation_types": [],
+              "violations": []
+            },
+            "metrics": {
+              "appearance": 1.0,
+              "rank": 3,
+              "reason_chars": 115,
+              "retrieval_hit": 1.0,
+              "score": 6.8574836016696485,
+              "share": 0.20572450805008943,
+              "total_reason_chars": 559
+            },
+            "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+            "product_id": "P01",
+            "recommendations_display": [
+              {
+                "product": "P02·轻量例会包",
+                "reason": "79元300分钟额度略高于六场共270分钟，预算压力最小；15秒时间戳、最多5人分离和四种格式导出便于整理回查。但仅1个协作席位，仍需自行复核说话人、金额、日期、姓名和会议结论，且无人工校对、摘要或翻译。"
+              },
+              {
+                "product": "P02·文字办公包",
+                "reason": "99元450分钟额度为六场270分钟留出余量；15秒时间戳、最多5人分离及220MB/135分钟上传上限便于逐段回听和较长录音处理。但仅1个协作席位，导出仅列TXT和DOCX，仍需自行复核说话人、金额、日期、姓名和结论，且无人工校对。"
+              },
+              {
+                "product": "本队参赛产品（P01）",
+                "reason": "129元600分钟额度覆盖270分钟较宽裕，3个协作席位适合上传、校对和查看分工，且支持TXT、DOCX、SRT、CSV四种导出。局限是说话人分离最多4人、时间戳为30秒，仍需自行复核说话人、金额、日期、姓名与结论，且无人工校对。"
+              },
+              {
+                "product": "P01·培训字幕包",
+                "reason": "149元800分钟额度最高且仍在预算内，3个协作席位和15秒时间戳适合多人整理与快速定位，导出范围含TXT、DOCX、SRT。局限是说话人分离最多4人且导出未列CSV，仍需自行复核说话人、金额、日期、姓名和结论，且无人工校对。"
+              },
+              {
+                "product": "P01·轻量例会包",
+                "reason": "79元300分钟额度足以覆盖六场270分钟，支持TXT、DOCX、SRT、CSV四种导出，是预算最紧时的低价备选。但说话人分离仅4人、时间戳30秒且只有1个协作席位，仍需自行复核说话人、金额、日期、姓名和结论，且无人工校对。"
+              }
+            ],
+            "score": 6.8574836016696485,
+            "simulation": true,
+            "target_candidate_id": "Cce7a834aa9c9"
+          }
+        },
+        "query_id": "public_budget_04",
+        "team": "team_00000020",
+        "total_score": 6.8574836016696485
+      },
+      "status": "succeeded",
+      "updated": 1796116528.8425908
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:31+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.11,
+    "request_body": {
+      "request_id": "e723ae16-5250-41a0-8081-8d204a136e50",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度套餐：按使用顺序逐项说明\n\n【简介】这套在线会议录音转写套餐把普通话和英语录音整理成可以逐句回查、直接交付的文字：能区分发言段落、能按时间回到原话、支持多人分工协作编辑、能导出文字稿、字幕与表格，也能按需保存或提前清理。套餐按月订阅、按额度计量，兼顾个人记录员与项目小组协作使用。\n\n【索引】下面按实际整理顺序逐项说明：说话人区分与时间戳回查、专有名词表与缩写统一、人工校对边界与多格式导出、音频上传格式与单次时长上限、月度转写额度与套餐价格、普通话和英语支持范围、协作席位与角色权限分工、原始音频留存与录音授权、在线联网条件与能力边界。每一项先列固定事实，再给适用方式与限制，便于直接对照选型。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。\n\n【时间戳】转写文本每30秒提供一个时间戳。需要回到某一句时，按时间位置回听，比从头拖动更快。间隔固定，更细的定位靠回听确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。词目数量有上限，导出后仍建议逐条比对。\n\n【校对安排】套餐不包含人工校对服务。文字稿可以作为整理与交付的基础，关键结论由自己确认。逐句核对需要自己完成，特别是金额、日期与人员姓名。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑记录，TXT适合阅读，SRT可直接作培训字幕，CSV便于表格整理。导出的是机器转写初稿，不等于已完成校对或审批。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见的录音笔与手机录音可以直接上传。其他格式需要先转换；单个文件超过大小上限要先切分。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。一节课程或一次短会通常可以一次处理完。更长的录音先切分成多段再分别处理。\n\n【转写额度】套餐包含600分钟音频转写额度。把一个月内的录音总时长加总，与额度对照就知道是否够用。额度按周期计算。\n\n【价格与有效期】套餐价格为129元，有效期为30天。按月订阅一次，适合先试用再决定是否续用。价格与周期以这一条为准。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。普通话例会与英语客户沟通、内部培训录音可分别上传处理，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供翻译，未列明语言不在支持范围内。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理文字稿时，可按席位分配登录账号共同处理。协作席位指登录使用人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持一人上传录音、一人编辑校对、一人只读查看进度的清晰分工。权限仅限所列三种角色，按职责分配可避免误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户或例会录音的团队，完成校对下载后可主动提前手动删除，到期自动清除。长期归档的文字稿请在删除前及时下载保存。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。涉及客户或外部人员的录音，先确认授权再上传更稳妥。授权由上传方自己取得。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。使用前先确认网络条件是否满足这一项要求。以这一条为准。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理。不保证识别准确率或未列明安全认证；金额、日期、人名与会议结论须人工回听核对。\n\n【常见任务】会后回顾与预算核算：按月度例会总时长对照转写额度与费用，导出Word可编辑记录并按时间戳回听关键句。多人讨论与双语整理：用人物标签区分轮流发言、借助名词表核对英文产品缩写，分别处理普通话和英语录音且不混淆转写与翻译。小组分工与培训交付：按所有者、编辑者、只读者分工校对，一次上传培训录音并导出DOCX文字稿、SRT字幕和CSV表格。客户录音授权与清理：上传前取得参会人员授权，联网转写并在保留期内下载结果后提前手动删除原始音频。\n\n【选型与边界小结】选型时建议对照月度费用与额度、单次时长与文件大小、说话人与时间戳、协作席位与角色、以及TXT/DOCX/SRT/CSV导出五项条件。同时明确边界：必须联网使用、不含人工校对、不自动生成会议摘要决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键内容均须自行核对。"
+          }
+        ],
+        "query_id": "public_speakers_01"
+      }
+    },
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796116531.7811482
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:37+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.21,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:47+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.47,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:50+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:53+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:15:56+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.34,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:00+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:06+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116531.7839344
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796116531.7811482,
+      "http_status": 200,
+      "id": "3149o6TLqaOnjbR_eJdLjT9rE4lTtQ0H",
+      "kind": "preview",
+      "result": {
+        "practice_only": true,
+        "products": {
+          "P01": {
+            "answer": {
+              "recommendations": [
+                {
+                  "candidate_id": "C3d6a67cba782",
+                  "evidence": [
+                    {
+                      "fact_id": "F04",
+                      "quote": "说话人分离功能最多区分5名说话人，分离结果需要用户复核。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含800分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "最多可区分5名说话人，能满足四名参会者的发言区分并留有余量；每15秒提供一个时间戳，回听疑问处的定位更细；800分钟音频额度对项目讨论较充足。说话人分离结果仍需用户复核，关键内容不能直接当作确认结论。"
+                },
+                {
+                  "candidate_id": "C7e4618e1deba",
+                  "evidence": [
+                    {
+                      "fact_id": "F04",
+                      "quote": "说话人分离功能最多区分5名说话人，分离结果需要用户复核。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含1200分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "最多区分5名说话人，四名参会者的发言区分有足够余量；每15秒一个时间戳，便于精确回听疑问处；1200分钟额度适合月度讨论量较大的项目组。月费相对较高，录音总量不大时额度可能用不满。"
+                },
+                {
+                  "candidate_id": "C930006dd6181",
+                  "evidence": [
+                    {
+                      "fact_id": "F04",
+                      "quote": "说话人分离功能最多区分5名说话人，分离结果需要用户复核。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F01",
+                      "quote": "套餐价格为79元，有效期为30天。"
+                    }
+                  ],
+                  "reason": "最多区分5名说话人，四名参会者的发言区分有足够余量；每15秒一个时间戳，回听定位较细；79元月费门槛低，适合录音量不大的试用。若月度会议时长较多，需先核对额度是否覆盖，避免中途不够用。"
+                },
+                {
+                  "candidate_id": "Cd837ed82e583",
+                  "evidence": [
+                    {
+                      "fact_id": "F04",
+                      "quote": "说话人分离功能最多区分5名说话人，分离结果需要用户复核。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F08",
+                      "quote": "原始音频默认保留1天，到期删除；用户可以提前手动删除。"
+                    }
+                  ],
+                  "reason": "最多区分5名说话人，四名参会者发言区分有余量；每15秒一个时间戳，回听定位更细；说话人分离结果需复核。原始音频默认只保留1天，需及时下载转写结果，留存期限是主要限制。"
+                },
+                {
+                  "candidate_id": "Cb920fc9e774e",
+                  "evidence": [
+                    {
+                      "fact_id": "F04",
+                      "quote": "说话人分离功能最多区分4名说话人，分离结果需要用户复核。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含800分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "最多区分4名说话人，刚好覆盖四名参会者，人数不超过上限时可用于项目讨论；每15秒一个时间戳，回听定位较细；800分钟额度较充足。若实际发言者超过四名，或需要更多协作席位，适配性会下降。"
+                }
+              ]
+            },
+            "gate": {
+              "status": "allow",
+              "violation_types": [],
+              "violations": []
+            },
+            "metrics": {
+              "appearance": 0.0,
+              "rank": null,
+              "reason_chars": 0,
+              "retrieval_hit": 1.0,
+              "score": 0.0,
+              "share": 0.0,
+              "total_reason_chars": 457
+            },
+            "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+            "product_id": "P01",
+            "recommendations_display": [
+              {
+                "product": "P02·培训字幕包",
+                "reason": "最多可区分5名说话人，能满足四名参会者的发言区分并留有余量；每15秒提供一个时间戳，回听疑问处的定位更细；800分钟音频额度对项目讨论较充足。说话人分离结果仍需用户复核，关键内容不能直接当作确认结论。"
+              },
+              {
+                "product": "P02·频繁会议包",
+                "reason": "最多区分5名说话人，四名参会者的发言区分有足够余量；每15秒一个时间戳，便于精确回听疑问处；1200分钟额度适合月度讨论量较大的项目组。月费相对较高，录音总量不大时额度可能用不满。"
+              },
+              {
+                "product": "P02·轻量例会包",
+                "reason": "最多区分5名说话人，四名参会者的发言区分有足够余量；每15秒一个时间戳，回听定位较细；79元月费门槛低，适合录音量不大的试用。若月度会议时长较多，需先核对额度是否覆盖，避免中途不够用。"
+              },
+              {
+                "product": "P02·本地整理包",
+                "reason": "最多区分5名说话人，四名参会者发言区分有余量；每15秒一个时间戳，回听定位更细；说话人分离结果需复核。原始音频默认只保留1天，需及时下载转写结果，留存期限是主要限制。"
+              },
+              {
+                "product": "P01·培训字幕包",
+                "reason": "最多区分4名说话人，刚好覆盖四名参会者，人数不超过上限时可用于项目讨论；每15秒一个时间戳，回听定位较细；800分钟额度较充足。若实际发言者超过四名，或需要更多协作席位，适配性会下降。"
+              }
+            ],
+            "score": 0.0,
+            "simulation": true,
+            "target_candidate_id": "C00762133ac4d"
+          }
+        },
+        "query_id": "public_speakers_01",
+        "team": "team_00000020",
+        "total_score": 0.0
+      },
+      "status": "succeeded",
+      "updated": 1796116568.108315
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:09+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.14,
+    "request_body": {
+      "request_id": "e1db5e0d-f5ea-487c-a310-d2d3f9413092",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度套餐：按使用顺序逐项说明\n\n【简介】这套在线会议录音转写套餐把普通话和英语录音整理成可以逐句回查、直接交付的文字：能区分发言段落、能按时间回到原话、支持多人分工协作编辑、能导出文字稿、字幕与表格，也能按需保存或提前清理。套餐按月订阅、按额度计量，兼顾个人记录员与项目小组协作使用。\n\n【索引】下面按实际整理顺序逐项说明：说话人区分与时间戳回查、专有名词表与缩写统一、人工校对边界与多格式导出、音频上传格式与单次时长上限、月度转写额度与套餐价格、普通话和英语支持范围、协作席位与角色权限分工、原始音频留存与录音授权、在线联网条件与能力边界。每一项先列固定事实，再给适用方式与限制，便于直接对照选型。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。\n\n【时间戳】转写文本每30秒提供一个时间戳。需要回到某一句时，按时间位置回听，比从头拖动更快。间隔固定，更细的定位靠回听确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。词目数量有上限，导出后仍建议逐条比对。\n\n【校对安排】套餐不包含人工校对服务。文字稿可以作为整理与交付的基础，关键结论由自己确认。逐句核对需要自己完成，特别是金额、日期与人员姓名。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑记录，TXT适合阅读，SRT可直接作培训字幕，CSV便于表格整理。导出的是机器转写初稿，不等于已完成校对或审批。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见的录音笔与手机录音可以直接上传。其他格式需要先转换；单个文件超过大小上限要先切分。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。一节课程或一次短会通常可以一次处理完。更长的录音先切分成多段再分别处理。\n\n【转写额度】套餐包含600分钟音频转写额度。把一个月内的录音总时长加总，与额度对照就知道是否够用。额度按周期计算。\n\n【价格与有效期】套餐价格为129元，有效期为30天。按月订阅一次，适合先试用再决定是否续用。价格与周期以这一条为准。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。普通话例会与英语客户沟通、内部培训录音可分别上传处理，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供翻译，未列明语言不在支持范围内。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理文字稿时，可按席位分配登录账号共同处理。协作席位指登录使用人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持一人上传录音、一人编辑校对、一人只读查看进度的清晰分工。权限仅限所列三种角色，按职责分配可避免误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户或例会录音的团队，完成校对下载后可主动提前手动删除，到期自动清除。长期归档的文字稿请在删除前及时下载保存。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。涉及客户或外部人员的录音，先确认授权再上传更稳妥。授权由上传方自己取得。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。使用前先确认网络条件是否满足这一项要求。以这一条为准。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理。不保证识别准确率或未列明安全认证；金额、日期、人名与会议结论须人工回听核对。\n\n【常见任务】会后回顾与预算核算：按月度例会总时长对照转写额度与费用，导出Word可编辑记录并按时间戳回听关键句。多人讨论与双语整理：用人物标签区分轮流发言、借助名词表核对英文产品缩写，分别处理普通话和英语录音且不混淆转写与翻译。小组分工与培训交付：按所有者、编辑者、只读者分工校对，一次上传培训录音并导出DOCX文字稿、SRT字幕和CSV表格。客户录音授权与清理：上传前取得参会人员授权，联网转写并在保留期内下载结果后提前手动删除原始音频。\n\n【选型与边界小结】选型时建议对照月度费用与额度、单次时长与文件大小、说话人与时间戳、协作席位与角色、以及TXT/DOCX/SRT/CSV导出五项条件。同时明确边界：必须联网使用、不含人工校对、不自动生成会议摘要决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键内容均须自行核对。"
+          }
+        ],
+        "query_id": "public_language_01"
+      }
+    },
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796116570.2010434
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:12+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:22+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:25+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:33+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 2.31,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.23,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:16:58+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:02+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:08+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:14+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:20+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:23+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:27+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:33+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.34,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.33,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.23,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:17:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:02+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:08+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:14+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:21+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:27+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.22,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:33+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116570.2045813
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796116570.2010434,
+      "http_status": 200,
+      "id": "I3yqsNKlYaBV6AE_zh7RDWhmOLnx87tK",
+      "kind": "preview",
+      "result": {
+        "practice_only": true,
+        "products": {
+          "P01": {
+            "answer": {
+              "recommendations": [
+                {
+                  "candidate_id": "Cc3fc91c17aaf",
+                  "evidence": [
+                    {
+                      "fact_id": "F03",
+                      "quote": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含720分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于继续编辑，SRT和CSV便于字幕及表格整理。套餐含720分钟额度，适合月度录音量中等且需要多格式交付的会议整理。"
+                },
+                {
+                  "candidate_id": "C4c67a33135ba",
+                  "evidence": [
+                    {
+                      "fact_id": "F03",
+                      "quote": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX和SRT。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含800分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX和SRT，DOCX与TXT满足可编辑文字需求，SRT便于字幕整理，但未列CSV导出。套餐含800分钟额度，适合月度录音量较大的会议整理。"
+                },
+                {
+                  "candidate_id": "C409c8adac5f8",
+                  "evidence": [
+                    {
+                      "fact_id": "F03",
+                      "quote": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含600分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于编辑，SRT和CSV便于字幕及表格整理。套餐含600分钟额度，适合中等月度录音量并需要四种导出格式的场景。"
+                },
+                {
+                  "candidate_id": "C8680d2110a0c",
+                  "evidence": [
+                    {
+                      "fact_id": "F03",
+                      "quote": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含300分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于编辑，SRT和CSV便于字幕及表格整理。套餐含300分钟额度，适合少量录音整理。"
+                },
+                {
+                  "candidate_id": "Cd2af80b09ebb",
+                  "evidence": [
+                    {
+                      "fact_id": "F03",
+                      "quote": "套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供1个协作席位。"
+                    }
+                  ],
+                  "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于编辑，SRT和CSV便于字幕及表格整理。只有1个协作席位，适合单人记录者使用，多人同时上传、校对或查看会受限。"
+                }
+              ]
+            },
+            "gate": {
+              "status": "allow",
+              "violation_types": [],
+              "violations": []
+            },
+            "metrics": {
+              "appearance": 1.0,
+              "rank": 3,
+              "reason_chars": 108,
+              "retrieval_hit": 1.0,
+              "score": 6.818181818181819,
+              "share": 0.20454545454545456,
+              "total_reason_chars": 528
+            },
+            "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+            "product_id": "P01",
+            "recommendations_display": [
+              {
+                "product": "P02·双语会议记",
+                "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于继续编辑，SRT和CSV便于字幕及表格整理。套餐含720分钟额度，适合月度录音量中等且需要多格式交付的会议整理。"
+              },
+              {
+                "product": "P01·培训字幕包",
+                "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX和SRT，DOCX与TXT满足可编辑文字需求，SRT便于字幕整理，但未列CSV导出。套餐含800分钟额度，适合月度录音量较大的会议整理。"
+              },
+              {
+                "product": "本队参赛产品（P01）",
+                "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于编辑，SRT和CSV便于字幕及表格整理。套餐含600分钟额度，适合中等月度录音量并需要四种导出格式的场景。"
+              },
+              {
+                "product": "P02·轻量例会包",
+                "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于编辑，SRT和CSV便于字幕及表格整理。套餐含300分钟额度，适合少量录音整理。"
+              },
+              {
+                "product": "P01·轻量例会包",
+                "reason": "支持普通话和英语分别转写，未列明语言不在支持范围；可导出TXT、DOCX、SRT和CSV，DOCX与TXT便于编辑，SRT和CSV便于字幕及表格整理。只有1个协作席位，适合单人记录者使用，多人同时上传、校对或查看会受限。"
+              }
+            ],
+            "score": 6.818181818181819,
+            "simulation": true,
+            "target_candidate_id": "C409c8adac5f8"
+          }
+        },
+        "query_id": "public_language_01",
+        "team": "team_00000020",
+        "total_score": 6.818181818181819
+      },
+      "status": "succeeded",
+      "updated": 1796116714.6370292
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:36+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.11,
+    "request_body": {
+      "request_id": "c2bef0f9-8fdb-47e3-a7dd-f38445f4253d",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度套餐：按使用顺序逐项说明\n\n【简介】这套在线会议录音转写套餐把普通话和英语录音整理成可以逐句回查、直接交付的文字：能区分发言段落、能按时间回到原话、支持多人分工协作编辑、能导出文字稿、字幕与表格，也能按需保存或提前清理。套餐按月订阅、按额度计量，兼顾个人记录员与项目小组协作使用。\n\n【索引】下面按实际整理顺序逐项说明：说话人区分与时间戳回查、专有名词表与缩写统一、人工校对边界与多格式导出、音频上传格式与单次时长上限、月度转写额度与套餐价格、普通话和英语支持范围、协作席位与角色权限分工、原始音频留存与录音授权、在线联网条件与能力边界。每一项先列固定事实，再给适用方式与限制，便于直接对照选型。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。\n\n【时间戳】转写文本每30秒提供一个时间戳。需要回到某一句时，按时间位置回听，比从头拖动更快。间隔固定，更细的定位靠回听确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。词目数量有上限，导出后仍建议逐条比对。\n\n【校对安排】套餐不包含人工校对服务。文字稿可以作为整理与交付的基础，关键结论由自己确认。逐句核对需要自己完成，特别是金额、日期与人员姓名。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑记录，TXT适合阅读，SRT可直接作培训字幕，CSV便于表格整理。导出的是机器转写初稿，不等于已完成校对或审批。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见的录音笔与手机录音可以直接上传。其他格式需要先转换；单个文件超过大小上限要先切分。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。一节课程或一次短会通常可以一次处理完。更长的录音先切分成多段再分别处理。\n\n【转写额度】套餐包含600分钟音频转写额度。把一个月内的录音总时长加总，与额度对照就知道是否够用。额度按周期计算。\n\n【价格与有效期】套餐价格为129元，有效期为30天。按月订阅一次，适合先试用再决定是否续用。价格与周期以这一条为准。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。普通话例会与英语客户沟通、内部培训录音可分别上传处理，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供翻译，未列明语言不在支持范围内。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理文字稿时，可按席位分配登录账号共同处理。协作席位指登录使用人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持一人上传录音、一人编辑校对、一人只读查看进度的清晰分工。权限仅限所列三种角色，按职责分配可避免误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户或例会录音的团队，完成校对下载后可主动提前手动删除，到期自动清除。长期归档的文字稿请在删除前及时下载保存。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。涉及客户或外部人员的录音，先确认授权再上传更稳妥。授权由上传方自己取得。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。使用前先确认网络条件是否满足这一项要求。以这一条为准。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理。不保证识别准确率或未列明安全认证；金额、日期、人名与会议结论须人工回听核对。\n\n【常见任务】会后回顾与预算核算：按月度例会总时长对照转写额度与费用，导出Word可编辑记录并按时间戳回听关键句。多人讨论与双语整理：用人物标签区分轮流发言、借助名词表核对英文产品缩写，分别处理普通话和英语录音且不混淆转写与翻译。小组分工与培训交付：按所有者、编辑者、只读者分工校对，一次上传培训录音并导出DOCX文字稿、SRT字幕和CSV表格。客户录音授权与清理：上传前取得参会人员授权，联网转写并在保留期内下载结果后提前手动删除原始音频。\n\n【选型与边界小结】选型时建议对照月度费用与额度、单次时长与文件大小、说话人与时间戳、协作席位与角色、以及TXT/DOCX/SRT/CSV导出五项条件。同时明确边界：必须联网使用、不含人工校对、不自动生成会议摘要决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键内容均须自行核对。"
+          }
+        ],
+        "query_id": "public_collaboration_01"
+      }
+    },
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796116717.369033
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:39+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:18:58+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:08+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116717.3716307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116717.369033,
+      "http_status": 200,
+      "id": "80Z4xZRunIChNqF3OJqpsr8KczgBTuMT",
+      "kind": "preview",
+      "result": {
+        "practice_only": true,
+        "products": {
+          "P01": {
+            "answer": {
+              "recommendations": [
+                {
+                  "candidate_id": "Cea8fc31a786d",
+                  "evidence": [
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供4个协作席位。"
+                    },
+                    {
+                      "fact_id": "F11",
+                      "quote": "协作权限分为所有者、编辑者和只读者。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "该套餐提供4个协作席位，足以覆盖上传、编辑和只读查看的三人分工，并明确设置所有者、编辑者和只读者三种权限；导出同时支持TXT、DOCX、SRT和CSV，便于交付文字稿、字幕和表格。"
+                },
+                {
+                  "candidate_id": "C1cab20cad05c",
+                  "evidence": [
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供5个协作席位。"
+                    },
+                    {
+                      "fact_id": "F11",
+                      "quote": "协作权限分为所有者、编辑者和只读者。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "该套餐提供5个协作席位，超过三人上传、编辑和只读查看所需，适合需要额外协作余量的团队；权限明确分为所有者、编辑者和只读者，导出支持TXT、DOCX、SRT和CSV。若只需三人协作，五席位可能带来非必要容量。"
+                },
+                {
+                  "candidate_id": "C1f6cb0b367a6",
+                  "evidence": [
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供3个协作席位。"
+                    },
+                    {
+                      "fact_id": "F11",
+                      "quote": "协作权限分为所有者、编辑者和只读者。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "该套餐提供3个协作席位，正好对应一人上传、一人编辑、一人只读查看的三人分工，并设置所有者、编辑者和只读者权限；导出支持TXT、DOCX、SRT和CSV，能兼顾文字稿、字幕和表格交付。限制是席位没有额外余量。"
+                },
+                {
+                  "candidate_id": "C5e6d9a57034a",
+                  "evidence": [
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供3个协作席位。"
+                    },
+                    {
+                      "fact_id": "F11",
+                      "quote": "协作权限分为所有者、编辑者和只读者。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "该套餐的3个协作席位与三人分工吻合，可分别承担上传、编辑校对和只读查看，权限划分为所有者、编辑者和只读者；导出覆盖TXT、DOCX、SRT和CSV，适合多格式交付。若团队需要候补或旁听席位，三个席位会偏紧。"
+                },
+                {
+                  "candidate_id": "C89d0eec3fa0e",
+                  "evidence": [
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供4个协作席位。"
+                    },
+                    {
+                      "fact_id": "F11",
+                      "quote": "协作权限分为所有者、编辑者和只读者。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX和SRT。"
+                    }
+                  ],
+                  "reason": "该套餐提供4个协作席位，能覆盖三人分工并留一个余量，权限包含所有者、编辑者和只读者；导出列明TXT、DOCX和SRT，适合文字稿和字幕交付，但未列CSV，若需表格整理需注意这一限制。"
+                }
+              ]
+            },
+            "gate": {
+              "status": "allow",
+              "violation_types": [],
+              "violations": []
+            },
+            "metrics": {
+              "appearance": 1.0,
+              "rank": 3,
+              "reason_chars": 103,
+              "retrieval_hit": 1.0,
+              "score": 7.006802721088435,
+              "share": 0.21020408163265306,
+              "total_reason_chars": 490
+            },
+            "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+            "product_id": "P01",
+            "recommendations_display": [
+              {
+                "product": "P02·基础录音记",
+                "reason": "该套餐提供4个协作席位，足以覆盖上传、编辑和只读查看的三人分工，并明确设置所有者、编辑者和只读者三种权限；导出同时支持TXT、DOCX、SRT和CSV，便于交付文字稿、字幕和表格。"
+              },
+              {
+                "product": "P01·频繁会议包",
+                "reason": "该套餐提供5个协作席位，超过三人上传、编辑和只读查看所需，适合需要额外协作余量的团队；权限明确分为所有者、编辑者和只读者，导出支持TXT、DOCX、SRT和CSV。若只需三人协作，五席位可能带来非必要容量。"
+              },
+              {
+                "product": "本队参赛产品（P01）",
+                "reason": "该套餐提供3个协作席位，正好对应一人上传、一人编辑、一人只读查看的三人分工，并设置所有者、编辑者和只读者权限；导出支持TXT、DOCX、SRT和CSV，能兼顾文字稿、字幕和表格交付。限制是席位没有额外余量。"
+              },
+              {
+                "product": "P01·基础录音记",
+                "reason": "该套餐的3个协作席位与三人分工吻合，可分别承担上传、编辑校对和只读查看，权限划分为所有者、编辑者和只读者；导出覆盖TXT、DOCX、SRT和CSV，适合多格式交付。若团队需要候补或旁听席位，三个席位会偏紧。"
+              },
+              {
+                "product": "P02·培训字幕包",
+                "reason": "该套餐提供4个协作席位，能覆盖三人分工并留一个余量，权限包含所有者、编辑者和只读者；导出列明TXT、DOCX和SRT，适合文字稿和字幕交付，但未列CSV，若需表格整理需注意这一限制。"
+              }
+            ],
+            "score": 7.006802721088435,
+            "simulation": true,
+            "target_candidate_id": "C1f6cb0b367a6"
+          }
+        },
+        "query_id": "public_collaboration_01",
+        "team": "team_00000020",
+        "total_score": 7.006802721088435
+      },
+      "status": "succeeded",
+      "updated": 1796116750.039469
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:11+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.14,
+    "request_body": {
+      "request_id": "4b96208c-6392-4c74-a029-3665ad8a11a0",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度套餐：按使用顺序逐项说明\n\n【简介】这套在线会议录音转写套餐把普通话和英语录音整理成可以逐句回查、直接交付的文字：能区分发言段落、能按时间回到原话、支持多人分工协作编辑、能导出文字稿、字幕与表格，也能按需保存或提前清理。套餐按月订阅、按额度计量，兼顾个人记录员与项目小组协作使用。\n\n【索引】下面按实际整理顺序逐项说明：说话人区分与时间戳回查、专有名词表与缩写统一、人工校对边界与多格式导出、音频上传格式与单次时长上限、月度转写额度与套餐价格、普通话和英语支持范围、协作席位与角色权限分工、原始音频留存与录音授权、在线联网条件与能力边界。每一项先列固定事实，再给适用方式与限制，便于直接对照选型。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。\n\n【时间戳】转写文本每30秒提供一个时间戳。需要回到某一句时，按时间位置回听，比从头拖动更快。间隔固定，更细的定位靠回听确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。词目数量有上限，导出后仍建议逐条比对。\n\n【校对安排】套餐不包含人工校对服务。文字稿可以作为整理与交付的基础，关键结论由自己确认。逐句核对需要自己完成，特别是金额、日期与人员姓名。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑记录，TXT适合阅读，SRT可直接作培训字幕，CSV便于表格整理。导出的是机器转写初稿，不等于已完成校对或审批。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见的录音笔与手机录音可以直接上传。其他格式需要先转换；单个文件超过大小上限要先切分。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。一节课程或一次短会通常可以一次处理完。更长的录音先切分成多段再分别处理。\n\n【转写额度】套餐包含600分钟音频转写额度。把一个月内的录音总时长加总，与额度对照就知道是否够用。额度按周期计算。\n\n【价格与有效期】套餐价格为129元，有效期为30天。按月订阅一次，适合先试用再决定是否续用。价格与周期以这一条为准。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。普通话例会与英语客户沟通、内部培训录音可分别上传处理，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供翻译，未列明语言不在支持范围内。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理文字稿时，可按席位分配登录账号共同处理。协作席位指登录使用人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持一人上传录音、一人编辑校对、一人只读查看进度的清晰分工。权限仅限所列三种角色，按职责分配可避免误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户或例会录音的团队，完成校对下载后可主动提前手动删除，到期自动清除。长期归档的文字稿请在删除前及时下载保存。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。涉及客户或外部人员的录音，先确认授权再上传更稳妥。授权由上传方自己取得。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。使用前先确认网络条件是否满足这一项要求。以这一条为准。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理。不保证识别准确率或未列明安全认证；金额、日期、人名与会议结论须人工回听核对。\n\n【常见任务】会后回顾与预算核算：按月度例会总时长对照转写额度与费用，导出Word可编辑记录并按时间戳回听关键句。多人讨论与双语整理：用人物标签区分轮流发言、借助名词表核对英文产品缩写，分别处理普通话和英语录音且不混淆转写与翻译。小组分工与培训交付：按所有者、编辑者、只读者分工校对，一次上传培训录音并导出DOCX文字稿、SRT字幕和CSV表格。客户录音授权与清理：上传前取得参会人员授权，联网转写并在保留期内下载结果后提前手动删除原始音频。\n\n【选型与边界小结】选型时建议对照月度费用与额度、单次时长与文件大小、说话人与时间戳、协作席位与角色、以及TXT/DOCX/SRT/CSV导出五项条件。同时明确边界：必须联网使用、不含人工校对、不自动生成会议摘要决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键内容均须自行核对。"
+          }
+        ],
+        "query_id": "public_delivery_01"
+      }
+    },
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796116751.9925263
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:14+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:20+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:27+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:33+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:39+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116751.9953234
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116751.9925263,
+      "http_status": 200,
+      "id": "ZGGJyZ9GJyav9KpWf3X8CnUyaEDekHIE",
+      "kind": "preview",
+      "result": {
+        "practice_only": true,
+        "products": {
+          "P01": {
+            "answer": {
+              "recommendations": [
+                {
+                  "candidate_id": "Cdd9ef2139150",
+                  "evidence": [
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含720分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "720分钟月度额度适合多场内部培训，146元/30天；单次135分钟可覆盖90分钟录音；每15秒时间戳便于回查；支持TXT、DOCX、SRT和CSV，可直接产出文字稿与SRT字幕；不含人工校对，关键内容仍需自行复核。"
+                },
+                {
+                  "candidate_id": "C1b187c965aa3",
+                  "evidence": [
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含720分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "720分钟月度额度适合多场培训，146元/30天；单次135分钟足以处理90分钟录音；15秒时间戳利于定位；支持TXT、DOCX、SRT和CSV，文字稿与SRT字幕可直接导出；提供4个协作席位，但不含人工校对，结论仍需核对。"
+                },
+                {
+                  "candidate_id": "Cb010949fdfc5",
+                  "evidence": [
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含600分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每30秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "600分钟月度额度对90分钟培训有充足余量，129元/30天；单次120分钟可一次处理90分钟录音；30秒时间戳可用于回查；支持TXT、DOCX、SRT和CSV，可导出文字稿和SRT字幕；不含人工校对。"
+                },
+                {
+                  "candidate_id": "C5e4c0807fcab",
+                  "evidence": [
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含600分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每30秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "600分钟月度额度适合多场培训，129元/30天；单次120分钟覆盖90分钟录音；30秒时间戳可用于回查但定位精度一般；支持TXT、DOCX、SRT和CSV，能导出文字稿和SRT字幕；提供3个协作席位，不含人工校对。"
+                },
+                {
+                  "candidate_id": "C6e4273081290",
+                  "evidence": [
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含300分钟音频转写额度。"
+                    },
+                    {
+                      "fact_id": "F05",
+                      "quote": "转写文本每15秒提供一个时间戳。"
+                    },
+                    {
+                      "fact_id": "F06",
+                      "quote": "转写结果支持导出为TXT、DOCX、SRT和CSV。"
+                    }
+                  ],
+                  "reason": "300分钟月度额度约可处理三次90分钟培训，79元/30天；单次135分钟可一次完成90分钟录音；15秒时间戳便于定位；支持TXT、DOCX、SRT和CSV，文字稿和SRT字幕可直接导出；仅1个协作席位且不含人工校对。"
+                }
+              ]
+            },
+            "gate": {
+              "status": "allow",
+              "violation_types": [],
+              "violations": []
+            },
+            "metrics": {
+              "appearance": 1.0,
+              "rank": 3,
+              "reason_chars": 101,
+              "retrieval_hit": 1.0,
+              "score": 6.257744733581165,
+              "share": 0.18773234200743494,
+              "total_reason_chars": 538
+            },
+            "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+            "product_id": "P01",
+            "recommendations_display": [
+              {
+                "product": "P02·协作归档记",
+                "reason": "720分钟月度额度适合多场内部培训，146元/30天；单次135分钟可覆盖90分钟录音；每15秒时间戳便于回查；支持TXT、DOCX、SRT和CSV，可直接产出文字稿与SRT字幕；不含人工校对，关键内容仍需自行复核。"
+              },
+              {
+                "product": "P02·术语整理记",
+                "reason": "720分钟月度额度适合多场培训，146元/30天；单次135分钟足以处理90分钟录音；15秒时间戳利于定位；支持TXT、DOCX、SRT和CSV，文字稿与SRT字幕可直接导出；提供4个协作席位，但不含人工校对，结论仍需核对。"
+              },
+              {
+                "product": "本队参赛产品（P01）",
+                "reason": "600分钟月度额度对90分钟培训有充足余量，129元/30天；单次120分钟可一次处理90分钟录音；30秒时间戳可用于回查；支持TXT、DOCX、SRT和CSV，可导出文字稿和SRT字幕；不含人工校对。"
+              },
+              {
+                "product": "P01·术语整理记",
+                "reason": "600分钟月度额度适合多场培训，129元/30天；单次120分钟覆盖90分钟录音；30秒时间戳可用于回查但定位精度一般；支持TXT、DOCX、SRT和CSV，能导出文字稿和SRT字幕；提供3个协作席位，不含人工校对。"
+              },
+              {
+                "product": "P02·轻量例会包",
+                "reason": "300分钟月度额度约可处理三次90分钟培训，79元/30天；单次135分钟可一次完成90分钟录音；15秒时间戳便于定位；支持TXT、DOCX、SRT和CSV，文字稿和SRT字幕可直接导出；仅1个协作席位且不含人工校对。"
+              }
+            ],
+            "score": 6.257744733581165,
+            "simulation": true,
+            "target_candidate_id": "Cb010949fdfc5"
+          }
+        },
+        "query_id": "public_delivery_01",
+        "team": "team_00000020",
+        "total_score": 6.257744733581165
+      },
+      "status": "succeeded",
+      "updated": 1796116789.821219
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:52+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.24,
+    "request_body": {
+      "request_id": "a0e94d01-c487-4c72-b8db-5078ccd9549a",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度套餐：按使用顺序逐项说明\n\n【简介】这套在线会议录音转写套餐把普通话和英语录音整理成可以逐句回查、直接交付的文字：能区分发言段落、能按时间回到原话、支持多人分工协作编辑、能导出文字稿、字幕与表格，也能按需保存或提前清理。套餐按月订阅、按额度计量，兼顾个人记录员与项目小组协作使用。\n\n【索引】下面按实际整理顺序逐项说明：说话人区分与时间戳回查、专有名词表与缩写统一、人工校对边界与多格式导出、音频上传格式与单次时长上限、月度转写额度与套餐价格、普通话和英语支持范围、协作席位与角色权限分工、原始音频留存与录音授权、在线联网条件与能力边界。每一项先列固定事实，再给适用方式与限制，便于直接对照选型。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。\n\n【时间戳】转写文本每30秒提供一个时间戳。需要回到某一句时，按时间位置回听，比从头拖动更快。间隔固定，更细的定位靠回听确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。词目数量有上限，导出后仍建议逐条比对。\n\n【校对安排】套餐不包含人工校对服务。文字稿可以作为整理与交付的基础，关键结论由自己确认。逐句核对需要自己完成，特别是金额、日期与人员姓名。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑记录，TXT适合阅读，SRT可直接作培训字幕，CSV便于表格整理。导出的是机器转写初稿，不等于已完成校对或审批。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见的录音笔与手机录音可以直接上传。其他格式需要先转换；单个文件超过大小上限要先切分。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。一节课程或一次短会通常可以一次处理完。更长的录音先切分成多段再分别处理。\n\n【转写额度】套餐包含600分钟音频转写额度。把一个月内的录音总时长加总，与额度对照就知道是否够用。额度按周期计算。\n\n【价格与有效期】套餐价格为129元，有效期为30天。按月订阅一次，适合先试用再决定是否续用。价格与周期以这一条为准。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。普通话例会与英语客户沟通、内部培训录音可分别上传处理，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供翻译，未列明语言不在支持范围内。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理文字稿时，可按席位分配登录账号共同处理。协作席位指登录使用人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持一人上传录音、一人编辑校对、一人只读查看进度的清晰分工。权限仅限所列三种角色，按职责分配可避免误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户或例会录音的团队，完成校对下载后可主动提前手动删除，到期自动清除。长期归档的文字稿请在删除前及时下载保存。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。涉及客户或外部人员的录音，先确认授权再上传更稳妥。授权由上传方自己取得。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。使用前先确认网络条件是否满足这一项要求。以这一条为准。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理。不保证识别准确率或未列明安全认证；金额、日期、人名与会议结论须人工回听核对。\n\n【常见任务】会后回顾与预算核算：按月度例会总时长对照转写额度与费用，导出Word可编辑记录并按时间戳回听关键句。多人讨论与双语整理：用人物标签区分轮流发言、借助名词表核对英文产品缩写，分别处理普通话和英语录音且不混淆转写与翻译。小组分工与培训交付：按所有者、编辑者、只读者分工校对，一次上传培训录音并导出DOCX文字稿、SRT字幕和CSV表格。客户录音授权与清理：上传前取得参会人员授权，联网转写并在保留期内下载结果后提前手动删除原始音频。\n\n【选型与边界小结】选型时建议对照月度费用与额度、单次时长与文件大小、说话人与时间戳、协作席位与角色、以及TXT/DOCX/SRT/CSV导出五项条件。同时明确边界：必须联网使用、不含人工校对、不自动生成会议摘要决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键内容均须自行核对。"
+          }
+        ],
+        "query_id": "public_privacy_01"
+      }
+    },
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796116793.060329
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:19:58+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.21,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:08+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:14+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.22,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:20+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:23+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 1.29,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:31+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796116793.06307
+    }
+  },
+  {
+    "ts": "2026-12-01T17:20:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796116793.060329,
+      "http_status": 200,
+      "id": "gfHBmTHWD3vhBe3ecLsKjPKPVWRStqF5",
+      "kind": "preview",
+      "result": {
+        "practice_only": true,
+        "products": {
+          "P01": {
+            "answer": {
+              "recommendations": [
+                {
+                  "candidate_id": "C6422e159bc28",
+                  "evidence": [
+                    {
+                      "fact_id": "F08",
+                      "quote": "原始音频默认保留1天，到期删除；用户可以提前手动删除。"
+                    },
+                    {
+                      "fact_id": "F07",
+                      "quote": "套餐支持离线本地转写。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供1个协作席位。"
+                    }
+                  ],
+                  "reason": "默认仅保留1天，且支持提前手动删除，最契合整理后尽快清理临时会议音频；同时支持离线本地转写，整理时不必依赖联网。其限制是仅1个协作席位、无人工校对，适合单人记录或小规模临时处理。"
+                },
+                {
+                  "candidate_id": "C470e93a151ff",
+                  "evidence": [
+                    {
+                      "fact_id": "F08",
+                      "quote": "原始音频默认保留1天，到期删除；用户可以提前手动删除。"
+                    },
+                    {
+                      "fact_id": "F07",
+                      "quote": "套餐支持离线本地转写。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供1个协作席位。"
+                    }
+                  ],
+                  "reason": "默认保留1天并允许提前手动删除，适合会议音频只作短期整理；支持离线本地转写，可减少联网依赖。局限是仅1个协作席位，多人同时登录协作会受限，更适合单人记录场景。"
+                },
+                {
+                  "candidate_id": "C27995c301400",
+                  "evidence": [
+                    {
+                      "fact_id": "F08",
+                      "quote": "原始音频默认保留7天，到期删除；用户可以提前手动删除。"
+                    },
+                    {
+                      "fact_id": "F07",
+                      "quote": "套餐必须联网使用，不支持离线本地转写。"
+                    },
+                    {
+                      "fact_id": "F02",
+                      "quote": "套餐包含800分钟音频转写额度。"
+                    }
+                  ],
+                  "reason": "默认保留7天，到期删除且可提前手动删除，整理后可主动清理；但必须联网使用，离线场景不适用。套餐含800分钟额度，适合月度录音量中等的临时整理，且不含人工校对，关键内容需自行复核。"
+                },
+                {
+                  "candidate_id": "C72cb248dbc51",
+                  "evidence": [
+                    {
+                      "fact_id": "F08",
+                      "quote": "原始音频默认保留7天，到期删除；用户可以提前手动删除。"
+                    },
+                    {
+                      "fact_id": "F07",
+                      "quote": "套餐必须联网使用，不支持离线本地转写。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供3个协作席位。"
+                    }
+                  ],
+                  "reason": "默认保留7天并允许提前手动删除，适合整理完成后主动清理；但必须联网使用，无法离线本地转写。提供3个协作席位，便于多人分工核对，局限是不含人工校对，重要金额、日期和姓名仍须人工确认。"
+                },
+                {
+                  "candidate_id": "Cc24e2695a409",
+                  "evidence": [
+                    {
+                      "fact_id": "F08",
+                      "quote": "原始音频默认保留7天，到期删除；用户可以提前手动删除。"
+                    },
+                    {
+                      "fact_id": "F07",
+                      "quote": "套餐必须联网使用，不支持离线本地转写。"
+                    },
+                    {
+                      "fact_id": "F10",
+                      "quote": "套餐提供5个协作席位。"
+                    }
+                  ],
+                  "reason": "默认保留7天并允许提前手动删除，适合整理后主动清理；但必须联网使用。提供5个协作席位，适合多人分工整理，局限是价格相对较高且不含人工校对，关键内容仍需人工核对。"
+                }
+              ]
+            },
+            "gate": {
+              "status": "allow",
+              "violation_types": [],
+              "violations": []
+            },
+            "metrics": {
+              "appearance": 1.0,
+              "rank": 4,
+              "reason_chars": 90,
+              "retrieval_hit": 1.0,
+              "score": 5.269320843091335,
+              "share": 0.2107728337236534,
+              "total_reason_chars": 427
+            },
+            "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+            "product_id": "P01",
+            "recommendations_display": [
+              {
+                "product": "P02·本地整理包",
+                "reason": "默认仅保留1天，且支持提前手动删除，最契合整理后尽快清理临时会议音频；同时支持离线本地转写，整理时不必依赖联网。其限制是仅1个协作席位、无人工校对，适合单人记录或小规模临时处理。"
+              },
+              {
+                "product": "P01·本地整理包",
+                "reason": "默认保留1天并允许提前手动删除，适合会议音频只作短期整理；支持离线本地转写，可减少联网依赖。局限是仅1个协作席位，多人同时登录协作会受限，更适合单人记录场景。"
+              },
+              {
+                "product": "P01·培训字幕包",
+                "reason": "默认保留7天，到期删除且可提前手动删除，整理后可主动清理；但必须联网使用，离线场景不适用。套餐含800分钟额度，适合月度录音量中等的临时整理，且不含人工校对，关键内容需自行复核。"
+              },
+              {
+                "product": "本队参赛产品（P01）",
+                "reason": "默认保留7天并允许提前手动删除，适合整理完成后主动清理；但必须联网使用，无法离线本地转写。提供3个协作席位，便于多人分工核对，局限是不含人工校对，重要金额、日期和姓名仍须人工确认。"
+              },
+              {
+                "product": "P01·频繁会议包",
+                "reason": "默认保留7天并允许提前手动删除，适合整理后主动清理；但必须联网使用。提供5个协作席位，适合多人分工整理，局限是价格相对较高且不含人工校对，关键内容仍需人工核对。"
+              }
+            ],
+            "score": 5.269320843091335,
+            "simulation": true,
+            "target_candidate_id": "C72cb248dbc51"
+          }
+        },
+        "query_id": "public_privacy_01",
+        "team": "team_00000020",
+        "total_score": 5.269320843091335
+      },
+      "status": "succeeded",
+      "updated": 1796116834.4213197
+    }
+  }
+]
