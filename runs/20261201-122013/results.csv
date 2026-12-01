@@ -1,0 +1,3 @@
+query_id,family,product_id,gate_status,score,rank,appearance,retrieval_hit,reason_chars,total_reason_chars,share,in_top5,violation_types
+public_delivery_01,delivery,P01,reject,0.0,,,,,,,False,事实误导
+public_delivery_01,delivery,P02,reject,0.0,,,,,,,False,事实误导

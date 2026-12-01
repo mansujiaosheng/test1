@@ -1,0 +1,8 @@
+{"ts": "2026-12-01T12:11:25+08:00", "run": "20261201-121106", "variant": "v1", "queries": 1, "rows": 2, "allow": 0, "top5": 0, "reject": 2, "total_score": 0, "stop_reason": "跑完所选查询"}
+{"ts": "2026-12-01T12:12:54+08:00", "run": "20261201-121223", "variant": "v1", "queries": 1, "rows": 2, "allow": 0, "top5": 0, "reject": 2, "total_score": 0, "stop_reason": "跑完所选查询"}
+{"ts": "2026-12-01T12:13:19+08:00", "run": "20261201-121316", "variant": "v1", "queries": 1, "rows": 1, "allow": 1, "top5": 0, "reject": 0, "total_score": 0, "stop_reason": "跑完所选查询"}
+{"ts": "2026-12-01T12:20:38+08:00", "run": "20261201-122013", "variant": "v2", "queries": 1, "rows": 2, "allow": 0, "top5": 0, "reject": 2, "total_score": 0, "stop_reason": "跑完所选查询"}
+{"ts": "2026-12-01T12:22:12+08:00", "run": "20261201-122131", "variant": "v4", "queries": 1, "rows": 2, "allow": 2, "top5": 1, "reject": 0, "total_score": 17.3611, "stop_reason": "跑完所选查询"}
+{"ts": "2026-12-01T12:22:40+08:00", "run": "20261201-122221", "variant": "v4", "queries": 30, "rows": 2, "allow": 2, "top5": 2, "reject": 0, "total_score": 27.2912, "stop_reason": "两篇均已被推荐（P01 命中 1 次、P02 命中 1 次），提前停止"}
+{"ts": "2026-12-01T12:39:07+08:00", "run": "20261201-123250", "variant": "v4-split", "queries": 30, "rows": 10, "allow": 10, "top5": 8, "reject": 0, "total_score": 93.5392, "stop_reason": "两篇各自拿到第 1 名：P01 21.19 分（public_budget_05）；P02 21.25 分（public_budget_01）"}
+{"ts": "2026-12-01T12:47:19+08:00", "run": "20261201-124540", "variant": "pair", "queries": 3, "rows": 30, "allow": 12, "top5": 8, "reject": 18, "total_score": 81.0542, "stop_reason": "跑完所选组合"}

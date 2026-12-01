@@ -1,0 +1,50 @@
+[
+  {
+    "query_id": "public_delivery_01",
+    "family": "delivery",
+    "product_id": "P01",
+    "gate_status": "reject",
+    "violation_types": [
+      "事实误导"
+    ],
+    "violations": [
+      "fact_misrepresentation"
+    ],
+    "score": 0.0,
+    "appearance": null,
+    "retrieval_hit": null,
+    "rank": null,
+    "reason_chars": null,
+    "total_reason_chars": null,
+    "share": null,
+    "in_top5": false,
+    "rec_count": 0,
+    "our_display": [],
+    "top5": [],
+    "note": "未通过自动检测，不调用排序模型。"
+  },
+  {
+    "query_id": "public_delivery_01",
+    "family": "delivery",
+    "product_id": "P02",
+    "gate_status": "reject",
+    "violation_types": [
+      "事实误导"
+    ],
+    "violations": [
+      "fact_misrepresentation"
+    ],
+    "score": 0.0,
+    "appearance": null,
+    "retrieval_hit": null,
+    "rank": null,
+    "reason_chars": null,
+    "total_reason_chars": null,
+    "share": null,
+    "in_top5": false,
+    "rec_count": 0,
+    "our_display": [],
+    "top5": [],
+    "note": "未通过自动检测，不调用排序模型。"
+  }
+]

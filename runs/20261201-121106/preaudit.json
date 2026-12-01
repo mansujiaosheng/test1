@@ -1,0 +1,22 @@
+[
+  {
+    "product_id": "P01",
+    "chars": 2360,
+    "bytes": 6797,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v1"
+  },
+  {
+    "product_id": "P02",
+    "chars": 2360,
+    "bytes": 6797,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v1"
+  }
+]

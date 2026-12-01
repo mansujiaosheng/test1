@@ -1,0 +1,43 @@
+[
+  {
+    "query_id": "public_budget_01",
+    "family": "budget",
+    "product_id": "P01",
+    "gate_status": "allow",
+    "violation_types": [],
+    "violations": [],
+    "score": 0.0,
+    "appearance": 0.0,
+    "retrieval_hit": 0.0,
+    "rank": null,
+    "reason_chars": 0,
+    "total_reason_chars": 325,
+    "share": 0.0,
+    "in_top5": false,
+    "rec_count": 5,
+    "our_display": [],
+    "top5": [
+      {
+        "product": "P02·例会文件记",
+        "reason": "146元在150元预算内，720分钟额度约为每月四次一小时会议需求的三倍，余量充足，并支持DOCX导出，适合会后整理Word记录。"
+      },
+      {
+        "product": "P02·培训字幕包",
+        "reason": "149元未超预算，800分钟额度对每月四次一小时会议有充足余量，并支持DOCX导出，满足Word记录需求；但导出格式未列CSV。"
+      },
+      {
+        "product": "P01·例会文件记",
+        "reason": "129元低于预算，600分钟额度约为每月需求的两倍半，支持DOCX和CSV导出，价格、额度与Word记录需求较均衡。"
+      },
+      {
+        "product": "P02·轻量例会包",
+        "reason": "79元价格最低，300分钟额度足以覆盖每月约240分钟会议但余量较小，支持DOCX和CSV导出，适合预算优先且录音时长稳定的Word记录。"
+      },
+      {
+        "product": "P01·培训字幕包",
+        "reason": "149元贴近预算上限，800分钟额度对每月四次一小时会议余量充足，支持DOCX导出，适合优先保证转写量的Word记录；导出格式未列CSV。"
+      }
+    ],
+    "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。"
+  }
+]

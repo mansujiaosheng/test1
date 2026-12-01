@@ -1,0 +1,62 @@
+[
+  {
+    "product_id": "P01",
+    "chars": 1301,
+    "bytes": 3846,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v4"
+  },
+  {
+    "product_id": "P01",
+    "chars": 1256,
+    "bytes": 3707,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v5"
+  },
+  {
+    "product_id": "P01",
+    "chars": 1201,
+    "bytes": 3501,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v6"
+  },
+  {
+    "product_id": "P02",
+    "chars": 1301,
+    "bytes": 3846,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v4"
+  },
+  {
+    "product_id": "P02",
+    "chars": 1256,
+    "bytes": 3707,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v5"
+  },
+  {
+    "product_id": "P02",
+    "chars": 1201,
+    "bytes": 3501,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v6"
+  }
+]

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.geotoken
+deploy_key
+deploy_key.pub
+data/probe_*.txt
+data/u*.txt
+data/me.json
+data/probe_*.txt
+data/u*.txt
