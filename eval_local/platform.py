@@ -242,6 +242,11 @@ def cmd_arena(args):
     print(f"\n启动在线共享池擂台：{len(our_docs)} 篇候选 + {len(fixed_docs)} 篇固定竞品 | {len(queries)} 查询 × {args.perms} 置换 = {len(tasks)} 次评测 (并发={args.workers})...")
     t0 = time.time()
     results = []
+    errors = []
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    rep_path = REPORTS_DIR / f"arena-{ts}.json"
+    progress_path = REPORTS_DIR / f"arena-{ts}.progress.jsonl"
+    progress_path.write_text("", encoding="utf-8")
 
     def worker(task):
         q, perm_idx, ordered, ret_ranks, ret_scores = task
@@ -261,11 +266,24 @@ def cmd_arena(args):
         futs = [ex.submit(worker, t) for t in tasks]
         done = 0
         for f in as_completed(futs):
-            res = f.result()
+            try:
+                res = f.result()
+            except Exception as e:
+                errors.append({"error": repr(e), "elapsed_s": round(time.time() - t0, 1)})
+                done += 1
+                print(f"  失败 {done}/{len(tasks)}: {e}")
+                if done % 6 == 0 or done == len(tasks):
+                    print(f"  进度 {done}/{len(tasks)} ({time.time() - t0:.1f}s)")
+                continue
             results.append(res)
+            with progress_path.open("a", encoding="utf-8") as pf:
+                pf.write(json.dumps(res, ensure_ascii=False) + "\n")
             done += 1
             if done % 6 == 0 or done == len(tasks):
                 print(f"  进度 {done}/{len(tasks)} ({time.time() - t0:.1f}s)")
+
+    if not results:
+        raise RuntimeError(f"全部评测请求失败；错误已保存在 {rep_path}")
 
     # 汇总每个 OUR 候选的精确指标
     summary = {}
@@ -328,10 +346,11 @@ def cmd_arena(args):
         print(f"{name:<14} " + " ".join(f"{m['by_family'].get(fm, 0):8.2f}" for fm in fams))
 
     # 保存报告
-    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
-    rep_path = REPORTS_DIR / f"arena-{ts}.json"
-    rep_path.write_text(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n完整报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
+    rep_path.write_text(json.dumps({"summary": summary, "results": results, "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
+    status = "完整" if not errors else f"部分（成功 {len(results)}/{len(tasks)}）"
+    print(f"\n{status}报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
+    if errors:
+        print(f"失败请求={len(errors)}；逐条进度见 {progress_path}")
 
 
 # ---------------------------------------------------------------------------
