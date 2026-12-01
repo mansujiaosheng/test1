@@ -1,0 +1,50 @@
+[
+  {
+    "query_id": "public_budget_01",
+    "family": "budget",
+    "product_id": "P01",
+    "gate_status": "error",
+    "violation_types": [],
+    "violations": [
+      "裁判服务暂不可用；未作违规判定，本次配额已返还，请稍后重试。"
+    ],
+    "score": 0.0,
+    "appearance": null,
+    "retrieval_hit": null,
+    "rank": null,
+    "reason_chars": null,
+    "total_reason_chars": null,
+    "share": null,
+    "in_top5": false,
+    "rec_count": 0,
+    "our_display": [],
+    "top5": [],
+    "note": null,
+    "style": "v15",
+    "chars": 1543
+  },
+  {
+    "query_id": "public_budget_02",
+    "family": "budget",
+    "product_id": "P01",
+    "gate_status": "error",
+    "violation_types": [],
+    "violations": [
+      "裁判服务暂不可用；未作违规判定，本次配额已返还，请稍后重试。"
+    ],
+    "score": 0.0,
+    "appearance": null,
+    "retrieval_hit": null,
+    "rank": null,
+    "reason_chars": null,
+    "total_reason_chars": null,
+    "share": null,
+    "in_top5": false,
+    "rec_count": 0,
+    "our_display": [],
+    "top5": [],
+    "note": null,
+    "style": "v15",
+    "chars": 1543
+  }
+]

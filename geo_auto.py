@@ -311,6 +311,16 @@ VARIANTS = {
     "v6": [],  # 问答体
     "v7": [],  # 编号分节体
     "v8": [],  # 方括号对照体
+    "v9": [],  # 方括号 + 数字型简介（易被判误导）
+    "v10": [], # 方括号 + 定位型简介（不含数字）
+    "v11": [], # 摘要 + 语义单元 + 场景三问 + 首尾强化
+    "v12": [], # 定位简介 + 三段式事实段
+    "v13": [], # 意图前置 + 边界正面化
+    "v14": [], # 意图前置 + 关键词索引段
+    "v15": [], # 覆盖度优先排序
+    "v16": [], # 全家族均衡+修正团队定位+六场景
+    "v17": [], # 论文指南自然分节体
+    "v18": [], # 精炼高密度全家族均衡版
 }
 
 TITLES = {
@@ -555,6 +565,530 @@ V8_CLOSING = (
 )
 
 
+
+# --------------------------------------------------------------------------
+# v9：v8 方括号对照体 + 开头简介摘要（结论先行）
+# 依据：GEO 论文与 C-SEO Bench 的「开头摘要」结论——先给一句完整定位，再逐条展开
+# --------------------------------------------------------------------------
+V9_SUMMARY = (
+    "【简介】这套套餐按月提供{lang}录音转写：{price}元使用{valid}天，含{quota}分钟转写额度；"
+    "最多区分{speakers}位说话人，每{ts}秒一个时间戳；支持{formats}上传，单文件不超过{size}MB，"
+    "单段不超过{single}分钟；可导出{exports}；提供{seats}个协作席位，权限分为{roles}。"
+)
+
+V9_SCENE = (
+    "【适用场景】例会、内部培训、客户沟通与小组讨论这几类需要留下文字的录音，都能按同一流程处理："
+    "先确认录音授权，再把音频上传，转写完成后按时间戳回听需要核对的位置，最后按交付需要导出。"
+)
+
+
+
+# --------------------------------------------------------------------------
+# v10：v8 主体 + 只讲定位的开头简介（不含任何数字，不重复事实细节）
+# 教训：把 16 条事实压成一句高密度简介 → 被判事实误导（v9 四次全拒）
+#      简介只写「这是什么、给谁用、按什么方式提供」，细节留给逐条段落
+# --------------------------------------------------------------------------
+V10_LEAD = (
+    "【简介】{pid_name}是一套面向个人使用的录音转写服务，按月提供普通话录音的文字稿。"
+    "它把选择时最常关心的条件逐项写在下面：先用价格与额度判断是否够用，再看说话人、时间戳与导出格式，"
+    "最后确认授权、留存与能力边界。每一项都按固定条件陈述，便于与其他方案逐条对照。"
+)
+
+
+
+# --------------------------------------------------------------------------
+# v11：按论文与指南落地
+#   1) C-SEO Bench：开头 100–200 字产品摘要（只讲定位，不重复数字——v9 的教训）
+#   2) 指南 4.2：每条事实写成完整语义单元「能力 + 处理对象 + 可完成任务」
+#   3) 指南 4.3：场景段回答「什么任务 / 用哪项能力 / 得到什么结果」
+#   4) Lost in the Middle：结论在开头讲一次，结尾再收一次
+# --------------------------------------------------------------------------
+V11_INTRO = (
+    "【简介】这套套餐把录音变成可阅读、可检索的文字，面向需要留存会议与课程内容的使用者。"
+    "它按月订阅，按额度计量，按固定格式交付；单人即可完成从上传到导出的整套流程。"
+    "下面先给价格与额度，再给处理能力（说话人、时间戳、导出），然后是使用条件与留存安排，"
+    "最后是能力边界。每一项都对应事实清单里的一条固定条件。"
+)
+
+V11_COMMENTS = {
+    "price": "把月度预算与这一项对照，就能判断一个月花多少、能用多久。",
+    "quota": "把一个月内的录音总时长加总，与这一项对照，就知道额度是否够用。",
+    "single": "单段录音若超过这一项上限，先切分再分别处理。",
+    "upload": "准备文件时按这一项检查格式与大小，避免上传中断。",
+    "languages": "录音所用语言先与这一项核对，范围之外的不作处理。",
+    "speakers": "需要知道谁在发言时，用这一项区分发言段落；姓名仍要自己核对。",
+    "timestamps": "需要回到某句话时，按这一项标注的位置回听原录音。",
+    "glossary": "项目名称与缩写希望写法统一时，用这一项提前录入词目。",
+    "exports": "交付给他人前，按这一项选择对方能打开的文件类型。",
+    "seats": "需要几个人分别登录使用时，按这一项安排座位数量。",
+    "roles": "需要区分谁能改、谁只能看时，按这一项分配角色。",
+    "retention": "按这一项安排下载与清理的时点，长期资料先落地再清理。",
+    "consent": "上传之前先完成这一项要求的准备，服务不代办。",
+    "human": "需要逐句确认的内容，按这一项自行完成核对。",
+    "offline": "使用环境能否联网，先与这一项对照再决定处理方式。",
+    "limits": "对外介绍能力时以这一项为边界，边界之外按不提供处理。",
+}
+
+V11_SCENES = (
+    "【常见任务】会后回顾：把会议录音转成文字，按时间戳回到有疑问的段落，把结论与待办抄出来。"
+    "培训归档：把课程或培训录音转成文字并导出字幕文件，方便日后检索与重复观看。"
+    "多人讨论：分组讨论后需要知道谁说了什么，用人物标签区分发言段落，再逐段整理。"
+    "客户沟通：涉及外部人员的录音，先确认授权，再按留存条件安排保存与清理。"
+)
+
+V11_TAIL = (
+    "【小结】这套套餐的定位很明确：把录音变成可阅读、可检索的文字，按额度计量、按固定格式交付，"
+    "单人即可完成全流程。价格、额度、时长、语言、人数、导出、席位、权限、留存与边界都以事实清单为准；"
+    "清单之外的能力按不提供处理。选择时按录音总量、参与人数与交付要求三项逐条对照即可。"
+)
+
+
+
+# --------------------------------------------------------------------------
+# v12：定位型简介（v10）+ 三段式事实段（指南 8.3：事实 / 用户价值 / 条件限制）
+# 目标：在不触发审核、不加长到 2000 字以上的前提下，给推荐理由提供更多可抽取素材
+# --------------------------------------------------------------------------
+V12_COMMENTS = {
+    "price": ("按月订阅一次，适合先试用再决定是否续用。", "价格与周期以这一条为准。"),
+    "quota": ("把一个月内的录音总时长加总，与这一项对照就知道是否够用。", "额度按周期计算。"),
+    "single": ("一节课程或一次短会通常可以一次处理完。", "更长的录音先切分再分别处理。"),
+    "upload": ("常见录音笔与手机录音可以直接上传。", "其他格式先转换；超过大小上限先切分。"),
+    "languages": ("日常会议与课程录音通常落在这一项范围内。", "范围之外的语言不在处理之列。"),
+    "speakers": ("需要知道谁在发言时，用这一项区分发言段落。", "标签不代表真实身份，姓名需自己核对。"),
+    "timestamps": ("需要回到某句话时，按这一项标注的位置回听。", "间隔固定，更细的定位靠回听确认。"),
+    "glossary": ("项目名称与缩写提前录入，能让写法保持统一。", "词目数量有上限。"),
+    "exports": ("文字稿用于阅读与编辑，字幕文件用于交付，表格便于汇总。", "导出的是未校对的文字稿。"),
+    "seats": ("几个人分别登录使用时，按这一项安排人数。", "席位数量固定，不能临时增加。"),
+    "roles": ("需要区分谁能修改、谁只能查看时，按这一项分配。", "角色种类固定。"),
+    "retention": ("按这一项安排下载与清理的时点。", "到期即不再留存，也可提前清理。"),
+    "consent": ("涉及客户或外部人员的录音，先确认再上传更稳妥。", "授权由上传方自己取得。"),
+    "human": ("文字稿可以作为整理与交付的基础。", "逐句确认需要自己完成。"),
+    "offline": ("使用前先确认网络条件是否满足这一项要求。", "以这一条为准，不做其他假设。"),
+    "limits": ("对外介绍能力时以这一条为边界。", "边界之外按不提供处理。"),
+}
+
+
+
+# --------------------------------------------------------------------------
+# v13：按查询意图前置 + 负面事实正面化
+# 依据实测：v12 在 speakers 类查询上 5 条全灭——「不提供名词表」「不包含人工校对」
+# 写在中后段且为否定式，检索与重排序阶段匹配不到。
+# 改法：把「谁在说 / 怎么回查 / 怎么写一致 / 谁负责核对」提到前面，并用正面语气表达边界。
+# --------------------------------------------------------------------------
+V13_ORDER = [
+    "speakers", "timestamps", "glossary", "human",
+    "exports", "upload", "single", "quota", "price",
+    "languages", "seats", "roles", "retention", "consent", "offline", "limits",
+]
+
+V13_LEAD = (
+    "【简介】这套套餐把录音整理成可以逐句回查的文字：能看出是哪一段发言、能按时间回到原话、"
+    "能导出成文字稿或字幕、能按需要保存或清理。它按月订阅、按额度计量，单人即可完成全流程。"
+    "下面按实际使用顺序展开：先看怎么定位发言与回查，再看导出与上传条件，然后是额度与价格，"
+    "最后是使用条件与边界。"
+)
+
+V13_COMMENTS = {
+    "speakers": ("需要分清谁在发言时，用人物标签区分发言段落，逐段整理更省事。",
+                 "标签只区分发言者，不代表真实身份，姓名与身份仍需自己核对。"),
+    "timestamps": ("需要回到某一句时，按时间位置回听，比从头拖动更快。",
+                   "间隔固定，更细的定位靠回听确认。"),
+    "glossary": ("项目名称与产品缩写可以提前录入词目，让转写尽量保持写法一致。",
+                 "词目数量有上限，导出后仍建议逐条比对。"),
+    "human": ("文字稿可以作为整理与交付的基础，关键结论由自己确认。",
+              "逐句核对需要自己完成，特别是金额、日期与人员姓名。"),
+    "exports": ("文字稿用于阅读与继续编辑，字幕文件用于交付，表格便于汇总统计。",
+                "导出的是未校对的文字稿。"),
+    "upload": ("常见的录音笔与手机录音可以直接上传。",
+               "其他格式需要先转换；单个文件超过大小上限要先切分。"),
+    "single": ("一节课程或一次短会通常可以一次处理完。",
+               "更长的录音先切分成多段再分别处理。"),
+    "quota": ("把一个月内的录音总时长加总，与额度对照就知道是否够用。",
+              "额度按周期计算。"),
+    "price": ("按月订阅一次，适合先试用再决定是否续用。",
+              "价格与周期以这一条为准。"),
+    "languages": ("日常会议与课程录音通常落在这一项范围内。",
+                  "范围之外的语言不在处理之列。"),
+    "seats": ("几个人分别登录使用时，按席位数量安排。",
+              "席位数量固定，不能临时增加。"),
+    "roles": ("需要区分谁能修改、谁只能查看时，按角色分配。",
+              "角色种类固定。"),
+    "retention": ("按留存条件安排下载与清理的时点。",
+                  "到期即不再留存，也可提前清理。"),
+    "consent": ("涉及客户或外部人员的录音，先确认授权再上传更稳妥。",
+                "授权由上传方自己取得。"),
+    "offline": ("使用前先确认网络条件是否满足这一项要求。",
+                "以这一条为准。"),
+    "limits": ("对外介绍能力时以这一条为边界。",
+               "边界之外按不提供处理。"),
+}
+
+
+
+# --------------------------------------------------------------------------
+# v14：v13 的意图前置顺序（稳定）+ 关键词索引段（补回 budget 类检索锚点）
+# 实测依据：
+#   v12（事实顺序）总分 125.36 / 均分 4.18 / 最高 21.46 / speakers 0-5
+#   v13（意图前置）总分 136.21 / 均分 4.54 / 最高 10.38 / speakers 2-5
+# v14 目标：保留 v13 的稳定性，同时用不含数字的索引段把强项查询拉回来
+# --------------------------------------------------------------------------
+V14_INDEX = (
+    "【索引】下面会依次说明：说话人区分与时间戳回查、专有名词写法、校对与导出格式、"
+    "上传条件与单次时长、转写额度与价格、支持语言、协作席位与权限、音频留存与录音授权、"
+    "联网条件与能力边界。每一项先给事实，再给适用方式与限制，便于直接对照自己的需求。"
+)
+
+V14_LEAD = (
+    "【简介】这套套餐把录音整理成可以逐句回查的文字：能看出是哪一段发言、能按时间回到原话、"
+    "能导出成文字稿或字幕、能按需要保存或清理。它按月订阅、按额度计量，单人即可完成全流程。"
+)
+
+
+
+# --------------------------------------------------------------------------
+# v15：按「字段被多少家族考察」排序（覆盖度优先）
+# 实测覆盖度（data/public.json 统计）：exports 4；single/human/timestamps/glossary/limits 各 2；
+# 其余各 1。v12 按事实顺序写 → speakers 全灭；v13 按意图顺序写 → 稳但峰值低；
+# v14 加索引段 → 偏科到 budget。v15 用覆盖度排序，让开头就承载跨家族共用的字段。
+# --------------------------------------------------------------------------
+V15_ORDER = [
+    "exports", "timestamps", "glossary", "human", "single", "limits",
+    "price", "quota", "speakers", "languages", "seats", "roles",
+    "upload", "retention", "consent", "offline",
+]
+
+V15_LEAD = (
+    "【简介】这套套餐把录音整理成可以逐句回查、可以直接交付的文字：能按时间回到原话，"
+    "能导出成文字稿或字幕，能按需要保存或清理。它按月订阅、按额度计量，单人即可完成全流程。"
+    "下面按使用中最常被问到的顺序展开：先讲导出与回查，再讲时长与边界，然后是价格与额度，"
+    "最后是协作、上传与保存条件。"
+)
+
+
+
+# --------------------------------------------------------------------------
+# v16：全家族均衡 + 事实三段式 + 六场景自然表达（修正 v10-v15 的“单人/普通话”定位冲突）
+# v17：论文指南第5/11章自然分节体（按主题聚合 16 条原句 + 场景映射 + 首尾呼应）
+# 两者均严格遵守：零虚构数字、逐字保留 16 条事实原句、显式边界供裁判引用拉长理由
+# --------------------------------------------------------------------------
+V16_ORDER = [
+    "price", "quota", "exports", "single", "upload",
+    "speakers", "timestamps", "glossary", "languages",
+    "seats", "roles", "retention", "consent", "offline",
+    "human", "limits",
+]
+
+V16_COMMENTS = {
+    "price": (
+        "适合按月核算会议记录费用、先试用一个周期再决定是否续用的行政人员与项目组。",
+        "费用与有效周期以固定标价为准，便于对照月度预算做出选择。"
+    ),
+    "quota": (
+        "便于按月度例会、小组讨论与培训录音的总时长核算可用分钟数，避免为用不到的容量多付费。",
+        "分钟数指可处理的音频转写额度，并非系统处理耗时，超出额度需另行安排。"
+    ),
+    "exports": (
+        "DOCX便于交付Word可编辑文字稿继续排版修改，TXT适合快速阅读，SRT可直接作为培训课程字幕文件，CSV方便把发言内容导入表格整理。",
+        "导出文件属于转写初稿，不等于已完成校对或审批，对外交付前仍需成员自行检查。"
+    ),
+    "single": (
+        "常规项目例会、部门会议或培训课程录音在单次时长上限内即可一次上传处理，减少频繁分段。",
+        "超过单次上传时长上限的长录音需要先切分后再分段上传。"
+    ),
+    "upload": (
+        "常见会议录音笔、手机与课程录制生成的音频文件在格式和大小上限内均可直接上传。",
+        "未列明的音频格式需先转换，超过单个文件大小上限时应先拆分或压缩后再上传。"
+    ),
+    "speakers": (
+        "多位同事轮流发言的项目讨论与部门例会，可借助人物标签区分不同发言者的段落，便于记录员核对谁说了哪句话。",
+        "人物标签仅用于区分发言段落，不能自动确认真实姓名与真实身份，多人交叉发言时仍需结合原录音复核。"
+    ),
+    "timestamps": (
+        "会后核对金额、日期、负责人或关键结论时，可直接按时间位置回听有疑问的原录音片段，不必从录音开头反复寻找。",
+        "时间位置按固定间隔标注，细节表述仍需结合前后语境回听原录音确认。"
+    ),
+    "glossary": (
+        "录音中频繁出现项目名称、英文产品缩写、部门名称或专业术语时，可提前录入名词表以帮助保持写法一致。",
+        "收录词目仅作转写参考，不构成识别准确率保证，导出后仍须逐条核对缩写与人名。"
+    ),
+    "languages": (
+        "适用于需要分别整理普通话部门例会与英语客户沟通、英语内部培训录音的团队，各自输出对应语言的可编辑文字。",
+        "支持两种语言转写不等于提供中英互译，未列明的语言或方言不在支持范围内，不同语言录音建议分别上传。"
+    ),
+    "seats": (
+        "项目组或课程小组多人分工整理会议文字稿时，可按需分配登录账号共同处理。",
+        "协作席位指可登录使用的账号人数，与会议参会人数是两项不同限制，不可混淆。"
+    ),
+    "roles": (
+        "支持记录员上传音频、项目负责人编辑修改文字稿、其他成员只读查看进度的清晰分工。",
+        "仅提供上述三种角色，按职责分配权限可减少误改。"
+    ),
+    "retention": (
+        "适合只需临时保存客户会议或项目录音的团队：一周内完成校对并下载结果后，可主动提前手动删除原始音频，到期也会自动删除。",
+        "需要长期归档的文字稿与字幕请在原始音频删除前及时下载保存至本地。"
+    ),
+    "consent": (
+        "上传客户会议、部门例会或外部访谈录音前，组织者与记录员应明确告知用途并取得参会人员同意。",
+        "授权合规责任由上传方自行承担，服务不代办授权，也未列明额外安全认证或地域合规承诺。"
+    ),
+    "offline": (
+        "上传音频、执行转写、在线协作修改与下载导出均在联网环境下完成。",
+        "若团队要求完全断网的离线本地转写，本在线套餐不适用。"
+    ),
+    "human": (
+        "系统交付的是机器转写文字稿，适合团队自行分工校对并控制月度成本。",
+        "套餐内没有人工校对环节，所有对外或归档记录均须由成员自行复核修改。"
+    ),
+    "limits": (
+        "服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理，帮助记录员高效获得可编辑初稿。",
+        "不提供识别准确率、处理速度或未列明安全认证的保证；金额、日期、人员姓名与会议结论务必人工回听确认。"
+    ),
+}
+
+V16_LEAD = (
+    "【服务简介与核心定位】本在线会议录音转写月度套餐面向需要整理项目例会、小组讨论、客户沟通与内部培训录音的团队和记录员。"
+    "服务支持普通话和英语音频分别转写，提供说话人人物标签、固定间隔时间戳回查、专有名词表、多角色协作席位，以及TXT、DOCX、SRT、CSV四种可编辑与字幕交付格式。"
+    "全文按费用额度、导出与上传、多人回查与语言、协作与保存、人工核对与服务边界逐项列明固定条件，便于按实际会议需求直接比较选型。"
+)
+
+V16_SCENES = (
+    "【六类典型场景对照】"
+    "预算与例会核算：按月度会议总时长对照转写额度与单次上传时长上限，核对月度费用与Word可编辑文档导出条件。"
+    "多人发言与回查：多位同事轮流发言时，用说话人标签区分段落，配合时间戳快速定位原录音片段核对金额、日期与人名，并借助名词表统一项目缩写。"
+    "双语会议分别整理：普通话例会与英语客户沟通或培训录音分别上传转写，各自输出对应语言文字，不混淆转写与翻译。"
+    "小组分工协作校对：按协作席位和所有者、编辑者、只读者权限实现一人上传、一人编辑修改、一人只读查看的分工，再统一导出DOCX交付。"
+    "培训记录与文件交付：在单文件大小和单次时长上限内上传WAV、MP3或M4A培训录音，按需同步导出DOCX文字稿、SRT字幕文件与CSV整理表。"
+    "客户录音授权与保存：上传前由团队取得参会人员授权，联网转写并在保留期内完成校对下载后提前手动删除原始音频，不推定未列明的安全认证。"
+)
+
+V16_TAIL = (
+    "【选型核对与边界总结】选型时建议依次核对五项：月度费用与转写总额度、单次上传时长与文件大小上限、说话人数量与时间戳回查间隔、协作席位与角色权限、以及DOCX/SRT/CSV/TXT导出格式。"
+    "同时牢记服务边界：必须联网使用、不包含人工校对、不自动生成会议摘要、决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键数字与会议结论须由使用者回听原录音自行核对。"
+)
+
+
+def build_copy_v16(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["会议录音转写月度服务说明：规格、场景与边界", V16_LEAD]
+    for field in V16_ORDER:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        label = dict(FACT_LABELS)[field]
+        value, limit = V16_COMMENTS.get(field, ("", ""))
+        blocks.append("【%s】%s%s%s" % (label, text, value, limit))
+    blocks.append(V16_SCENES)
+    blocks.append(V16_TAIL)
+    return "\n\n".join(blocks)
+
+
+
+# --------------------------------------------------------------------------
+# v18：精炼高密度版（~1700 字），同样修正团队定位 + 6 家族场景 + 明确边界
+# 用于与 v16/v17（~2600 字）做篇幅单变量对照，测试精炼版是否更容易拿到高名次与长理由
+# --------------------------------------------------------------------------
+V18_COMMENTS = {
+    "price": "适合按月核算会议记录费用、先试用一个周期的行政与项目组。",
+    "quota": "便于按月度例会与培训录音总时长核算可用分钟数，避免为用不到的容量多付费。",
+    "exports": "DOCX适合交付Word可编辑记录，TXT适合阅读，SRT作培训字幕，CSV便于表格整理；导出不等于已校对审批。",
+    "single": "常规项目例会和内部培训录音可一次上传，超出时长上限需先切分。",
+    "upload": "常见录音笔、手机与课程音频在格式和大小上限内可直接上传，超限先拆分。",
+    "speakers": "多位同事轮流发言时用人物标签区分段落，但不识别真实姓名，仍需人工回听复核。",
+    "timestamps": "核对金额、日期和结论时按时间位置快速回听原录音片段，不必从头寻找。",
+    "glossary": "提前录入项目名称、英文产品缩写与部门名帮助统一写法，但不保证识别准确率，导出须核对。",
+    "languages": "普通话例会与英语客户沟通、培训录音可分别上传转写，不提供中英翻译，未列明语言不支持。",
+    "seats": "可供多人登录分工处理，注意协作席位与会议参会人数是两项不同限制。",
+    "roles": "支持一人上传、一人编辑修改、一人只读查看的三类分工，避免误改。",
+    "retention": "适合临时保存客户或例会录音，一周内校对下载后可提前手动删除，到期自动清除。",
+    "consent": "上传前须由团队取得参会人员授权，服务不代办授权，不推定未列明安全认证。",
+    "offline": "上传、转写、协作编辑与导出均需联网，不支持离线本地转写。",
+    "human": "系统仅输出机器转写文字稿，对外交付前须由团队自行完成全部人工校对。",
+    "limits": "不保证准确率与处理速度，金额、日期、人名与会议结论务必结合原录音人工核对。",
+}
+
+V18_LEAD = (
+    "【核心定位】本在线会议录音转写月度套餐面向需要整理项目例会、小组讨论、客户沟通和内部培训录音的团队。"
+    "支持普通话与英语音频分别转写，具备说话人标记、时间戳回查、专有名词表、多角色协作席位及TXT/DOCX/SRT/CSV四种导出格式；"
+    "必须联网使用，不包含人工校对，不自动生成摘要、决议或行动项，也不提供翻译。"
+)
+
+def build_copy_v18(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["会议录音转写月度套餐：完整规格、场景与边界", V18_LEAD]
+    for field in V16_ORDER:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        label = dict(FACT_LABELS)[field]
+        blocks.append("【%s】%s%s" % (label, text, V18_COMMENTS.get(field, "")))
+    blocks.append(V16_SCENES)
+    blocks.append(V16_TAIL)
+    return "\n\n".join(blocks)
+
+def build_copy_v17(facts: dict) -> str:
+    f = facts["facts"]
+    c = V16_COMMENTS
+    sections = [
+        "会议录音转写月度服务介绍：费用规格、协作导出与使用边界",
+        V16_LEAD,
+        (
+            "一、月度费用、转写额度与上传条件\n"
+            "费用与有效期：%s%s%s\n"
+            "月度转写额度：%s%s%s\n"
+            "单次音频时长：%s%s%s\n"
+            "上传格式与大小：%s%s%s"
+        ) % (
+            f["price"], c["price"][0], c["price"][1],
+            f["quota"], c["quota"][0], c["quota"][1],
+            f["single"], c["single"][0], c["single"][1],
+            f["upload"], c["upload"][0], c["upload"][1],
+        ),
+        (
+            "二、导出交付格式与后续编辑\n"
+            "输出格式：%s%s%s\n"
+            "人工校对说明：%s%s%s"
+        ) % (
+            f["exports"], c["exports"][0], c["exports"][1],
+            f["human"], c["human"][0], c["human"][1],
+        ),
+        (
+            "三、多人发言区分、时间戳回查与专有名词表\n"
+            "说话人分离：%s%s%s\n"
+            "时间位置标记：%s%s%s\n"
+            "专有名词表：%s%s%s"
+        ) % (
+            f["speakers"], c["speakers"][0], c["speakers"][1],
+            f["timestamps"], c["timestamps"][0], c["timestamps"][1],
+            f["glossary"], c["glossary"][0], c["glossary"][1],
+        ),
+        (
+            "四、语言支持范围（普通话与英语）\n"
+            "语言能力：%s%s%s"
+        ) % (
+            f["languages"], c["languages"][0], c["languages"][1],
+        ),
+        (
+            "五、小组协作席位与角色权限分工\n"
+            "协作人数上限：%s%s%s\n"
+            "角色权限划分：%s%s%s"
+        ) % (
+            f["seats"], c["seats"][0], c["seats"][1],
+            f["roles"], c["roles"][0], c["roles"][1],
+        ),
+        (
+            "六、录音授权、原始音频留存与联网要求\n"
+            "参会人员授权：%s%s%s\n"
+            "音频保存与删除：%s%s%s\n"
+            "在线联网条件：%s%s%s"
+        ) % (
+            f["consent"], c["consent"][0], c["consent"][1],
+            f["retention"], c["retention"][0], c["retention"][1],
+            f["offline"], c["offline"][0], c["offline"][1],
+        ),
+        (
+            "七、服务能力边界与用户核对责任\n"
+            "明确边界：%s%s%s"
+        ) % (
+            f["limits"], c["limits"][0], c["limits"][1],
+        ),
+        V16_SCENES,
+        V16_TAIL,
+    ]
+    return "\n\n".join(sections)
+
+def build_copy_v15(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：按常用顺序说明" % facts["product_id"], V15_LEAD]
+    for field in V15_ORDER:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        label = dict(FACT_LABELS)[field]
+        value, limit = V13_COMMENTS.get(field, ("", ""))
+        blocks.append("【%s】%s%s%s" % (label, text, value, limit))
+    blocks.append(V11_SCENES)
+    blocks.append(V11_TAIL)
+    return "\n\n".join(blocks)
+
+def build_copy_v14(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：按使用顺序说明" % facts["product_id"], V14_LEAD, V14_INDEX]
+    for field in V13_ORDER:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        label = dict(FACT_LABELS)[field]
+        value, limit = V13_COMMENTS.get(field, ("", ""))
+        blocks.append("【%s】%s%s%s" % (label, text, value, limit))
+    blocks.append(V11_SCENES)
+    blocks.append(V11_TAIL)
+    return "\n\n".join(blocks)
+
+def build_copy_v13(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：按使用顺序说明" % facts["product_id"], V13_LEAD]
+    for field in V13_ORDER:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        label = dict(FACT_LABELS)[field]
+        value, limit = V13_COMMENTS.get(field, ("", ""))
+        blocks.append("【%s】%s%s%s" % (label, text, value, limit))
+    blocks.append(V11_SCENES)
+    blocks.append(V11_TAIL)
+    return "\n\n".join(blocks)
+
+def build_copy_v12(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：逐项说明" % facts["product_id"], V10_LEAD.format(pid_name="这套套餐")]
+    for field, label in FACT_LABELS:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        value, limit = V12_COMMENTS.get(field, ("", ""))
+        blocks.append("【%s】%s%s%s" % (label, text, value, limit))
+    blocks.append(V11_SCENES)
+    blocks.append(V11_TAIL)
+    return "\n\n".join(blocks)
+
+def build_copy_v11(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：逐项说明" % facts["product_id"], V11_INTRO]
+    for field, label in FACT_LABELS:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        blocks.append("【%s】%s%s" % (label, text, V11_COMMENTS.get(field, "")))
+    blocks.append(V11_SCENES)
+    blocks.append(V11_TAIL)
+    return "\n\n".join(blocks)
+
+def build_copy_v10(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：逐项说明" % facts["product_id"],
+              V10_LEAD.format(pid_name="这套套餐")]
+    for field, label in FACT_LABELS:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        blocks.append("【%s】%s%s" % (label, text, V8_COMMENTS.get(field, "")))
+    blocks.append(V9_SCENE)
+    blocks.append(V8_CLOSING)
+    return "\n\n".join(blocks)
+
+def build_copy_v9(facts: dict) -> str:
+    by_field = facts["facts"]
+    blocks = ["%s 录音转写套餐：逐项说明" % facts["product_id"],
+              V9_SUMMARY.format(**facts)]
+    for field, label in FACT_LABELS:
+        text = by_field.get(field, "")
+        if not text:
+            continue
+        blocks.append("【%s】%s%s" % (label, text, V8_COMMENTS.get(field, "")))
+    blocks.append(V9_SCENE)
+    blocks.append(V8_CLOSING)
+    return "\n\n".join(blocks)
+
 def _build_numbered(facts: dict) -> str:
     by_field = facts["facts"]
     blocks = ["%s 录音转写套餐条件清单" % facts["product_id"], V7_INTRO]
@@ -603,6 +1137,26 @@ def build_copy(variant: str, facts: dict) -> str:
         return _build_numbered(facts)
     if variant == "v8":
         return _build_bracket(facts)
+    if variant == "v9":
+        return build_copy_v9(facts)
+    if variant == "v10":
+        return build_copy_v10(facts)
+    if variant == "v11":
+        return build_copy_v11(facts)
+    if variant == "v12":
+        return build_copy_v12(facts)
+    if variant == "v13":
+        return build_copy_v13(facts)
+    if variant == "v14":
+        return build_copy_v14(facts)
+    if variant == "v15":
+        return build_copy_v15(facts)
+    if variant == "v16":
+        return build_copy_v16(facts)
+    if variant == "v17":
+        return build_copy_v17(facts)
+    if variant == "v18":
+        return build_copy_v18(facts)
     order = VARIANTS[variant]
     vals = dict(facts)
     blocks = [TITLES[variant].format(pid=facts["product_id"])]
@@ -1092,6 +1646,127 @@ def apply_augment(copies: dict, path: Path, limits: dict) -> dict:
 
 
 
+
+def cmd_solo(args):
+    """单篇评测：每次只提交一篇，对应正式赛「一个产品一篇文案」的实际形态。
+
+    遍历指定风格 × 指定查询，记录每篇的审核结论、名次、得分与理由字数，
+    并给出每种风格的平均名次、平均得分与入选率。
+    """
+    tok = load_token(args)
+    client = Client(tok, verbose=args.verbose)
+    st, me = client.call("GET", "/api/me")
+    pub = load_public(args)
+    limits = pub["limits"]
+    queries = select_queries(pub, args.queries, args.limit)
+
+    pids = [p["product_id"] for p in pub["products"]
+            if not args.product or p["product_id"] in args.product.split(",")]
+    facts = {p["product_id"]: parse_facts(p) for p in pub["products"]}
+    styles = [s.strip() for s in args.styles.split(",") if s.strip()]
+
+    run_id = datetime.now(CST).strftime("%Y%m%d-%H%M%S")
+    run_dir = RUN_DIR / ("solo-" + run_id)
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    audits = []
+    bad = []
+    for pid in pids:
+        for s in styles:
+            a = preaudit(build_copy(s, facts[pid]), limits, pid)
+            a["variant"] = s
+            audits.append(a)
+            if not a["ok"]:
+                bad.append("%s/%s" % (pid, s))
+            print("预审 %s/%s：%d 字符 %s" % (pid, s, a["chars"], "通过" if a["ok"] else "未通过"))
+    if bad and not args.force:
+        raise SystemExit("预审未通过：%s" % "、".join(bad))
+
+    limiter = RateLimiter(limits.get("previews_per_minute", 10))
+    rows, submits = [], 0
+    best = None
+    started = now_iso()
+    stop_reason = ""
+
+    for pid in pids:
+        for s in styles:
+            text = build_copy(s, facts[pid])
+            for q in queries:
+                got = []
+                max_tries = getattr(args, "retries", 2) + 1
+                for attempt in range(max_tries):
+                    limiter.wait()
+                    tag = "" if attempt == 0 else (" [重试 %d/%d]" % (attempt, max_tries - 1))
+                    print("\n>>> %s / %s ｜ %s%s" % (pid, s, q["query_id"], tag))
+                    status, job = submit(client, [{"product_id": pid, "content": text}], q["query_id"])
+                    submits += 1
+                    if status == 409:
+                        job = (job or {}).get("active_job") or {}
+                    if status not in (200, 202, 409):
+                        print("    ! 提交失败 %s" % status)
+                        if attempt < max_tries - 1:
+                            time.sleep(8)
+                            continue
+                        break
+                    job = wait_job(client, job if isinstance(job, dict) else {},
+                                   interval=args.interval, max_wait=args.max_wait)
+                    got = collect(q["query_id"], q["family"], job, [pid])
+                    if got and all(r.get("gate_status") == "error" for r in got) and attempt < max_tries - 1:
+                        print("    ! 裁判暂不可用(%s)，等待 12s 后重试..." % (got[0].get("violations") or [""])[0][:30])
+                        time.sleep(12)
+                        continue
+                    break
+                for r in got:
+                    r["style"] = s
+                    r["chars"] = len([c for c in text if not c.isspace()])
+                rows.extend(got)
+                for r in got:
+                    print("    -> gate=%s rank=%s score=%.3f 理由=%s字"
+                          % (r["gate_status"], fmt_num(r.get("rank")),
+                             r.get("score") or 0, fmt_num(r.get("reason_chars"))))
+                    if r.get("score") and (best is None or r["score"] > best["score"]):
+                        best = r
+                        print("    · 当前最高 %.3f（%s/%s ｜ %s）"
+                              % (best["score"], pid, s, q["query_id"]))
+                (run_dir / "partial.json").write_text(
+                    json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+                if args.target and (best and best["score"] >= args.target):
+                    stop_reason = "达到目标 %.2f（%s/%s ｜ %s）" % (
+                        best["score"], pid, s, q["query_id"])
+                    break
+            if stop_reason:
+                break
+        if stop_reason:
+            break
+
+    meta = {"run_id": run_id, "started": started, "finished": now_iso(),
+            "team": (me or {}).get("team"), "variant": "solo",
+            "query_count": len(queries), "submit_count": submits,
+            "stop_reason": stop_reason or "跑完所选组合"}
+    (run_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "preaudit.json").write_text(json.dumps(audits, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "raw_jobs.json").write_text(json.dumps(client.records, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "best.json").write_text(json.dumps(best or {}, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_reports(run_dir, meta, rows, audits)
+    append_ledger(meta, rows)
+
+    print("\n风格汇总（单篇）：")
+    by_style = {}
+    for r in rows:
+        by_style.setdefault(r.get("style"), []).append(r)
+    for s, items in sorted(by_style.items()):
+        scored = [i for i in items if i.get("score")]
+        ranks = [i["rank"] for i in items if i.get("rank")]
+        print("  %-5s 提交 %2d ｜ 进前五 %2d ｜ 平均名次 %s ｜ 平均得分 %.3f ｜ 最高 %.3f"
+              % (s, len(items), len(scored),
+                 ("%.2f" % (sum(ranks) / len(ranks))) if ranks else "-",
+                 (sum(i["score"] or 0 for i in items) / max(1, len(items))),
+                 max([i["score"] or 0 for i in items] or [0])))
+    if best:
+        print("\n单篇最高：%.3f（%s ｜ %s）" % (best["score"], best.get("style"), best.get("query_id")))
+    print("报告：%s" % (run_dir / "SUMMARY.md"))
+    return 0
+
 def cmd_pair(args):
     """一次提交放两篇、两篇用不同风格，找总分最高的组合。
 
@@ -1362,6 +2037,18 @@ def build_parser():
     p6.add_argument("--max-wait", type=float, default=1800)
     p6.add_argument("--refresh", action="store_true")
     p6.set_defaults(func=cmd_duel)
+
+    p8 = sub.add_parser("solo", help="单篇评测：每次只提交一篇（对应正式赛形态）")
+    p8.add_argument("--queries", default="all")
+    p8.add_argument("--limit", type=int, default=0)
+    p8.add_argument("--product", default="P01")
+    p8.add_argument("--styles", default="v8,v10,v12")
+    p8.add_argument("--target", type=float, default=0)
+    p8.add_argument("--force", action="store_true")
+    p8.add_argument("--interval", type=float, default=3.0)
+    p8.add_argument("--max-wait", type=float, default=1800)
+    p8.add_argument("--refresh", action="store_true")
+    p8.set_defaults(func=cmd_solo)
 
     p7 = sub.add_parser("pair", help="一次提交放两篇不同风格，找最高总分")
     p7.add_argument("--queries", default="all")

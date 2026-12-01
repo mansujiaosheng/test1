@@ -1,0 +1,12 @@
+[
+  {
+    "product_id": "P01",
+    "chars": 2564,
+    "bytes": 7492,
+    "ok": true,
+    "issues": [],
+    "risk_hits": [],
+    "missing_words": [],
+    "variant": "v16"
+  }
+]

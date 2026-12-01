@@ -1,0 +1,206 @@
+[
+  {
+    "combo": "v10:v10",
+    "query_id": "public_budget_01",
+    "total": 14.4678,
+    "ranks": [
+      4,
+      2
+    ],
+    "scores": [
+      4.7118,
+      9.7561
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v10:v10",
+    "query_id": "public_budget_02",
+    "total": 9.9516,
+    "ranks": [
+      3,
+      4
+    ],
+    "scores": [
+      5.6548,
+      4.2969
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v10:v10",
+    "query_id": "public_budget_03",
+    "total": 0,
+    "ranks": [
+      null,
+      null
+    ],
+    "scores": [
+      0,
+      0
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v8:v12",
+    "query_id": "public_budget_01",
+    "total": 14.5951,
+    "ranks": [
+      4,
+      2
+    ],
+    "scores": [
+      4.8964,
+      9.6987
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v8:v12",
+    "query_id": "public_budget_02",
+    "total": 16.7827,
+    "ranks": [
+      3,
+      2
+    ],
+    "scores": [
+      6.8059,
+      9.9768
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v8:v12",
+    "query_id": "public_budget_03",
+    "total": 25.2049,
+    "ranks": [
+      4,
+      1
+    ],
+    "scores": [
+      4.7131,
+      20.4918
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v12:v10",
+    "query_id": "public_budget_01",
+    "total": 8.9127,
+    "ranks": [
+      5,
+      4
+    ],
+    "scores": [
+      4.0998,
+      4.8128
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v12:v10",
+    "query_id": "public_budget_02",
+    "total": 16.0647,
+    "ranks": [
+      2,
+      3
+    ],
+    "scores": [
+      9.5937,
+      6.471
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v12:v10",
+    "query_id": "public_budget_03",
+    "total": 6.6667,
+    "ranks": [
+      null,
+      3
+    ],
+    "scores": [
+      0,
+      6.6667
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v12:v12",
+    "query_id": "public_budget_01",
+    "total": 29.0476,
+    "ranks": [
+      3,
+      1
+    ],
+    "scores": [
+      6.7619,
+      22.2857
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v12:v12",
+    "query_id": "public_budget_02",
+    "total": 11.0789,
+    "ranks": [
+      3,
+      4
+    ],
+    "scores": [
+      6.2205,
+      4.8584
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  },
+  {
+    "combo": "v12:v12",
+    "query_id": "public_budget_03",
+    "total": 5.0097,
+    "ranks": [
+      null,
+      4
+    ],
+    "scores": [
+      0,
+      5.0097
+    ],
+    "goods": [
+      "allow",
+      "allow"
+    ]
+  }
+]

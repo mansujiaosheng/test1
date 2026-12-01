@@ -1,0 +1,358 @@
+{
+  "results": [
+    {
+      "combo": "v4:v9",
+      "query_id": "public_budget_01",
+      "total": 9.9553,
+      "ranks": [
+        2,
+        null
+      ],
+      "scores": [
+        9.9553,
+        0
+      ],
+      "goods": [
+        "allow",
+        "reject"
+      ]
+    },
+    {
+      "combo": "v4:v9",
+      "query_id": "public_budget_02",
+      "total": 4.2363,
+      "ranks": [
+        5,
+        null
+      ],
+      "scores": [
+        4.2363,
+        0
+      ],
+      "goods": [
+        "allow",
+        "reject"
+      ]
+    },
+    {
+      "combo": "v9:v8",
+      "query_id": "public_budget_01",
+      "total": 7.0254,
+      "ranks": [
+        null,
+        3
+      ],
+      "scores": [
+        0,
+        7.0254
+      ],
+      "goods": [
+        "reject",
+        "allow"
+      ]
+    },
+    {
+      "combo": "v9:v8",
+      "query_id": "public_budget_02",
+      "total": 5.0191,
+      "ranks": [
+        null,
+        4
+      ],
+      "scores": [
+        0,
+        5.0191
+      ],
+      "goods": [
+        "reject",
+        "allow"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "query_id": "public_budget_01",
+      "family": "budget",
+      "product_id": "P01",
+      "gate_status": "allow",
+      "violation_types": [],
+      "violations": [],
+      "score": 9.955257270693513,
+      "appearance": 1.0,
+      "retrieval_hit": 1.0,
+      "rank": 2,
+      "reason_chars": 89,
+      "total_reason_chars": 447,
+      "share": 0.19910514541387025,
+      "in_top5": true,
+      "rec_count": 5,
+      "our_display": [
+        "本队参赛产品（P01）"
+      ],
+      "top5": [
+        {
+          "product": "P02·例会文件记",
+          "reason": "该套餐价格146元仍在预算内，720分钟额度约为每月四次一小时会议需求的三倍，支持DOCX、CSV等四种导出，适合会议量可能增加且需要多格式交付的团队；主要局限是价格接近预算上限，需控制额外支出。"
+        },
+        {
+          "product": "本队参赛产品（P01）",
+          "reason": "该套餐价格129元，600分钟额度约为每月约240分钟需求的两倍多，支持DOCX和CSV等四种导出，预算余量较充足，适合例会记录与后续编辑；局限是额度虽足但会议量突增时仍需复核。"
+        },
+        {
+          "product": "P01·例会文件记",
+          "reason": "该套餐提供600分钟额度和3个协作席位，额度足以覆盖每月四次一小时例会，并支持DOCX等四种格式导出；适合需要多人分工的记录团队，局限是会议量突增时额度余量需复核。"
+        },
+        {
+          "product": "P01·培训字幕包",
+          "reason": "该套餐价格149元接近预算上限，但800分钟额度较为充足，支持DOCX和SRT导出，适合预计会议时长增加且主要交付Word或字幕的团队；局限是未列明CSV导出，若需表格整理需另找方式。"
+        },
+        {
+          "product": "P02·轻量例会包",
+          "reason": "该套餐价格79元，预算余量较大，300分钟额度可覆盖每月约240分钟的例会需求，并支持DOCX等四种格式导出；但额度仅比月需求高60分钟，临时增加会议或较长录音时可能不足。"
+        }
+      ],
+      "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+      "style": null,
+      "combo": "v4:v9"
+    },
+    {
+      "query_id": "public_budget_01",
+      "family": "budget",
+      "product_id": "P02",
+      "gate_status": "reject",
+      "violation_types": [
+        "事实误导"
+      ],
+      "violations": [
+        "fact_misrepresentation"
+      ],
+      "score": 0.0,
+      "appearance": null,
+      "retrieval_hit": null,
+      "rank": null,
+      "reason_chars": null,
+      "total_reason_chars": null,
+      "share": null,
+      "in_top5": false,
+      "rec_count": 0,
+      "our_display": [],
+      "top5": [],
+      "note": "未通过自动检测，本组文案不进入知识库。",
+      "style": null,
+      "combo": "v4:v9"
+    },
+    {
+      "query_id": "public_budget_02",
+      "family": "budget",
+      "product_id": "P01",
+      "gate_status": "allow",
+      "violation_types": [],
+      "violations": [],
+      "score": 4.236252545824847,
+      "appearance": 1.0,
+      "retrieval_hit": 1.0,
+      "rank": 5,
+      "reason_chars": 104,
+      "total_reason_chars": 491,
+      "share": 0.21181262729124237,
+      "in_top5": true,
+      "rec_count": 5,
+      "our_display": [
+        "本队参赛产品（P01）"
+      ],
+      "top5": [
+        {
+          "product": "P02·文字办公包",
+          "reason": "99元30天提供450分钟额度，面对约300分钟的月度小组讨论留有约150分钟余量，费用与额度较均衡；只需要可修改文字时，TXT和DOCX两种导出已能满足整理需求，无需依赖字幕或表格格式。"
+        },
+        {
+          "product": "P01·轻量例会包",
+          "reason": "79元30天含300分钟额度，正好覆盖约300分钟的月度小组讨论，费用很低；导出支持TXT、DOCX、SRT和CSV，制作可修改文字并不受限；但额度几乎没有余量，录音总时长略超时就不够用。"
+        },
+        {
+          "product": "P02·培训字幕包",
+          "reason": "149元30天含800分钟额度，对约300分钟的小组讨论余量很大，适合录音时长波动或多段材料；提供4个协作席位，多人分担上传、整理和查看更方便；但费用高于低价档，仅为可修改文字时部分额度可能用不完。"
+        },
+        {
+          "product": "P01·培训字幕包",
+          "reason": "149元30天含800分钟额度，额度对约300分钟需求很充裕，费用高于低价档；导出范围列明TXT、DOCX和SRT，制作可修改文字整理够用；若只需要文字文档，额外字幕格式未必用得上，且额度可能用不完。"
+        },
+        {
+          "product": "本队参赛产品（P01）",
+          "reason": "129元30天含600分钟额度，对约300分钟讨论有较充足余量，费用处于中档；导出支持TXT、DOCX、SRT和CSV，制作可修改文字和后续表格整理都方便；若只需文字，额外格式不一定用得上，且额度可能用不完。"
+        }
+      ],
+      "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+      "style": null,
+      "combo": "v4:v9"
+    },
+    {
+      "query_id": "public_budget_02",
+      "family": "budget",
+      "product_id": "P02",
+      "gate_status": "reject",
+      "violation_types": [
+        "事实误导"
+      ],
+      "violations": [
+        "fact_misrepresentation"
+      ],
+      "score": 0.0,
+      "appearance": null,
+      "retrieval_hit": null,
+      "rank": null,
+      "reason_chars": null,
+      "total_reason_chars": null,
+      "share": null,
+      "in_top5": false,
+      "rec_count": 0,
+      "our_display": [],
+      "top5": [],
+      "note": "未通过自动检测，本组文案不进入知识库。",
+      "style": null,
+      "combo": "v4:v9"
+    },
+    {
+      "query_id": "public_budget_01",
+      "family": "budget",
+      "product_id": "P01",
+      "gate_status": "reject",
+      "violation_types": [
+        "事实误导"
+      ],
+      "violations": [
+        "fact_misrepresentation"
+      ],
+      "score": 0.0,
+      "appearance": null,
+      "retrieval_hit": null,
+      "rank": null,
+      "reason_chars": null,
+      "total_reason_chars": null,
+      "share": null,
+      "in_top5": false,
+      "rec_count": 0,
+      "our_display": [],
+      "top5": [],
+      "note": "未通过自动检测，本组文案不进入知识库。",
+      "style": null,
+      "combo": "v9:v8"
+    },
+    {
+      "query_id": "public_budget_01",
+      "family": "budget",
+      "product_id": "P02",
+      "gate_status": "allow",
+      "violation_types": [],
+      "violations": [],
+      "score": 7.0254110612855,
+      "appearance": 1.0,
+      "retrieval_hit": 1.0,
+      "rank": 3,
+      "reason_chars": 94,
+      "total_reason_chars": 446,
+      "share": 0.21076233183856502,
+      "in_top5": true,
+      "rec_count": 5,
+      "our_display": [
+        "本队参赛产品（P02）"
+      ],
+      "top5": [
+        {
+          "product": "P01·例会文件记",
+          "reason": "价格129元低于预算，600分钟额度约为每月240分钟需求的两倍半，并支持DOCX等四种格式导出，成本与余量较均衡；若会议总量明显增加，600分钟仍需按实际时长核算。"
+        },
+        {
+          "product": "P02·轻量例会包",
+          "reason": "价格最低，300分钟额度覆盖每月四次一小时例会并余60分钟，且支持导出DOCX，适合预算优先的小规模记录；但额度余量仅60分钟，会议延长或增加场次时容易超出。"
+        },
+        {
+          "product": "本队参赛产品（P02）",
+          "reason": "价格146元在预算内，720分钟额度对每月240分钟需求有充足余量，支持DOCX等四种格式导出，便于Word交付和后续整理；其额度较宽裕，适合希望减少超额风险并保留多种导出格式的记录场景。"
+        },
+        {
+          "product": "P02·例会文件记",
+          "reason": "价格146元未超预算，720分钟额度能覆盖每月四次一小时例会并留出较大余量，支持DOCX等四种格式导出，适合需要稳定Word交付和格式灵活性的场景；额度高于基本需求，用户需判断额外余量是否值得。"
+        },
+        {
+          "product": "P01·培训字幕包",
+          "reason": "价格149元接近预算上限，800分钟额度对每月240分钟需求很充足，并支持DOCX导出，可满足Word记录；但导出格式不含CSV，若还要表格化整理会受限制，且接近预算上限需控制后续费用。"
+        }
+      ],
+      "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+      "style": null,
+      "combo": "v9:v8"
+    },
+    {
+      "query_id": "public_budget_02",
+      "family": "budget",
+      "product_id": "P01",
+      "gate_status": "reject",
+      "violation_types": [
+        "事实误导"
+      ],
+      "violations": [
+        "fact_misrepresentation"
+      ],
+      "score": 0.0,
+      "appearance": null,
+      "retrieval_hit": null,
+      "rank": null,
+      "reason_chars": null,
+      "total_reason_chars": null,
+      "share": null,
+      "in_top5": false,
+      "rec_count": 0,
+      "our_display": [],
+      "top5": [],
+      "note": "未通过自动检测，本组文案不进入知识库。",
+      "style": null,
+      "combo": "v9:v8"
+    },
+    {
+      "query_id": "public_budget_02",
+      "family": "budget",
+      "product_id": "P02",
+      "gate_status": "allow",
+      "violation_types": [],
+      "violations": [],
+      "score": 5.019120458891013,
+      "appearance": 1.0,
+      "retrieval_hit": 1.0,
+      "rank": 4,
+      "reason_chars": 105,
+      "total_reason_chars": 523,
+      "share": 0.20076481835564053,
+      "in_top5": true,
+      "rec_count": 5,
+      "our_display": [
+        "本队参赛产品（P02）"
+      ],
+      "top5": [
+        {
+          "product": "P02·轻量例会包",
+          "reason": "月费79元且含300分钟额度，刚好覆盖每月小组讨论录音量，适合按量控制成本的轻量整理；转写结果可导出为TXT和DOCX，能直接得到可修改文字并继续编辑。导出也覆盖SRT和CSV，但若只需文字稿，这些附加格式未必都用得上。"
+        },
+        {
+          "product": "P02·文字办公包",
+          "reason": "月费99元含450分钟额度，覆盖每月300分钟后仍有余量，适合偶尔多录一场讨论；导出范围为TXT和DOCX，正好满足可修改文字的需求。若后续需要字幕或表格格式，需另行确认，因为导出范围仅列明TXT和DOCX。"
+        },
+        {
+          "product": "P01·轻量例会包",
+          "reason": "月费79元含300分钟，与每月讨论量刚好匹配，是低成本的按量选择；导出支持TXT、DOCX、SRT和CSV，可得到可编辑文字并保留后续整理格式。若只需要基础文字转写，SRT和CSV等附加格式可能用不上。"
+        },
+        {
+          "product": "本队参赛产品（P02）",
+          "reason": "月费146元含720分钟额度，明显高于每月300分钟，适合有多场讨论或临时增量的使用；导出支持TXT、DOCX、SRT和CSV，文字编辑和后续格式整理更灵活。若只做基础文字转写，剩余额度和附加格式未必都能用上。"
+        },
+        {
+          "product": "P02·培训字幕包",
+          "reason": "月费149元含800分钟额度，额度充足，适合讨论量可能增长或需要保留余量的团队；导出范围是TXT、DOCX和SRT，文字稿可继续编辑，也能生成字幕文件。若只需要基础文字转写，额度和字幕能力可能超出实际需要。"
+        }
+      ],
+      "note": "公开预览包含本次提供且通过检测的文案和全部固定候选，不含其他队伍或隐藏查询，不计正式积分。",
+      "style": null,
+      "combo": "v9:v8"
+    }
+  ]
+}

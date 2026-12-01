@@ -7,3 +7,13 @@
 {"ts": "2026-12-01T12:39:07+08:00", "run": "20261201-123250", "variant": "v4-split", "queries": 30, "rows": 10, "allow": 10, "top5": 8, "reject": 0, "total_score": 93.5392, "stop_reason": "两篇各自拿到第 1 名：P01 21.19 分（public_budget_05）；P02 21.25 分（public_budget_01）"}
 {"ts": "2026-12-01T12:47:19+08:00", "run": "20261201-124540", "variant": "pair", "queries": 3, "rows": 30, "allow": 12, "top5": 8, "reject": 18, "total_score": 81.0542, "stop_reason": "跑完所选组合"}
 {"ts": "2026-12-01T12:53:17+08:00", "run": "20261201-124830", "variant": "pair", "queries": 2, "rows": 16, "allow": 16, "top5": 16, "reject": 0, "total_score": 143.3427, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T12:56:04+08:00", "run": "20261201-125601", "variant": "pair", "queries": 1, "rows": 2, "allow": 2, "top5": 2, "reject": 0, "total_score": 27.3376, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T13:05:04+08:00", "run": "20261201-130334", "variant": "pair", "queries": 2, "rows": 8, "allow": 4, "top5": 4, "reject": 4, "total_score": 26.236, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T13:08:53+08:00", "run": "20261201-130604", "variant": "pair", "queries": 2, "rows": 8, "allow": 8, "top5": 7, "reject": 0, "total_score": 76.9513, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T13:19:17+08:00", "run": "20261201-131536", "variant": "pair", "queries": 2, "rows": 8, "allow": 8, "top5": 8, "reject": 0, "total_score": 78.8187, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T13:35:16+08:00", "run": "20261201-132633", "variant": "pair", "queries": 3, "rows": 24, "allow": 24, "top5": 20, "reject": 0, "total_score": 157.7825, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T13:42:05+08:00", "run": "20261201-133626", "variant": "solo", "queries": 3, "rows": 9, "allow": 9, "top5": 7, "reject": 0, "total_score": 57.6444, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T14:21:48+08:00", "run": "20261201-140127", "variant": "solo", "queries": 30, "rows": 30, "allow": 30, "top5": 15, "reject": 0, "total_score": 125.3598, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T14:37:31+08:00", "run": "20261201-141606", "variant": "solo", "queries": 30, "rows": 30, "allow": 30, "top5": 21, "reject": 0, "total_score": 136.2127, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T14:59:36+08:00", "run": "20261201-145037", "variant": "solo", "queries": 30, "rows": 30, "allow": 11, "top5": 5, "reject": 0, "total_score": 60.5081, "stop_reason": "跑完所选组合"}
+{"ts": "2026-12-01T16:10:19+08:00", "run": "20261201-155402", "variant": "solo", "queries": 1, "rows": 1, "allow": 0, "top5": 0, "reject": 0, "total_score": 0, "stop_reason": "跑完所选组合"}

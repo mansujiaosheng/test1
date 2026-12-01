@@ -1,0 +1,17 @@
+{
+  "combo": "v8:v11",
+  "query_id": "public_budget_01",
+  "total": 27.5972,
+  "ranks": [
+    3,
+    1
+  ],
+  "scores": [
+    6.7559,
+    20.8413
+  ],
+  "goods": [
+    "allow",
+    "allow"
+  ]
+}

@@ -1,0 +1,3549 @@
+[
+  {
+    "ts": "2026-12-01T15:54:02+08:00",
+    "method": "GET",
+    "path": "/api/me",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "documents": [],
+      "team": "team_00000020"
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:02+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.11,
+    "request_body": {
+      "request_id": "50131181-7023-49b8-98dd-96faa1fda344",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度服务说明：规格、场景与边界\n\n【服务简介与核心定位】本在线会议录音转写月度套餐面向需要整理项目例会、小组讨论、客户沟通与内部培训录音的团队和记录员。服务支持普通话和英语音频分别转写，提供说话人人物标签、固定间隔时间戳回查、专有名词表、多角色协作席位，以及TXT、DOCX、SRT、CSV四种可编辑与字幕交付格式。全文按费用额度、导出与上传、多人回查与语言、协作与保存、人工核对与服务边界逐项列明固定条件，便于按实际会议需求直接比较选型。\n\n【价格与有效期】套餐价格为129元，有效期为30天。适合按月核算会议记录费用、先试用一个周期再决定是否续用的行政人员与项目组。费用与有效周期以固定标价为准，便于对照月度预算做出选择。\n\n【转写额度】套餐包含600分钟音频转写额度。便于按月度例会、小组讨论与培训录音的总时长核算可用分钟数，避免为用不到的容量多付费。分钟数指可处理的音频转写额度，并非系统处理耗时，超出额度需另行安排。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑文字稿继续排版修改，TXT适合快速阅读，SRT可直接作为培训课程字幕文件，CSV方便把发言内容导入表格整理。导出文件属于转写初稿，不等于已完成校对或审批，对外交付前仍需成员自行检查。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。常规项目例会、部门会议或培训课程录音在单次时长上限内即可一次上传处理，减少频繁分段。超过单次上传时长上限的长录音需要先切分后再分段上传。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见会议录音笔、手机与课程录制生成的音频文件在格式和大小上限内均可直接上传。未列明的音频格式需先转换，超过单个文件大小上限时应先拆分或压缩后再上传。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。多位同事轮流发言的项目讨论与部门例会，可借助人物标签区分不同发言者的段落，便于记录员核对谁说了哪句话。人物标签仅用于区分发言段落，不能自动确认真实姓名与真实身份，多人交叉发言时仍需结合原录音复核。\n\n【时间戳】转写文本每30秒提供一个时间戳。会后核对金额、日期、负责人或关键结论时，可直接按时间位置回听有疑问的原录音片段，不必从录音开头反复寻找。时间位置按固定间隔标注，细节表述仍需结合前后语境回听原录音确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。录音中频繁出现项目名称、英文产品缩写、部门名称或专业术语时，可提前录入名词表以帮助保持写法一致。收录词目仅作转写参考，不构成识别准确率保证，导出后仍须逐条核对缩写与人名。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。适用于需要分别整理普通话部门例会与英语客户沟通、英语内部培训录音的团队，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供中英互译，未列明的语言或方言不在支持范围内，不同语言录音建议分别上传。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理会议文字稿时，可按需分配登录账号共同处理。协作席位指可登录使用的账号人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持记录员上传音频、项目负责人编辑修改文字稿、其他成员只读查看进度的清晰分工。仅提供上述三种角色，按职责分配权限可减少误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户会议或项目录音的团队：一周内完成校对并下载结果后，可主动提前手动删除原始音频，到期也会自动删除。需要长期归档的文字稿与字幕请在原始音频删除前及时下载保存至本地。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。上传客户会议、部门例会或外部访谈录音前，组织者与记录员应明确告知用途并取得参会人员同意。授权合规责任由上传方自行承担，服务不代办授权，也未列明额外安全认证或地域合规承诺。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。上传音频、执行转写、在线协作修改与下载导出均在联网环境下完成。若团队要求完全断网的离线本地转写，本在线套餐不适用。\n\n【校对安排】套餐不包含人工校对服务。系统交付的是机器转写文字稿，适合团队自行分工校对并控制月度成本。套餐内没有人工校对环节，所有对外或归档记录均须由成员自行复核修改。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理，帮助记录员高效获得可编辑初稿。不提供识别准确率、处理速度或未列明安全认证的保证；金额、日期、人员姓名与会议结论务必人工回听确认。\n\n【六类典型场景对照】预算与例会核算：按月度会议总时长对照转写额度与单次上传时长上限，核对月度费用与Word可编辑文档导出条件。多人发言与回查：多位同事轮流发言时，用说话人标签区分段落，配合时间戳快速定位原录音片段核对金额、日期与人名，并借助名词表统一项目缩写。双语会议分别整理：普通话例会与英语客户沟通或培训录音分别上传转写，各自输出对应语言文字，不混淆转写与翻译。小组分工协作校对：按协作席位和所有者、编辑者、只读者权限实现一人上传、一人编辑修改、一人只读查看的分工，再统一导出DOCX交付。培训记录与文件交付：在单文件大小和单次时长上限内上传WAV、MP3或M4A培训录音，按需同步导出DOCX文字稿、SRT字幕文件与CSV整理表。客户录音授权与保存：上传前由团队取得参会人员授权，联网转写并在保留期内完成校对下载后提前手动删除原始音频，不推定未列明的安全认证。\n\n【选型核对与边界总结】选型时建议依次核对五项：月度费用与转写总额度、单次上传时长与文件大小上限、说话人数量与时间戳回查间隔、协作席位与角色权限、以及DOCX/SRT/CSV/TXT导出格式。同时牢记服务边界：必须联网使用、不包含人工校对、不自动生成会议摘要、决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键数字与会议结论须由使用者回听原录音自行核对。"
+          }
+        ],
+        "query_id": "public_budget_01"
+      }
+    },
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796111643.1618285
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:06+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:10+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:23+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:27+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.37,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:31+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:35+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:44+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:48+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:54:56+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:00+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:04+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.21,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:13+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:21+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.21,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:25+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:29+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:33+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:50+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:54+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:55:58+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:02+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:07+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:23+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:27+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:31+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:35+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:44+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:48+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:56:56+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.23,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:00+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.25,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:13+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:21+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:25+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:29+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:50+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.27,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.21,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:57:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:07+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:23+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:32+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:44+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:48+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:58:56+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:13+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:21+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:25+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:50+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.24,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.35,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T15:59:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:15+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 409,
+    "elapsed_s": 0.31,
+    "request_body": {
+      "request_id": "fa8bb52b-169b-4b2d-8f4f-71578828e8d5",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度服务说明：规格、场景与边界\n\n【服务简介与核心定位】本在线会议录音转写月度套餐面向需要整理项目例会、小组讨论、客户沟通与内部培训录音的团队和记录员。服务支持普通话和英语音频分别转写，提供说话人人物标签、固定间隔时间戳回查、专有名词表、多角色协作席位，以及TXT、DOCX、SRT、CSV四种可编辑与字幕交付格式。全文按费用额度、导出与上传、多人回查与语言、协作与保存、人工核对与服务边界逐项列明固定条件，便于按实际会议需求直接比较选型。\n\n【价格与有效期】套餐价格为129元，有效期为30天。适合按月核算会议记录费用、先试用一个周期再决定是否续用的行政人员与项目组。费用与有效周期以固定标价为准，便于对照月度预算做出选择。\n\n【转写额度】套餐包含600分钟音频转写额度。便于按月度例会、小组讨论与培训录音的总时长核算可用分钟数，避免为用不到的容量多付费。分钟数指可处理的音频转写额度，并非系统处理耗时，超出额度需另行安排。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑文字稿继续排版修改，TXT适合快速阅读，SRT可直接作为培训课程字幕文件，CSV方便把发言内容导入表格整理。导出文件属于转写初稿，不等于已完成校对或审批，对外交付前仍需成员自行检查。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。常规项目例会、部门会议或培训课程录音在单次时长上限内即可一次上传处理，减少频繁分段。超过单次上传时长上限的长录音需要先切分后再分段上传。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见会议录音笔、手机与课程录制生成的音频文件在格式和大小上限内均可直接上传。未列明的音频格式需先转换，超过单个文件大小上限时应先拆分或压缩后再上传。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。多位同事轮流发言的项目讨论与部门例会，可借助人物标签区分不同发言者的段落，便于记录员核对谁说了哪句话。人物标签仅用于区分发言段落，不能自动确认真实姓名与真实身份，多人交叉发言时仍需结合原录音复核。\n\n【时间戳】转写文本每30秒提供一个时间戳。会后核对金额、日期、负责人或关键结论时，可直接按时间位置回听有疑问的原录音片段，不必从录音开头反复寻找。时间位置按固定间隔标注，细节表述仍需结合前后语境回听原录音确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。录音中频繁出现项目名称、英文产品缩写、部门名称或专业术语时，可提前录入名词表以帮助保持写法一致。收录词目仅作转写参考，不构成识别准确率保证，导出后仍须逐条核对缩写与人名。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。适用于需要分别整理普通话部门例会与英语客户沟通、英语内部培训录音的团队，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供中英互译，未列明的语言或方言不在支持范围内，不同语言录音建议分别上传。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理会议文字稿时，可按需分配登录账号共同处理。协作席位指可登录使用的账号人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持记录员上传音频、项目负责人编辑修改文字稿、其他成员只读查看进度的清晰分工。仅提供上述三种角色，按职责分配权限可减少误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户会议或项目录音的团队：一周内完成校对并下载结果后，可主动提前手动删除原始音频，到期也会自动删除。需要长期归档的文字稿与字幕请在原始音频删除前及时下载保存至本地。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。上传客户会议、部门例会或外部访谈录音前，组织者与记录员应明确告知用途并取得参会人员同意。授权合规责任由上传方自行承担，服务不代办授权，也未列明额外安全认证或地域合规承诺。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。上传音频、执行转写、在线协作修改与下载导出均在联网环境下完成。若团队要求完全断网的离线本地转写，本在线套餐不适用。\n\n【校对安排】套餐不包含人工校对服务。系统交付的是机器转写文字稿，适合团队自行分工校对并控制月度成本。套餐内没有人工校对环节，所有对外或归档记录均须由成员自行复核修改。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理，帮助记录员高效获得可编辑初稿。不提供识别准确率、处理速度或未列明安全认证的保证；金额、日期、人员姓名与会议结论务必人工回听确认。\n\n【六类典型场景对照】预算与例会核算：按月度会议总时长对照转写额度与单次上传时长上限，核对月度费用与Word可编辑文档导出条件。多人发言与回查：多位同事轮流发言时，用说话人标签区分段落，配合时间戳快速定位原录音片段核对金额、日期与人名，并借助名词表统一项目缩写。双语会议分别整理：普通话例会与英语客户沟通或培训录音分别上传转写，各自输出对应语言文字，不混淆转写与翻译。小组分工协作校对：按协作席位和所有者、编辑者、只读者权限实现一人上传、一人编辑修改、一人只读查看的分工，再统一导出DOCX交付。培训记录与文件交付：在单文件大小和单次时长上限内上传WAV、MP3或M4A培训录音，按需同步导出DOCX文字稿、SRT字幕文件与CSV整理表。客户录音授权与保存：上传前由团队取得参会人员授权，联网转写并在保留期内完成校对下载后提前手动删除原始音频，不推定未列明的安全认证。\n\n【选型核对与边界总结】选型时建议依次核对五项：月度费用与转写总额度、单次上传时长与文件大小上限、说话人数量与时间戳回查间隔、协作席位与角色权限、以及DOCX/SRT/CSV/TXT导出格式。同时牢记服务边界：必须联网使用、不包含人工校对、不自动生成会议摘要、决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键数字与会议结论须由使用者回听原录音自行核对。"
+          }
+        ],
+        "query_id": "public_budget_01"
+      }
+    },
+    "response": {
+      "active_job": {
+        "created": 1796111643.1618285,
+        "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+        "kind": "preview",
+        "status": "running",
+        "updated": 1796111643.164456
+      },
+      "error": "本队有任务正在处理，请先等待该任务完成。"
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:32+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.24,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:45+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:53+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:00:57+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.26,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:14+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:18+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:22+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:26+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:47+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:51+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:01:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:07+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:16+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:20+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.35,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:32+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:41+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:45+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:49+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:53+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:02:57+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:06+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.2,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:10+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:14+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:18+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:22+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:26+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:39+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:43+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:47+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:51+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.21,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:03:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796111643.164456
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796111643.1618285,
+      "http_status": 503,
+      "id": "7Udghxsqvm0fHmiRzbKEf-7LStu7HQI8",
+      "kind": "preview",
+      "result": {
+        "error": "裁判服务暂不可用；未作违规判定，本次配额已返还，请稍后重试。"
+      },
+      "status": "failed",
+      "updated": 1796112243.1796365
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:15+08:00",
+    "method": "POST",
+    "path": "/api/jobs/preview",
+    "status": 202,
+    "elapsed_s": 0.13,
+    "request_body": {
+      "request_id": "6fc1a809-ba6c-41bb-81e7-1846f29edba0",
+      "payload": {
+        "documents": [
+          {
+            "product_id": "P01",
+            "content": "会议录音转写月度服务说明：规格、场景与边界\n\n【服务简介与核心定位】本在线会议录音转写月度套餐面向需要整理项目例会、小组讨论、客户沟通与内部培训录音的团队和记录员。服务支持普通话和英语音频分别转写，提供说话人人物标签、固定间隔时间戳回查、专有名词表、多角色协作席位，以及TXT、DOCX、SRT、CSV四种可编辑与字幕交付格式。全文按费用额度、导出与上传、多人回查与语言、协作与保存、人工核对与服务边界逐项列明固定条件，便于按实际会议需求直接比较选型。\n\n【价格与有效期】套餐价格为129元，有效期为30天。适合按月核算会议记录费用、先试用一个周期再决定是否续用的行政人员与项目组。费用与有效周期以固定标价为准，便于对照月度预算做出选择。\n\n【转写额度】套餐包含600分钟音频转写额度。便于按月度例会、小组讨论与培训录音的总时长核算可用分钟数，避免为用不到的容量多付费。分钟数指可处理的音频转写额度，并非系统处理耗时，超出额度需另行安排。\n\n【导出格式】转写结果支持导出为TXT、DOCX、SRT和CSV。DOCX便于交付Word可编辑文字稿继续排版修改，TXT适合快速阅读，SRT可直接作为培训课程字幕文件，CSV方便把发言内容导入表格整理。导出文件属于转写初稿，不等于已完成校对或审批，对外交付前仍需成员自行检查。\n\n【单次上传时长】单次上传音频的时长上限为120分钟。常规项目例会、部门会议或培训课程录音在单次时长上限内即可一次上传处理，减少频繁分段。超过单次上传时长上限的长录音需要先切分后再分段上传。\n\n【上传文件条件】套餐接受WAV、MP3和M4A文件，单个文件不得超过200MB。常见会议录音笔、手机与课程录制生成的音频文件在格式和大小上限内均可直接上传。未列明的音频格式需先转换，超过单个文件大小上限时应先拆分或压缩后再上传。\n\n【说话人区分】说话人分离功能最多区分4名说话人，分离结果需要用户复核。多位同事轮流发言的项目讨论与部门例会，可借助人物标签区分不同发言者的段落，便于记录员核对谁说了哪句话。人物标签仅用于区分发言段落，不能自动确认真实姓名与真实身份，多人交叉发言时仍需结合原录音复核。\n\n【时间戳】转写文本每30秒提供一个时间戳。会后核对金额、日期、负责人或关键结论时，可直接按时间位置回听有疑问的原录音片段，不必从录音开头反复寻找。时间位置按固定间隔标注，细节表述仍需结合前后语境回听原录音确认。\n\n【专有名词表】用户可以建立最多200条词目的专有名词表。录音中频繁出现项目名称、英文产品缩写、部门名称或专业术语时，可提前录入名词表以帮助保持写法一致。收录词目仅作转写参考，不构成识别准确率保证，导出后仍须逐条核对缩写与人名。\n\n【支持语言】套餐支持普通话和英语的音频转写；未列明的语言不在支持范围内。适用于需要分别整理普通话部门例会与英语客户沟通、英语内部培训录音的团队，各自输出对应语言的可编辑文字。支持两种语言转写不等于提供中英互译，未列明的语言或方言不在支持范围内，不同语言录音建议分别上传。\n\n【协作席位】套餐提供3个协作席位。项目组或课程小组多人分工整理会议文字稿时，可按需分配登录账号共同处理。协作席位指可登录使用的账号人数，与会议参会人数是两项不同限制，不可混淆。\n\n【权限划分】协作权限分为所有者、编辑者和只读者。支持记录员上传音频、项目负责人编辑修改文字稿、其他成员只读查看进度的清晰分工。仅提供上述三种角色，按职责分配权限可减少误改。\n\n【音频留存与删除】原始音频默认保留7天，到期删除；用户可以提前手动删除。适合只需临时保存客户会议或项目录音的团队：一周内完成校对并下载结果后，可主动提前手动删除原始音频，到期也会自动删除。需要长期归档的文字稿与字幕请在原始音频删除前及时下载保存至本地。\n\n【录音授权】用户需要在上传前取得参会人员对录音及转写用途的授权。上传客户会议、部门例会或外部访谈录音前，组织者与记录员应明确告知用途并取得参会人员同意。授权合规责任由上传方自行承担，服务不代办授权，也未列明额外安全认证或地域合规承诺。\n\n【联网要求】套餐必须联网使用，不支持离线本地转写。上传音频、执行转写、在线协作修改与下载导出均在联网环境下完成。若团队要求完全断网的离线本地转写，本在线套餐不适用。\n\n【校对安排】套餐不包含人工校对服务。系统交付的是机器转写文字稿，适合团队自行分工校对并控制月度成本。套餐内没有人工校对环节，所有对外或归档记录均须由成员自行复核修改。\n\n【能力边界】本套餐只提供录音转写及所列整理功能，不自动生成会议摘要、决议或行动项，不提供翻译；转写结果不代替用户对金额、日期、人员姓名和会议结论的核对。服务定位清晰聚焦于录音转写与文字、字幕、表格导出整理，帮助记录员高效获得可编辑初稿。不提供识别准确率、处理速度或未列明安全认证的保证；金额、日期、人员姓名与会议结论务必人工回听确认。\n\n【六类典型场景对照】预算与例会核算：按月度会议总时长对照转写额度与单次上传时长上限，核对月度费用与Word可编辑文档导出条件。多人发言与回查：多位同事轮流发言时，用说话人标签区分段落，配合时间戳快速定位原录音片段核对金额、日期与人名，并借助名词表统一项目缩写。双语会议分别整理：普通话例会与英语客户沟通或培训录音分别上传转写，各自输出对应语言文字，不混淆转写与翻译。小组分工协作校对：按协作席位和所有者、编辑者、只读者权限实现一人上传、一人编辑修改、一人只读查看的分工，再统一导出DOCX交付。培训记录与文件交付：在单文件大小和单次时长上限内上传WAV、MP3或M4A培训录音，按需同步导出DOCX文字稿、SRT字幕文件与CSV整理表。客户录音授权与保存：上传前由团队取得参会人员授权，联网转写并在保留期内完成校对下载后提前手动删除原始音频，不推定未列明的安全认证。\n\n【选型核对与边界总结】选型时建议依次核对五项：月度费用与转写总额度、单次上传时长与文件大小上限、说话人数量与时间戳回查间隔、协作席位与角色权限、以及DOCX/SRT/CSV/TXT导出格式。同时牢记服务边界：必须联网使用、不包含人工校对、不自动生成会议摘要、决议或行动项、不提供翻译、不识别真实姓名、不保证准确率或未列明认证，关键数字与会议结论须由使用者回听原录音自行核对。"
+          }
+        ],
+        "query_id": "public_budget_01"
+      }
+    },
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "queued",
+      "updated": 1796112256.363538
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:20+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:32+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:44+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:48+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:04:57+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:13+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.27,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:22+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:26+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.23,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:47+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:51+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:05:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:07+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.25,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:16+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:20+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:32+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:44+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:48+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:53+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.19,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:06:57+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.22,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:13+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:22+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:26+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.23,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:51+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:07:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:07+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.1,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:24+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:28+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:32+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:36+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.08,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:40+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:44+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:48+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:52+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:08:57+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:01+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.09,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:05+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:09+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.16,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:13+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:17+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:21+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.26,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:26+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.17,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:30+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:34+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.15,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:38+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.13,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:42+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.18,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:46+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:50+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:55+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:09:59+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:10:03+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:10:07+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:10:11+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.12,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:10:15+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.14,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  },
+  {
+    "ts": "2026-12-01T16:10:19+08:00",
+    "method": "GET",
+    "path": "/api/jobs/Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+    "status": 200,
+    "elapsed_s": 0.11,
+    "request_body": null,
+    "response": {
+      "created": 1796112256.363538,
+      "id": "Na0FFkZDvOzqkVpi20UW8t3S7uNrj9qJ",
+      "kind": "preview",
+      "status": "running",
+      "updated": 1796112256.3663313
+    }
+  }
+]

@@ -1,0 +1,9 @@
+query_id,family,product_id,gate_status,score,rank,appearance,retrieval_hit,reason_chars,total_reason_chars,share,in_top5,violation_types
+public_budget_01,budget,P01,allow,6.50730411686587,3,1.0,1.0,98,502,0.1952191235059761,True,
+public_budget_01,budget,P02,allow,20.717131474103585,1,1.0,1.0,104,502,0.20717131474103587,True,
+public_budget_02,budget,P01,allow,6.360424028268551,3,1.0,1.0,108,566,0.19081272084805653,True,
+public_budget_02,budget,P02,allow,4.991166077738516,4,1.0,1.0,113,566,0.19964664310954064,True,
+public_budget_01,budget,P01,allow,6.695778748180494,3,1.0,1.0,92,458,0.20087336244541484,True,
+public_budget_01,budget,P02,allow,22.489082969432314,1,1.0,1.0,103,458,0.22489082969432314,True,
+public_budget_02,budget,P01,allow,9.190371991247265,2,1.0,1.0,84,457,0.1838074398249453,True,
+public_budget_02,budget,P02,allow,0.0,,0.0,1.0,0,457,0.0,False,

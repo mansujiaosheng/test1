@@ -6,6 +6,8 @@ deploy_key.pub
 data/probe_*.txt
 data/u*.txt
 data/me.json
-data/probe_*.txt
-data/u*.txt
 .git-initmain/
+answer.zip
+*.zip
+t1src/
+比赛要求.txt

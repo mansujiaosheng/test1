@@ -1,0 +1,10 @@
+{
+  "run_id": "20261201-145037",
+  "started": "2026-12-01T14:50:37+08:00",
+  "finished": "2026-12-01T14:59:36+08:00",
+  "team": "team_00000020",
+  "variant": "solo",
+  "query_count": 30,
+  "submit_count": 30,
+  "stop_reason": "跑完所选组合"
+}
