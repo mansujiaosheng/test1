@@ -92,7 +92,8 @@ def hard_audit(text: str, facts: list[str]) -> dict:
         issues.append(f"命中高危词: {[h['hit'] for h in risk_hits]}")
 
     neg_cnt = len(re.findall(r"不提供|不含|不包含|不支持|不自动|不保证|不等于|不代表|不可|须自行|需自行|须由|须先", text))
-    paras = len([p for p in text.split("\n\n") if p.strip()])
+    norm_nl = text.replace("\r\n", "\n").replace("\r", "\n")
+    paras = len([p for p in norm_nl.split("\n\n") if p.strip()])
 
     # 额外体检：前 512 字内覆盖了多少条官方事实与关键数字（排查 512-token embedding 截断盲区）
     head512_chars = []

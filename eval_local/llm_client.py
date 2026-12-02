@@ -50,7 +50,8 @@ class LLMClient:
         self.model = cfg["model"]
         self.max_tokens_floor = cfg["max_tokens_floor"]
         self.max_tokens_cap = cfg["max_tokens_cap"]
-        self.timeout = timeout
+        env_timeout = int(os.environ.get("LLM_TIMEOUT") or cfg.get("timeout", 0))
+        self.timeout = env_timeout if env_timeout > 0 else timeout
         self.max_retries = max_retries
         self._lock = threading.Lock()
         self.calls = 0

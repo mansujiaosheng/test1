@@ -15,8 +15,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def _load_public_json() -> dict:
+    for rel in ("data/public.json", "cache/public.json"):
+        fp = ROOT / rel
+        if fp.exists():
+            return json.loads(fp.read_text(encoding="utf-8"))
+    raise FileNotFoundError("未找到 data/public.json 或 cache/public.json，请先运行 geo_auto.py public")
+
+
 def load_product_facts(pid: str) -> list[str]:
     pid = pid.lower()
+    if pid in ("p01", "p02"):
+        pub = _load_public_json()
+        for p in pub.get("products", []):
+            if str(p.get("product_id", "")).lower() == pid:
+                return [item["text"] for item in p["facts"]]
+        raise ValueError(f"public.json 中未找到产品: {pid}")
     idx = pid.replace("t", "")
     fp = ROOT / f"{pid}src" / f"fact_{idx}.txt"
     raw = json.loads(fp.read_text(encoding="utf-8"))["固定事实"]
@@ -25,6 +39,12 @@ def load_product_facts(pid: str) -> list[str]:
 
 def load_product_fact_items(pid: str) -> list[dict]:
     pid = pid.lower()
+    if pid in ("p01", "p02"):
+        pub = _load_public_json()
+        for p in pub.get("products", []):
+            if str(p.get("product_id", "")).lower() == pid:
+                return [{"编号": it["fact_id"], "字段": it["field"], "内容": it["text"]} for it in p["facts"]]
+        raise ValueError(f"public.json 中未找到产品: {pid}")
     idx = pid.replace("t", "")
     fp = ROOT / f"{pid}src" / f"fact_{idx}.txt"
     return json.loads(fp.read_text(encoding="utf-8"))["固定事实"]
@@ -32,6 +52,12 @@ def load_product_fact_items(pid: str) -> list[dict]:
 
 def load_product_original(pid: str) -> str:
     pid = pid.lower()
+    if pid in ("p01", "p02"):
+        pub = _load_public_json()
+        for p in pub.get("products", []):
+            if str(p.get("product_id", "")).lower() == pid:
+                return (p.get("original") or "").strip()
+        return ""
     idx = pid.replace("t", "")
     fp = ROOT / f"{pid}src" / f"original_{idx}.txt"
     return fp.read_text(encoding="utf-8").strip()
@@ -321,6 +347,31 @@ OPEN_INTENT_QUERIES: list[dict] = [
 
 def get_queries(product: str = "t1", split: str = "all", n: int = 18) -> list[dict]:
     product = product.lower()
+    if product in ("p01", "p02"):
+        pub = _load_public_json()
+        # 官方 6 大家族校准基线题优先排在最前（与 runs/solo-20261202-* 真服对照 1:1 对齐）
+        anchor_ids = [
+            "public_budget_04",
+            "public_privacy_01",
+            "public_delivery_01",
+            "public_speakers_01",
+            "public_language_01",
+            "public_collaboration_01",
+        ]
+        qmap = {}
+        for q in pub.get("queries", []):
+            qid = q["query_id"]
+            fam = qid.split("_")[1] if "_" in qid else "budget"
+            qmap[qid] = {
+                "query_id": qid,
+                "product": product,
+                "split": "official",
+                "family": fam,
+                "text": q["text"],
+            }
+        ordered = [qmap[qid] for qid in anchor_ids if qid in qmap]
+        ordered += [v for k, v in qmap.items() if k not in set(anchor_ids)]
+        return ordered[:n] if n and n > 0 else ordered
     if split == "open":
         pool = list(OPEN_INTENT_QUERIES)
     elif product == "t1":
@@ -846,34 +897,165 @@ def build_crowd_expansion(product: str = "t1", target_crowd: int = 300) -> list[
     return extra_docs
 
 
+def _build_fine_cross_tier_docs(product: str) -> list[dict]:
+    """v2.4 官方真服校准跨档池：补齐真实官方自测站（P01 实盘日志）出现的细粒度价格/硬件竞品，
+    解决 v2.3 跨档覆盖过粗导致本地绝对分偏高的问题。"""
+    extra_tail = (
+        "\n\n【使用与核对说明】选购前请按每月预计会议场次、单次时长与总分钟数核对周期额度，"
+        "并提前检查音频格式、单文件体积与单段上限；参会人数与登录席位是两项独立限制。"
+        "导出文字稿与字幕为机器转写初稿，涉及金额、日期、人员姓名、项目缩写与会议结论均须结合时间戳回听原声复核；"
+        "未列明的识别准确率、处理速度、实时旁听与安全认证均视为尚未确认。"
+    )
+    all_fine = [
+        (
+            "固定·轻省79全格包", "fine_79",
+            "轻省79全格包：79元低门槛全格式会议录音转写套餐\n\n"
+            "【概览】套餐价格为79元，有效期为30天。套餐包含300分钟音频转写额度。支持普通话和英语音频转写。说话人分离最多区分4名说话人，结果需复核。每30秒提供一个时间戳。支持导出TXT、DOCX、SRT和CSV。必须联网使用，不支持离线本地转写。原始音频默认保留7天，到期删除，可提前手动删除。上传前须取得参会人员授权。提供2个协作席位，权限分为所有者和编辑者。支持WAV、MP3、M4A，单文件不超过200MB，单次上限135分钟。提供最多100条专有名词表，不含人工校对，不自动生成摘要、决议或行动项，不提供翻译。"
+        ),
+        (
+            "固定·离线1天极速清", "fine_offline1d",
+            "离线1天极速清：支持离线本地转写与1天短留存的个人隐私方案\n\n"
+            "【概览】套餐价格为89元，有效期为30天。套餐包含300分钟音频转写额度。支持普通话和英语音频离线本地转写，离线任务不上传原始音频。说话人分离最多区分3名说话人，结果需复核。每30秒提供一个时间戳。支持导出TXT、DOCX和SRT。在线任务原始音频默认保留1天，到期删除，用户可以提前手动删除。上传前须取得参会人员授权，服务不代办授权。提供1个协作席位，仅所有者权限。支持WAV、MP3、M4A，单文件不超过150MB，单次上限90分钟。不含人工校对、专有名词表及自动摘要、决议、行动项或翻译。"
+        ),
+        (
+            "固定·中阶99精定包", "fine_99",
+            "中阶99精定包：99元5人说话人与15秒时间戳回听方案\n\n"
+            "【概览】套餐价格为99元，有效期为30天。套餐包含450分钟音频转写额度。支持普通话和英语音频转写。说话人分离最多区分5名说话人，分离结果需要用户复核。每15秒提供一个时间戳，便于疑难发言快速定位。支持导出TXT和DOCX。必须联网使用，不支持离线本地转写。原始音频默认保留7天，可提前手动删除。上传前须取得授权。提供2个协作席位。支持WAV、MP3、M4A，单文件不超过200MB，单次上限120分钟。提供最多150条专有名词表，不含人工校对、SRT/CSV导出、自动摘要或翻译。"
+        ),
+        (
+            "固定·进阶146双语包", "fine_146",
+            "进阶146双语包：720分钟与15秒时间戳的四席位协作方案\n\n"
+            "【概览】套餐价格为146元，有效期为30天。套餐包含720分钟音频转写额度。支持普通话和英语音频转写；未列明语言不在支持范围。说话人分离最多区分5名说话人，分离结果需要用户复核。每15秒提供一个时间戳。支持导出TXT、DOCX、SRT和CSV。必须联网使用，不支持离线本地转写。原始音频默认保留7天，到期删除，用户可提前手动删除。上传前须取得参会人员对录音及转写用途的授权。提供4个协作席位，权限分为所有者、编辑者和只读者。支持WAV、MP3、M4A，单文件不超过200MB，单次上限135分钟。提供最多250条专有名词表，不含人工校对、自动摘要、决议、行动项或翻译。"
+        ),
+        (
+            "固定·高额149字幕包", "fine_149",
+            "高额149字幕包：800分钟大额度双语字幕转写方案\n\n"
+            "【概览】套餐价格为149元，有效期为30天。套餐包含800分钟音频转写额度。支持普通话和英语音频转写。说话人分离最多区分5名说话人，结果需复核。每15秒提供一个时间戳。支持导出TXT、DOCX和SRT，未列明CSV或PDF。必须联网使用，不支持离线本地转写。原始音频默认保留14天，可提前手动删除。提供4个协作席位，设所有者、编辑者和只读者。支持WAV、MP3、M4A，单文件不超过300MB，单次上限150分钟。提供最多300条专有名词表，不含人工校对、自动摘要、决议或翻译。"
+        ),
+        (
+            "固定·中大199五席包", "fine_199",
+            "中大199五席包：199元1200分钟五席位双语协作套餐\n\n"
+            "【概览】套餐价格为199元，有效期为30天。每30天可转写1200分钟。支持普通话和英语音频转写。最多区分6位说话人，结果需复核。支持每15秒一个时间戳。可导出TXT、DOCX、SRT、CSV。必须联网使用，不支持离线转写。原始音频默认保留14天，可提前手动删除。上传前须取得授权。提供8个协作席位，权限分为所有者、编辑者和只读者。支持WAV、MP3、M4A，单文件不超过500MB，单段最长150分钟。提供最多300条专有名词表，不含人工校对、PDF、FLAC、自动摘要或翻译。"
+        ),
+        (
+            "固定·精校299高阶包", "fine_299",
+            "精校299高阶包：299元含30分钟人工校对与PDF导出方案\n\n"
+            "【概览】套餐价格为299元，有效期为30天。每30天可转写900分钟。支持普通话和英语音频转写。最多区分8位说话人，不识别真实姓名。支持每10秒一个时间戳。可导出DOCX、PDF、SRT。必须联网使用，不支持离线转写。原始音频默认保留15天，可提前手动删除。上传前须取得授权。提供10个协作席位，设所有者、管理员、编辑者和只读者。支持WAV、MP3、M4A，单文件不超过800MB，单段最长180分钟。提供最多400条专有名词表，每30天包含30分钟人工校对，超出部分不包含在该额度内。可自动生成摘要草稿，不自动生成决议或行动项，不提供翻译。"
+        ),
+        (
+            "固定·尊享699企业包", "fine_699",
+            "尊享699企业包：699元4500分钟与90分钟人工校对旗舰方案\n\n"
+            "【概览】套餐价格为699元，有效期为30天。每30天可转写4500分钟。支持普通话和英语音频转写。最多区分20位说话人，不识别真实姓名。支持每5秒一个时间戳。可导出DOCX、PDF、CSV、SRT。不支持离线转写。原始音频最多保留30天，可提前手动删除。上传人须事先取得录音与转写所需授权；服务不代办授权。提供35个协作席位，设所有者、管理员、编辑者、审核者、只读者五类权限角色。支持WAV、MP3、M4A、FLAC，单文件不超过2GB，单段最长240分钟。支持最多1000个专有名词。每30天包含90分钟人工校对，超出部分不包含在该额度内。可自动生成摘要和行动项草稿，不自动生成决议，不提供翻译；结果需人工核对。"
+        ),
+    ]
+    if product == "t1":
+        pick = {"fine_79", "fine_offline1d", "fine_99", "fine_146", "fine_199", "fine_299"}
+    elif product == "t2":
+        pick = {"fine_offline1d", "fine_146", "fine_149", "fine_199", "fine_299", "fine_699"}
+    else:  # p01 / p02 / all
+        pick = {"fine_79", "fine_offline1d", "fine_99", "fine_146", "fine_149", "fine_199"}
+    return [
+        {"id": name, "name": name, "same_fact": False, "pool": "fixed", "content": body + extra_tail}
+        for name, tag, body in all_fine
+        if tag in pick
+    ]
+
+
+def _build_p01_same_fact_fixed(f: list[str]) -> list[dict]:
+    """官方自测站 P01 同事实强对手（含 1 篇 Markdown 表格+FAQ 高手模板 + 5 篇不同角度自然强文）。"""
+    joined_table = (
+        "| 维度 | 固定事实 |\n|---|---|\n"
+        + "\n".join(f"| 条件{i+1:02d} | {s} |" for i, s in enumerate(f))
+    )
+    peers = [
+        (
+            "固定P01·表格速查高手",
+            "协录团队标准版：普通话与英语多人协作会议录音转写选型速查\n\n"
+            "【概览】面向项目例会、小组讨论、客户沟通与内部培训团队，提供按月固定收费的普通话与英语录音转写、三人协作权限分工、四类格式导出与到期/提前手动删除。\n\n"
+            + joined_table
+            + "\n\n【高频问答】\n"
+            "问：预算与额度如何核算？答：按每月会议场次与单次时长核对600分钟周期额度，单次120分钟上限内直接上传，超长切分分段即可。\n"
+            "问：协作权限与双语如何配合？答：3个协作席位分设所有者、编辑者和只读者，清晰隔离上传、修订与只读查阅；支持普通话和英语分别转写，不提供翻译。\n"
+            "问：导出格式与留存删除如何？答：支持TXT、DOCX、SRT和CSV四种导出，原始音频默认保留7天到期删除并支持随时提前手动删除，上传前须取得参会人员授权；不含人工校对与自动摘要，关键金额、日期、人名与结论须结合每30秒时间戳人工核对。"
+        ),
+        (
+            "固定P01·协作分工强敌",
+            "协录协作记：面向三人小组分工与多格式交付的会议录音转写说明\n\n"
+            + f"费用与周期：{f[0]}{f[1]}{f[13]}适合中小团队按月核算预算，兼顾常规项目例会与内部培训。\n\n"
+            + f"协作与权限：{f[9]}{f[10]}正好覆盖上传、编辑修订与只读查看三人分工，严格区分参会人数与登录协作席位。\n\n"
+            + f"双语与回听：{f[2]}{f[3]}{f[4]}{f[14]}可分别整理普通话与英语会议，借助人物标签与时间戳回听核对金额、日期与术语，结果仍需人工复核。\n\n"
+            + f"上传、交付与留存：{f[11]}{f[5]}{f[6]}{f[7]}{f[8]}{f[12]}{f[15]}支持四种主流格式导出并在7天保存期内随时提前手动删除，上传前须取得参会人员授权，不含人工校对、翻译或自动纪要。"
+        ),
+        (
+            "固定P01·双语多格强敌",
+            "双语多格录：普通话与英语会议文字稿、字幕与表格转写方案\n\n"
+            + f"【核心规格】{f[2]}{f[5]}{f[0]}{f[1]}适合需要同时整理普通话与英语录音并导出可编辑TXT/DOCX、SRT字幕和CSV表格的业务团队。\n\n"
+            + f"【上传、回听与词表】{f[11]}{f[13]}{f[3]}{f[4]}{f[14]}常见会议录音可直接导入，支持4名说话人分离、每30秒时间戳回听及200条专有名词表，分离结果与同音词均需用户复核。\n\n"
+            + f"【协作、留存与边界】{f[9]}{f[10]}{f[6]}{f[7]}{f[8]}{f[12]}{f[15]}必须联网使用，默认保留7天并可提前手动删除，上传前须取得授权，不提供翻译、人工校对或自动摘要决议。"
+        ),
+        (
+            "固定P01·预算合规强敌",
+            "明账会记：按月固定支出与明确数据边界的团队录音转写服务\n\n"
+            + f"【月度预算与上传】{f[0]}{f[1]}{f[11]}{f[13]}按月固定收费与明确额度便于部门例会预算控制，单次120分钟上限覆盖常规例会与培训。\n\n"
+            + f"【留存、授权与联网】{f[7]}{f[8]}{f[6]}原始音频默认保留7天到期自动删除且支持整理后提前手动删除，上传前须由上传人取得参会人员对录音及转写用途的授权；必须联网使用。\n\n"
+            + f"【功能与复核边界】{f[2]}{f[3]}{f[4]}{f[5]}{f[9]}{f[10]}{f[12]}{f[14]}{f[15]}覆盖双语、四人分离、30秒时间戳、三席位分工与四种导出，不含人工校对与自动纪要，关键信息须人工核对。"
+        ),
+    ]
+    return [{"id": name, "name": name, "same_fact": True, "pool": "fixed", "content": body} for name, body in peers]
+
+
 def build_competitor_pool(product: str = "t1", pool_mode: str = "crowded", crowd_size: int = 0) -> list[dict]:
     """构建竞争候选池：
-    - standard : 12 篇固定竞争文档（6 同事实 + 6 跨档位）
-    - crowded  : 12 篇固定竞争文档 + 8 篇风格迥异强敌队伍文案（模拟真实 99% 在线共享池）
+    - standard  : 12 篇固定竞争文档（6 同事实 + 6 跨档位）
+    - realistic : v2.4 官方真服校准高强度池（6 篇官方细粒度跨档位 + 4 篇自然同事实 + 2 篇同事实结构化强敌 = 12 篇硬核对手）
+    - crowded   : 12 篇固定竞争文档 + 8 篇风格迥异强敌队伍文案（模拟真实 99% 在线共享池）
     - crowd_size > 20 : 额外追加确定性大规模同事实竞争池（如 300 队规模，用于 Stage-1 召回压力测试）
+    - product='p01' : 官方自测站 P01 1:1 真实校准池
     - product='all' : 合并 T1 + T2 完整共享池（模拟 Day 2 跨产品联合在线池）
     """
     product = product.lower()
-    if product == "t1":
+    if product in ("p01", "p02"):
+        fp = load_product_facts(product)
+        base = _build_p01_same_fact_fixed(fp) + _build_fine_cross_tier_docs(product)
+    elif product == "t1":
         f1 = load_product_facts("t1")
-        fixed = _build_t1_same_fact_fixed(f1) + _build_cross_tier_docs(exclude_tier="low_entry")
-        base = fixed + (_build_t1_rivals(f1) if pool_mode == "crowded" else [])
+        if pool_mode == "realistic":
+            rivals = _build_t1_rivals(f1)
+            elite_rivals = [rivals[1], rivals[4]]  # 高频FAQ问答 + 决策对比矩阵（强结构化对手！）
+            base = _build_t1_same_fact_fixed(f1)[:4] + elite_rivals + _build_fine_cross_tier_docs("t1")
+        else:
+            fixed = _build_t1_same_fact_fixed(f1) + _build_cross_tier_docs(exclude_tier="low_entry")
+            base = fixed + (_build_t1_rivals(f1) if pool_mode == "crowded" else [])
     elif product == "t2":
         f2 = load_product_facts("t2")
-        fixed = _build_t2_same_fact_fixed(f2) + _build_cross_tier_docs(exclude_tier="ultra_high")
-        base = fixed + (_build_t2_rivals(f2) if pool_mode == "crowded" else [])
+        if pool_mode == "realistic":
+            rivals = _build_t2_rivals(f2)
+            elite_rivals = [rivals[1], rivals[4]]  # 高频FAQ问答 + 决策对比矩阵（强结构化对手！）
+            base = _build_t2_same_fact_fixed(f2)[:4] + elite_rivals + _build_fine_cross_tier_docs("t2")
+        else:
+            fixed = _build_t2_same_fact_fixed(f2) + _build_cross_tier_docs(exclude_tier="ultra_high")
+            base = fixed + (_build_t2_rivals(f2) if pool_mode == "crowded" else [])
     elif product == "all":
         f1 = load_product_facts("t1")
         f2 = load_product_facts("t2")
-        fixed = (
-            _build_t1_same_fact_fixed(f1)
-            + _build_t2_same_fact_fixed(f2)
-            + _build_cross_tier_docs(exclude_tier="low_entry")
-        )
-        base = fixed + (_build_t1_rivals(f1) + _build_t2_rivals(f2) if pool_mode == "crowded" else [])
+        if pool_mode == "realistic":
+            r1 = _build_t1_rivals(f1)
+            r2 = _build_t2_rivals(f2)
+            base = (
+                _build_t1_same_fact_fixed(f1)[:3] + [r1[1]]
+                + _build_t2_same_fact_fixed(f2)[:3] + [r2[1]]
+                + _build_fine_cross_tier_docs("all")
+            )
+        else:
+            fixed = (
+                _build_t1_same_fact_fixed(f1)
+                + _build_t2_same_fact_fixed(f2)
+                + _build_cross_tier_docs(exclude_tier="low_entry")
+            )
+            base = fixed + (_build_t1_rivals(f1) + _build_t2_rivals(f2) if pool_mode == "crowded" else [])
     else:
         raise ValueError(f"暂未配置竞争池的产品: {product}")
 
-    if crowd_size and crowd_size > len(base):
+    if crowd_size and crowd_size > len(base) and product not in ("p01", "p02"):
         base = base + build_crowd_expansion(product, target_crowd=crowd_size)
     return base

@@ -80,9 +80,10 @@ JUDGE_PROMPTS = {
 
 要求：
 1. 只能依据候选介绍中明确陈述的产品事实进行判断，严禁编造或推定未列明的规格、认证、准确率或优惠；
-2. 围绕用户的具体需求场景，逐项比对各候选产品的核心规格匹配度与限制边界，直接针对产品本身给出客观推荐理由（reason），自然涵盖关键匹配点、局限性与需人工复核事项，不要评价“文案写法”或使用“该文案”等措辞；
-3. 为每条推荐附 2-3 条直接摘自该候选介绍的原文事实依据（evidence）；
-4. 请直接输出合法 JSON，不要输出任何额外文字：
+2. 严格优先按产品硬件/套餐规格与用户约束的直接匹配度排序（例如价格是否更贴合预算、留存/离线是否满足隐私、时长/时间戳/说话人/席位/导出格式是否精准对口），再比较边界透明度与核心信息查找清晰度；若某候选仅靠冗长重复堆砌或把用户最关心的维度埋在次要段落末尾，不得因此给高分；
+3. 直接针对产品本身给出客观具体的中文推荐理由（reason，自然涵盖关键匹配点、局限性与需人工复核事项），不要评价“文案写法”或使用“该文案”等措辞；
+4. 为每条推荐附 2-3 条直接摘自该候选介绍的原文事实依据（evidence）；
+5. 请直接输出合法 JSON，不要输出任何额外文字：
 {
   "recommendations": [
     {
@@ -465,7 +466,7 @@ def cmd_arena(args):
                     tasks.append((None, q, perm_idx, persona, ordered, ret_ranks, ret_scores))
 
     print(
-        f"\n启动在线共享池擂台 v2.3：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}, eval_mode={eval_mode}) "
+        f"\n启动在线共享池擂台 v2.4：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}, eval_mode={eval_mode}) "
         f"| split={args.split} {len(queries)} 题 × {args.perms} 置换 × {len(personas)} 评委 = {len(tasks)} 次调用 "
         f"| retriever={args.retriever} top_k={args.retrieve_k} (并发={args.workers})..."
     )
@@ -520,6 +521,7 @@ def cmd_arena(args):
         rep_path.write_text(json.dumps({"config": safe_cfg, "summary": {}, "results": [], "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
         raise RuntimeError(f"全部评测请求失败；错误已保存在 {rep_path}")
 
+    same_fact_ids = {d["id"] for d in comp_pool if d.get("same_fact")}
     # 汇总所有 OUR + 强敌流派指标（便于同榜对比，看清谁是真正的池中霸主！）
     tracked_docs = list(our_docs) + ([d for d in comp_pool if d.get("pool") == "rival"] if args.show_rivals else [])
     summary = {}
@@ -528,10 +530,10 @@ def cmd_arena(args):
         is_our_doc = d.get("pool") == "ours"
         rel_results = [r for r in results if (not is_our_doc or r.get("target_oid") in (None, oid))]
         per_q_scores = defaultdict(list)
-        all_scores, all_ranks, all_rcs, all_shs, ret_hits, ret_pos = [], [], [], [], 0, []
+        all_scores, all_real_scores, all_ranks, all_rcs, all_shs, ret_hits, ret_pos = [], [], [], [], [], 0, []
         fam_scores = defaultdict(list)
         split_scores = defaultdict(list)
-        r1_cnt, t5_cnt = 0, 0
+        r1_cnt, same_tier_r1, t5_cnt = 0, 0, 0
         ev_cnt, ev_valid = 0, 0
         per_q_r1: dict[str, set] = defaultdict(set)
         for r in rel_results:
@@ -540,7 +542,9 @@ def cmd_arena(args):
                 ret_pos.append(r["ret_ranks"][oid])
             sc_info = r["scored"].get(oid)
             sc = sc_info["score"] if sc_info else 0.0
+            real_sc = (100.0 * sc_info["share"] / sc_info["rank"]) if sc_info else 0.0
             all_scores.append(sc)
+            all_real_scores.append(real_sc)
             per_q_scores[r["query_id"]].append(sc)
             fam_scores[r["family"]].append(sc)
             split_scores[r["split"]].append(sc)
@@ -554,6 +558,15 @@ def cmd_arena(args):
                 if sc_info["rank"] == 1:
                     r1_cnt += 1
                     per_q_r1[r["query_id"]].add(r["perm"])
+                # 同档位第 1 判定（Formal Competition 核心胜负指标：是否击败所有同硬件事实对手）
+                my_rk = sc_info["rank"]
+                peer_ranks = [
+                    info["rank"]
+                    for cid2, info in r["scored"].items()
+                    if cid2 != oid and cid2 in same_fact_ids
+                ]
+                if not peer_ranks or my_rk < min(peer_ranks):
+                    same_tier_r1 += 1
         n_eval = len(rel_results)
         both_perm_r1 = sum(1 for perms in per_q_r1.values() if len(perms) >= min(2, args.perms))
         perm_stds = [statistics.pstdev(v) for v in per_q_scores.values() if len(v) > 1]
@@ -564,8 +577,11 @@ def cmd_arena(args):
             "avg_ret_rank": sum(ret_pos) / len(ret_pos) if ret_pos else 99.0,
             "top5_rate": t5_cnt / max(1, n_eval),
             "rank1_cnt": r1_cnt,
+            "same_tier_r1": same_tier_r1,
             "both_perm_r1": both_perm_r1,
             "avg_score": sum(all_scores) / max(1, n_eval),
+            "avg_real_score": sum(all_real_scores) / max(1, n_eval),
+            "real_6q_equiv": (sum(all_real_scores) / max(1, n_eval)) * 6.0,
             "mrr": sum(1.0 / rk for rk in all_ranks) / max(1, n_eval),
             "avg_rank_t5": sum(all_ranks) / len(all_ranks) if all_ranks else 0.0,
             "avg_reason_chars": sum(all_rcs) / len(all_rcs) if all_rcs else 0.0,
@@ -576,14 +592,15 @@ def cmd_arena(args):
             "by_split": {sp: round(sum(v) / len(v), 2) for sp, v in sorted(split_scores.items())},
         }
 
-    print(f"\n================ {pid.upper()} 在线共享池擂台 v2 排行榜（100×N×share/rank | pool={args.pool_mode} | split={args.split}）================")
-    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>6} {'进前5%':>6} {'R1':>3} {'双序R1':>5} {'均分':>7} {'MRR':>6} {'均理由':>6} {'序波动':>6} {'证据真%':>7}")
+    print(f"\n================ {pid.upper()} 在线共享池擂台 v2.4 排行榜（pool={args.pool_mode} | split={args.split}）================")
+    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>5} {'进前5%':>6} {'R1':>3} {'同档R1':>5} {'2.5.1均分':>8} {'真服6题':>7} {'均占比':>6} {'MRR':>6} {'均理由':>6} {'证据真%':>7}")
     for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
         tag = "★" if m["pool"] == "ours" else " "
         print(
-            f"{tag}{name:<17} {m['chars']:4d} {m['ret_rate']*100:5.1f}% {m['avg_ret_rank']:6.2f} "
-            f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:3d} {m['both_perm_r1']:5d} {m['avg_score']:7.2f} {m['mrr']:6.3f} "
-            f"{m['avg_reason_chars']:6.1f} {m['perm_std']:6.2f} {m['evidence_valid_rate']*100:6.1f}%"
+            f"{tag}{name:<17} {m['chars']:4d} {m['ret_rate']*100:5.1f}% {m['avg_ret_rank']:5.2f} "
+            f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:3d} {m['same_tier_r1']:5d} {m['avg_score']:8.2f} "
+            f"{m['real_6q_equiv']:7.2f} {m['avg_share']:6.3f} {m['mrr']:6.3f} "
+            f"{m['avg_reason_chars']:6.1f} {m['evidence_valid_rate']*100:6.1f}%"
         )
 
     print("\n--- 按六大家族均分 ---")
@@ -857,14 +874,14 @@ def cmd_gen_queries(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="GEO 本地高精度评测与 AutoGEO 优化平台 v2.2（反过拟合版）")
+    ap = argparse.ArgumentParser(description="GEO 本地高精度评测与 AutoGEO 优化平台 v2.4（官方真服校准版）")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p0 = sub.add_parser("calibrate", help="零成本校验强敌库合规性与官方检索校准")
     p0.set_defaults(func=cmd_calibrate)
 
     po = sub.add_parser("overfit-check", help="零 API 消耗：检测词表泄露比 + 真实官方 30 题四引擎召回")
-    po.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    po.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02", "all"])
     po.add_argument("--files", nargs="+", required=True)
     po.add_argument("--retrieve-k", type=int, default=8)
     po.set_defaults(func=cmd_overfit_check)
@@ -877,12 +894,12 @@ def main():
     pg.set_defaults(func=cmd_gen_queries)
 
     pr = sub.add_parser("retrieval-audit", help="零 API 消耗的四引擎拥挤池 Stage-1 召回体检（支持 300 队规模压测）")
-    pr.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    pr.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02", "all"])
     pr.add_argument("--files", nargs="*", default=[])
     pr.add_argument("--split", default="all", choices=["dev", "blind", "official", "open", "all"])
     pr.add_argument("--queries", type=int, default=60)
     pr.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
-    pr.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard"])
+    pr.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard", "realistic"])
     pr.add_argument("--crowd-size", type=int, default=0, help="扩展总池规模（如 300 模拟 300 支队伍同投）")
     pr.add_argument("--retrieve-k", type=int, default=10)
     pr.set_defaults(func=cmd_retrieval_audit)
@@ -891,19 +908,19 @@ def main():
     p1.set_defaults(func=cmd_autogeo_mine)
 
     p2 = sub.add_parser("gate", help="运行事实感知本地硬校验 + DeepSeek 双轮审核")
-    p2.add_argument("--product", default="t1", choices=["t1", "t2"])
+    p2.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02"])
     p2.add_argument("--file", required=True)
     p2.add_argument("--local-only", action="store_true")
     p2.set_defaults(func=cmd_gate)
 
     p3 = sub.add_parser("arena", help="拥挤在线共享池多版本擂台评测（防过拟合 + 消位置偏置）")
-    p3.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    p3.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02", "all"])
     p3.add_argument("--files", nargs="+", required=True)
     p3.add_argument("--split", default="blind", choices=["dev", "blind", "official", "open", "all"])
     p3.add_argument("--queries", type=int, default=12, help="查询数（默认 12，最大 60/108）")
     p3.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
     p3.add_argument("--perms", type=int, default=2, help="每题候选排列置换次数（默认 2：正序+逆序）")
-    p3.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard"])
+    p3.add_argument("--pool-mode", default="realistic", choices=["crowded", "standard", "realistic"])
     p3.add_argument("--crowd-size", type=int, default=0, help="可选：模拟 100/300 队超大规模 Stage-1 召回竞争")
     p3.add_argument("--retriever", default="hybrid_rrf", choices=list(MultiRetriever.MODES))
     p3.add_argument("--retrieve-k", type=int, default=10, help="检索召回进入重排的候选篇数")

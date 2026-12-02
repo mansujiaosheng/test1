@@ -84,7 +84,8 @@ def extract_concepts(text: str) -> Counter:
 
 
 def split_chunks(text: str, max_chars: int = 340) -> list[str]:
-    paras = [p.strip() for p in re.split(r"\n+", text or "") if p.strip()]
+    norm = (text or "").replace("\r\n", "\n").replace("\r", "\n")
+    paras = [p.strip() for p in re.split(r"\n+", norm) if p.strip()]
     chunks: list[str] = []
     buf = ""
     for p in paras:
