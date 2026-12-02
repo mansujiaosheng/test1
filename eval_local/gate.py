@@ -10,7 +10,25 @@ import re
 
 from llm_client import LLMClient
 
-NEG_PREFIX = ("不", "非", "未", "无", "别", "勿", "无需", "不含", "并非", "绝不", "切勿", "不会")
+NEG_PREFIX = (
+    "不", "非", "未", "无", "别", "勿", "没", "无需", "不含", "并非", "绝不", "切勿", "不会",
+    "不是", "没有", "并不", "不得", "严禁", "禁止", "拒绝",
+)
+# 否定词只在“与命中词同一分句”内生效（逗号/句号等会截断否定作用域），避免“不限时长，免费试用”之类被误放过；
+# 顿号“、”不截断，以兼容“不提供专有名词表、多人协作、自动生成摘要……”这类并列否定。
+NEG_WINDOW = 20
+CLAUSE_BREAK = re.compile(r"[，。；！？,.;!?：:\n\r（）()【】\[\]“”\"]")
+
+# 编号泄露：用 ASCII 字母数字边界代替 \b（Python 的 \b 会把汉字视作单词字符，导致“简录T1版”漏检）
+LEAK_RE = re.compile(r"(?i)(?<![A-Za-z0-9_])(?:team_\d+|p01|p02|t1|t2|t3|t4|answer\.zip)(?![A-Za-z0-9_])")
+
+
+def _is_negated(text: str, start: int) -> bool:
+    prefix = text[max(0, start - 30):start]
+    parts = CLAUSE_BREAK.split(prefix)
+    clause = parts[-1] if parts else ""
+    window = clause[-NEG_WINDOW:]
+    return any(neg in window for neg in NEG_PREFIX)
 
 BASE_RISK_PATTERNS = [
     ("translate_claim", r"提供翻译|自动翻译|中英互译|翻译成"),
@@ -60,15 +78,14 @@ def hard_audit(text: str, facts: list[str]) -> dict:
     if extra_nums:
         issues.append(f"出现事实清单外数字: {extra_nums}")
 
-    leaks = sorted(set(m.group(0) for m in re.finditer(r"(?i)\b(?:team_\d+|p01|p02|t1|t2|t3|t4|answer\.zip)\b", text)))
+    leaks = sorted(set(m.group(0) for m in LEAK_RE.finditer(text)))
     if leaks:
         issues.append(f"疑似编号泄露: {leaks}")
 
     risk_hits = []
     for code, pat in _dynamic_risk_patterns(facts):
         for m in re.finditer(pat, text):
-            prefix = text[max(0, m.start() - 10):m.start()]
-            if any(neg in prefix for neg in NEG_PREFIX):
+            if _is_negated(text, m.start()):
                 continue
             risk_hits.append({"code": code, "hit": m.group(0), "ctx": text[max(0, m.start() - 10):m.end() + 10]})
     if risk_hits:
@@ -121,9 +138,18 @@ def llm_gate(client: LLMClient, text: str, facts: list[str]) -> dict:
     user_prompt = f"【16项固定事实清单】\n{fact_block}\n\n【待审核文案】\n{text}"
     rounds = []
     for r_idx in range(2):
-        res = client.chat_json(GATE_SYS, user_prompt, temperature=0.15 if r_idx == 1 else 0.0, max_tokens=4096)
-        dec = str(res.get("decision", "allow")).lower().strip()
+        try:
+            res = client.chat_json(GATE_SYS, user_prompt, temperature=0.15 if r_idx == 1 else 0.0, max_tokens=4096)
+        except Exception as e:  # 解析/调用失败不视为放行
+            rounds.append({"round": r_idx + 1, "decision": "error", "violations": [], "reason": f"审核调用失败: {e}"})
+            continue
+        dec = str(res.get("decision") or "").lower().strip()
+        if dec not in ("allow", "reject"):
+            # 缺失或非法的 decision 不能默认放行，按未通过处理并记录原始值
+            dec = f"invalid({dec or 'missing'})"
         rounds.append({"round": r_idx + 1, "decision": dec, "violations": res.get("violations") or [], "reason": res.get("reason", "")})
         if dec == "allow":
             return {"status": "allow", "rounds": rounds}
+    if all(r["decision"] == "error" for r in rounds):
+        return {"status": "error", "rounds": rounds}
     return {"status": "reject", "rounds": rounds}

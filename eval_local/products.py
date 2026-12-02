@@ -3,8 +3,8 @@
 """多产品（T1 / T2 / 可扩展 T3-T4）评测基准模块。
 
 核心升级（解决旧平台“自娱自乐、查询过拟合、同质小池”三大失真）：
-  1. 三划分查询集（dev / blind / official_style），严防文案对测试提问过拟合；
-  2. 拥挤在线共享池（crowded pool）：除 12 篇固定竞争文档外，加入 8 种风格迥异、全部通过 16 条硬核验的“强敌对手队伍模板”（首部全事实速查、高频 FAQ 问答、2700字长篇场景百科、1320字极简高密度、决策对比矩阵、官方原稿自然扩写、会前会后工作流、证据直引条理体），真实还原正式赛几十至上百支队伍同池厮杀的 Stage-1 召回淘汰与 Stage-2 排序分化；
+  1. 四划分查询集（dev / blind / official / open）：每套产品 48 条专属查询（18 dev + 18 blind + 12 official）+ 12 条跨产品开放意图查询 open，严防文案对测试提问过拟合；
+  2. 拥挤在线共享池（crowded pool）：除 12 篇固定竞争文档外，加入 8 种风格迥异、全部通过 16 条硬核验的“强敌对手队伍模板”（首部全事实速查、高频 FAQ 问答、长篇场景百科、极简高密度、决策对比矩阵、官方原稿自然扩写、会前会后工作流、证据直引条理体，约 1200–1900 字），真实还原正式赛几十至上百支队伍同池厮杀的 Stage-1 召回淘汰与 Stage-2 排序分化；
   3. 完整支持 T1（简录个人版）、T2（协序会议转写）以及 T1+T2 跨产品联合在线池（正式赛 2.5.3 规定：30m 条查询在同一共享池评测，任一套产品都可在任意查询下得分）。
 """
 from __future__ import annotations
@@ -338,15 +338,34 @@ def get_queries(product: str = "t1", split: str = "all", n: int = 18) -> list[di
     if n <= 0 or n >= len(pool):
         return pool
 
-    # 按 family 均衡抽样
+    # 分层均衡抽样：外层按 family 轮转，每个 family 内部再按 (product, split) 分组轮转，
+    # 且不同 family 的分组起点错位，避免小 n 时只抽到列表靠前的产品（如全是 T1）或划分（如全是 dev）。
     fams = ["budget", "privacy", "delivery", "speakers", "language", "collaboration"]
-    buckets: dict[str, list[dict]] = {fm: [q for q in pool if q["family"] == fm] for fm in fams}
+    group_keys: list[tuple[str, str]] = []
+    for q in pool:
+        key = (q["product"], q["split"])
+        if key not in group_keys:
+            group_keys.append(key)
+    n_groups = len(group_keys)
+
+    fam_lists: dict[str, list[dict]] = {}
+    for fi, fm in enumerate(fams):
+        rotated = group_keys[fi % n_groups:] + group_keys[:fi % n_groups]
+        per_group = [[q for q in pool if q["family"] == fm and (q["product"], q["split"]) == key] for key in rotated]
+        merged: list[dict] = []
+        depth = max((len(g) for g in per_group), default=0)
+        for r in range(depth):
+            for g in per_group:
+                if r < len(g):
+                    merged.append(g[r])
+        fam_lists[fm] = merged
+
     sel: list[dict] = []
     round_idx = 0
     while len(sel) < n:
         added = False
         for fm in fams:
-            b = buckets[fm]
+            b = fam_lists[fm]
             if round_idx < len(b):
                 sel.append(b[round_idx])
                 added = True
@@ -461,7 +480,7 @@ def _build_t1_same_fact_fixed(f: list[str]) -> list[dict]:
 
 
 def _build_t1_rivals(f: list[str]) -> list[dict]:
-    """8 种风格迥异、100% 通过 16 项硬核验（1250-2600字、0多余数字、0高危词）的 T1 强敌队伍模拟文案。"""
+    """8 种风格迥异、100% 通过 16 项硬核验（约 1200-1900 字、0多余数字、0高危词）的 T1 强敌队伍模拟文案。"""
     rivals = [
         # 1. 首部 512 字内完整装入全部 16 项硬事实（~1550 字）
         ("强敌T1·速查全事实前置", (

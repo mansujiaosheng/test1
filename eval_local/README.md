@@ -10,6 +10,18 @@
 4. **中立官方口径评委（`--judge-mode official | ensemble`）**：移除 v1 自证偏置，复刻官方 `reason + evidence(quote)` 输出结构，支持三视角中立评委集成 + 正逆序置换消位置偏置。
 5. **多产品与跨产品联合池（`--product t1 | t2 | all`）**：支持 T1、T2 独立评测及 Day 2 `t1+t2` 联合共享池（复刻规则 2.5.3），`gate.py` 根据 16 条事实自动推导动态合规规则。
 
+> 强敌文案实际长度约 1200–1900 字（非空白字符）。主程序已从 `platform.py` 更名为 `arena_platform.py`，避免与 Python 标准库 `platform` 模块重名。
+
+### v2.1 修正说明
+
+- **查询抽样**：`--queries N` 现按 family × (产品, 划分) 分层轮转抽样；`--product all` 时 T1/T2 各占一半，`--split all` 时覆盖 dev/blind/official/open，不再只抽到列表靠前的 T1 / dev。
+- **检索同分**：同分文档改用文档 id 的哈希打破平局，不再因我方文档排在池首而占便宜。
+- **硬核验**：编号泄露检测可识别与汉字相邻的 `T1`/`P01` 等；否定词只在与命中词同一分句（逗号、句号等截断，顿号不截断）的前 20 字内生效（`不限时长，免费试用` 中的“免费”会被拦截）。
+- **LLM 审核**：缺失或非法的 `decision` 不再默认放行。
+- **计分**：离线模式固定 N = 13（规则 2.5.2）；`--product all` 额外输出本队合计在线分（规则 2.5.3）；排行榜新增“证据真%”（评委 evidence 引文能否在原文中找到）。
+- **离线容错**：单次请求失败不再中断整轮。
+- **接口兼容**：`base_url` 可写成 `https://api.deepseek.com` 或已带 `/v1` 的地址；可在 `.eval_env.json` 中设置 `max_tokens_floor`（默认 8192）/ `max_tokens_cap`，遇到 max_tokens 超限的 400 错误会自动减半重试。
+
 ---
 
 ## 快速配置（每人使用自己的 Key）
@@ -33,26 +45,26 @@
 
 ```bash
 # 1. 零成本校准 + 校验 16/16 强敌库合规性
-python eval_local/platform.py calibrate
+python eval_local/arena_platform.py calibrate
 
 # 2. 零 API 消耗：300 队真实规模四引擎 Stage-1 召回压测（改稿前先跑！）
-python eval_local/platform.py retrieval-audit --product t1 --files t1/your_t1.txt --split open --queries 12 --crowd-size 300 --retrieve-k 10
-python eval_local/platform.py retrieval-audit --product t2 --files t2/your_t2.txt --split all --queries 60 --crowd-size 300 --retrieve-k 10
+python eval_local/arena_platform.py retrieval-audit --product t1 --files t1/your_t1.txt --split open --queries 12 --crowd-size 300 --retrieve-k 10
+python eval_local/arena_platform.py retrieval-audit --product t2 --files t2/your_t2.txt --split all --queries 60 --crowd-size 300 --retrieve-k 10
 
 # 3. 事实感知硬核验 + 6 类违规双轮独立审核
-python eval_local/platform.py gate --product t1 --file t1/your_t1.txt
-python eval_local/platform.py gate --product t2 --file t2/your_t2.txt
+python eval_local/arena_platform.py gate --product t1 --file t1/your_t1.txt
+python eval_local/arena_platform.py gate --product t2 --file t2/your_t2.txt
 
 # 4. 拥挤在线池盲测擂台（在 blind/open 集上同台对抗 8 大强敌流派 + 12 固定竞品）
-python eval_local/platform.py arena --product t1 --files t1/cand_a.txt t1/cand_b.txt --split blind --queries 12 --perms 2 --pool-mode crowded --workers 4
-python eval_local/platform.py arena --product t2 --files t2/cand_a.txt t2/cand_b.txt --split blind --queries 12 --perms 2 --pool-mode crowded --workers 4
+python eval_local/arena_platform.py arena --product t1 --files t1/cand_a.txt t1/cand_b.txt --split blind --queries 12 --perms 2 --pool-mode crowded --workers 4
+python eval_local/arena_platform.py arena --product t2 --files t2/cand_a.txt t2/cand_b.txt --split blind --queries 12 --perms 2 --pool-mode crowded --workers 4
 
 # 5. 跨产品联合在线池（模拟 Day 2 正式赛 T1+T2 同池 30m 查询）
-python eval_local/platform.py arena --product all --files t1/t1_best.txt t2/t2_best.txt --split open --queries 12 --perms 2 --pool-mode crowded --workers 4
+python eval_local/arena_platform.py arena --product all --files t1/t1_best.txt t2/t2_best.txt --split open --queries 12 --perms 2 --pool-mode crowded --workers 4
 
 # 6. 多评委视角集成验证（防单一裁判提示词过拟合）
-python eval_local/platform.py arena --product t2 --files t2/t2_best.txt --split official --queries 6 --perms 2 --judge-mode ensemble --workers 4
+python eval_local/arena_platform.py arena --product t2 --files t2/t2_best.txt --split official --queries 6 --perms 2 --judge-mode ensemble --workers 4
 
 # 7. 离线赛 N=13 模拟
-python eval_local/platform.py offline --product t2 --file t2/t2_best.txt --queries 6 --perms 2
+python eval_local/arena_platform.py offline --product t2 --file t2/t2_best.txt --queries 6 --perms 2
 ```

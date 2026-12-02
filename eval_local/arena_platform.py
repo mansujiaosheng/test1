@@ -126,6 +126,7 @@ def run_single_ranking(
         sys_p = sys_p.replace("Top 5", f"全部 {top_n} 篇")
     res = client.chat_json(sys_p, user_prompt, temperature=0.0, max_tokens=8192)
     recs = res.get("recommendations") or []
+    content_map = {c["id"]: _norm_ws(c["content"]) for c in candidates}
     out = []
     seen = set()
     for item in recs:
@@ -136,27 +137,40 @@ def run_single_ranking(
         seen.add(real_id)
         rsn = str(item.get("reason") or "").strip()
         ev = item.get("evidence") or []
+        ev = ev if isinstance(ev, list) else []
+        ev_valid = 0
+        for e in ev:
+            quote = _norm_ws(str(e.get("quote") or "")) if isinstance(e, dict) else _norm_ws(str(e))
+            if quote and quote in content_map[real_id]:
+                ev_valid += 1
         out.append({
             "id": real_id,
             "cid": cid,
             "reason": rsn,
             "reason_chars": nonspace_len(rsn),
-            "evidence_cnt": len(ev) if isinstance(ev, list) else 0,
+            "evidence_cnt": len(ev),
+            "evidence_valid": ev_valid,
         })
         if len(out) >= top_n:
             break
     return out
 
 
-def score_ranking(recs: list[dict], scale_n: bool = True) -> dict:
-    """官方公式 2.5.1：100 * N * (reason_chars / total_reason_chars) / rank"""
-    n = len(recs)
+def _norm_ws(s: str) -> str:
+    return "".join(ch for ch in (s or "") if not ch.isspace())
+
+
+def score_ranking(recs: list[dict], n_fixed: int | None = None) -> dict:
+    """官方公式 2.5.1：100 * N * (reason_chars / total_reason_chars) / rank
+
+    在线：N = 本次实际推荐篇数（len(recs)）；离线：规则 2.5.2 固定 N = 13，通过 n_fixed 传入。
+    """
+    n = n_fixed if n_fixed else len(recs)
     tot = sum(r["reason_chars"] for r in recs) or 1
     out = {}
     for rank, r in enumerate(recs, 1):
         sh = r["reason_chars"] / tot
-        mult = n if scale_n else 1
-        sc = 100.0 * mult * sh / rank
+        sc = 100.0 * n * sh / rank
         out[r["id"]] = {
             "rank": rank,
             "reason_chars": r["reason_chars"],
@@ -165,8 +179,28 @@ def score_ranking(recs: list[dict], scale_n: bool = True) -> dict:
             "score": sc,
             "reason": r["reason"],
             "evidence_cnt": r.get("evidence_cnt", 0),
+            "evidence_valid": r.get("evidence_valid", 0),
         }
     return out
+
+
+def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1", "t2")) -> str:
+    """按 16 条事实原句命中数判断文案所属产品；无法区分时再回退到文件名。"""
+    hits = {}
+    for pid in candidates:
+        try:
+            hits[pid] = sum(1 for f in load_product_facts(pid) if f in text)
+        except Exception:
+            hits[pid] = -1
+    best = max(hits.values())
+    winners = [p for p, h in hits.items() if h == best]
+    if len(winners) == 1 and best > 0:
+        return winners[0]
+    low = name.lower()
+    for pid in candidates:
+        if pid in low:
+            return pid
+    return candidates[0]
 
 
 # ---------------------------------------------------------------------------
@@ -234,16 +268,17 @@ def cmd_retrieval_audit(args):
 
     our_docs = []
     if args.files:
-        facts = load_product_facts(pid) if pid in ("t1", "t2") else None
         print("=== 参赛候选硬体检（含前 512 字事实覆盖诊断）===")
         for fp in args.files:
             p = Path(fp)
             txt = p.read_text(encoding="utf-8")
             name = p.stem
+            doc_pid = detect_doc_product(txt, name) if pid == "all" else pid
+            facts = load_product_facts(doc_pid)
             if facts:
                 ha = hard_audit(txt, facts)
                 print(
-                    f"  {name:<16} chars={ha['chars']:4d} paras={ha['paras']:2d} "
+                    f"  {name:<16} [{doc_pid.upper()}] chars={ha['chars']:4d} paras={ha['paras']:2d} "
                     f"head512_facts={ha['head512_facts']:2d}/16 head512_digits={ha['head512_digits']:2d} "
                     f"neg={ha['neg_cnt']:2d} ok={ha['ok']} issues={ha['issues']}"
                 )
@@ -338,10 +373,10 @@ def cmd_arena(args):
         p = Path(fp)
         txt = p.read_text(encoding="utf-8")
         name = p.stem
-        # 自动判断该文件属于哪个产品（供 --product all 使用）
+        # 自动判断该文件属于哪个产品（供 --product all 使用）：优先按事实原句命中数判断
         doc_pid = pid
         if pid == "all":
-            doc_pid = "t2" if "t2" in name.lower() else "t1"
+            doc_pid = detect_doc_product(txt, name)
         facts = load_product_facts(doc_pid)
         ha = hard_audit(txt, facts)
         print(
@@ -399,7 +434,7 @@ def cmd_arena(args):
     def worker(task):
         q, perm_idx, persona, ordered, ret_ranks, ret_scores = task
         recs = run_single_ranking(client, q, ordered, top_n=5, persona=persona)
-        scored = score_ranking(recs, scale_n=True)
+        scored = score_ranking(recs)
         return {
             "query_id": q["query_id"],
             "product": q["product"],
@@ -448,6 +483,7 @@ def cmd_arena(args):
         fam_scores = defaultdict(list)
         split_scores = defaultdict(list)
         r1_cnt, t5_cnt = 0, 0
+        ev_cnt, ev_valid = 0, 0
         for r in results:
             if oid in r["ret_ranks"]:
                 ret_hits += 1
@@ -463,6 +499,8 @@ def cmd_arena(args):
                 all_ranks.append(sc_info["rank"])
                 all_rcs.append(sc_info["reason_chars"])
                 all_shs.append(sc_info["share"])
+                ev_cnt += sc_info.get("evidence_cnt", 0)
+                ev_valid += sc_info.get("evidence_valid", 0)
                 if sc_info["rank"] == 1:
                     r1_cnt += 1
         n_eval = len(results)
@@ -480,18 +518,19 @@ def cmd_arena(args):
             "avg_reason_chars": sum(all_rcs) / len(all_rcs) if all_rcs else 0.0,
             "avg_share": sum(all_shs) / len(all_shs) if all_shs else 0.0,
             "perm_std": sum(perm_stds) / len(perm_stds) if perm_stds else 0.0,
+            "evidence_valid_rate": ev_valid / ev_cnt if ev_cnt else 0.0,
             "by_family": {fam: round(sum(v) / len(v), 2) for fam, v in sorted(fam_scores.items())},
             "by_split": {sp: round(sum(v) / len(v), 2) for sp, v in sorted(split_scores.items())},
         }
 
     print(f"\n================ {pid.upper()} 在线共享池擂台 v2 排行榜（100×N×share/rank | pool={args.pool_mode} | split={args.split}）================")
-    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>6} {'进前5%':>6} {'R1数':>4} {'均分':>7} {'MRR':>6} {'均理由':>6} {'序波动':>6}")
+    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>6} {'进前5%':>6} {'R1数':>4} {'均分':>7} {'MRR':>6} {'均理由':>6} {'序波动':>6} {'证据真%':>7}")
     for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
         tag = "★" if m["pool"] == "ours" else " "
         print(
             f"{tag}{name:<17} {m['chars']:4d} {m['ret_rate']*100:5.1f}% {m['avg_ret_rank']:6.2f} "
             f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:4d} {m['avg_score']:7.2f} {m['mrr']:6.3f} "
-            f"{m['avg_reason_chars']:6.1f} {m['perm_std']:6.2f}"
+            f"{m['avg_reason_chars']:6.1f} {m['perm_std']:6.2f} {m['evidence_valid_rate']*100:6.1f}%"
         )
 
     print("\n--- 按六大家族均分 ---")
@@ -501,8 +540,24 @@ def cmd_arena(args):
         tag = "★" if m["pool"] == "ours" else " "
         print(f"{tag}{name:<17} " + " ".join(f"{m['by_family'].get(fm, 0):8.2f}" for fm in fams))
 
+    # 规则 2.5.3：同一查询下本队多篇文案被推荐时先相加，再对全部查询取平均（仅 --product all 时有意义：
+    # 此时传入的 t1/t2 文案视为同一支队伍的不同产品；单产品模式下多个文件是互相替代的候选，不应相加）
+    team_summary = None
+    if pid == "all" and len(our_docs) > 1:
+        our_ids = [d["id"] for d in our_docs]
+        team_scores = [sum((r["scored"].get(oid) or {}).get("score", 0.0) for oid in our_ids) for r in results]
+        team_summary = {
+            "members": [d["name"] for d in our_docs],
+            "avg_team_score": sum(team_scores) / max(1, len(team_scores)),
+            "n_eval": len(team_scores),
+        }
+        print(
+            f"\n--- 本队合计在线分（规则 2.5.3，同查询多篇相加后取平均）: {team_summary['avg_team_score']:.2f} "
+            f"| 成员={team_summary['members']} | 评测次数={team_summary['n_eval']} ---"
+        )
+
     safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
-    rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "results": results, "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
+    rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "team_summary": team_summary, "results": results, "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
     status = "完整" if not errors else f"部分（成功 {len(results)}/{len(tasks)}）"
     print(f"\n{status}报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
     if errors:
@@ -533,28 +588,42 @@ def cmd_offline(args):
 
     t0 = time.time()
     rows = []
+    errors = []
+    n_fixed = len(pool)  # 规则 2.5.2：离线 N 固定为 13（我方 1 篇 + 12 篇固定文档）
 
     def worker(task):
         q, perm_idx, ordered = task
         recs = run_single_ranking(client, q, ordered, top_n=len(ordered), persona="official")
-        scored = score_ranking(recs, scale_n=True)
+        scored = score_ranking(recs, n_fixed=n_fixed)
         info = scored.get(our_doc["id"]) or {"rank": None, "score": 0.0, "reason_chars": 0, "share": 0.0, "reason": ""}
-        return {"query_id": q["query_id"], "family": q["family"], "perm": perm_idx, **info}
+        return {"query_id": q["query_id"], "family": q["family"], "perm": perm_idx, "n_returned": len(recs), **info}
 
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        for f in as_completed([ex.submit(worker, t) for t in tasks]):
-            rows.append(f.result())
+        fut_map = {ex.submit(worker, t): t for t in tasks}
+        for f in as_completed(fut_map):
+            q, perm_idx, _ = fut_map[f]
+            try:
+                rows.append(f.result())
+            except Exception as e:
+                errors.append({"query_id": q["query_id"], "perm": perm_idx, "error": repr(e)})
+                print(f"  失败 {q['query_id']} p{perm_idx}: {e}")
+
+    if not rows:
+        raise RuntimeError(f"离线模拟全部请求失败（{len(errors)} 次）：{errors[:1]}")
 
     rows.sort(key=lambda r: (r["query_id"], r["perm"]))
     for r in rows:
-        print(f"  {r['query_id']:<20} p{r['perm']} rk={str(r['rank']):<4} sc={r['score']:6.2f} rc={r['reason_chars']:3d} sh={r['share']:.4f}")
+        short = "" if r["n_returned"] >= n_fixed else f" (评委仅返回 {r['n_returned']}/{n_fixed} 篇)"
+        print(f"  {r['query_id']:<20} p{r['perm']} rk={str(r['rank']):<4} sc={r['score']:6.2f} rc={r['reason_chars']:3d} sh={r['share']:.4f}{short}")
     avg_sc = sum(r["score"] for r in rows) / max(1, len(rows))
     rks = [r["rank"] for r in rows if r["rank"]]
     rcs = [r["reason_chars"] for r in rows if r["reason_chars"]]
     print(
-        f"\n离线分均值={avg_sc:.2f} | 均名次={sum(rks)/max(1,len(rks)):.2f} "
-        f"| 均理由={sum(rcs)/max(1,len(rcs)):.1f}字 | 耗时={time.time()-t0:.1f}s"
+        f"\n离线分均值={avg_sc:.2f} (N={n_fixed}) | 均名次={sum(rks)/max(1,len(rks)):.2f} "
+        f"| 均理由={sum(rcs)/max(1,len(rcs)):.1f}字 | 成功={len(rows)}/{len(tasks)} | 耗时={time.time()-t0:.1f}s"
     )
+    if errors:
+        print(f"注意：{len(errors)} 次请求失败，均值仅基于成功的 {len(rows)} 次评测。")
 
 
 # ---------------------------------------------------------------------------

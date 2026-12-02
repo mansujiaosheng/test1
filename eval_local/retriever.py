@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 from collections import Counter, defaultdict
@@ -147,6 +148,10 @@ class MultiRetriever:
     def __init__(self, docs: list[dict]):
         self.docs = docs
         self.N = len(docs)
+        # 与文档在池中位置无关的确定性同分打破键（避免同分时总偏向排在池首的我方文档）
+        self._tiebreak = [
+            hashlib.md5(str(d.get("id", i)).encode("utf-8")).hexdigest() for i, d in enumerate(docs)
+        ]
 
         # 1. 全文 BM25 (b=0.75 标准长度归一化)
         full_toks = [tokenize_lexical(d["content"]) for d in docs]
@@ -211,7 +216,7 @@ class MultiRetriever:
 
     def _rank_from_scores(self, scores: list[float]) -> list[tuple[int, float]]:
         indexed = list(enumerate(scores))
-        indexed.sort(key=lambda x: (-x[1], x[0]))
+        indexed.sort(key=lambda x: (-x[1], self._tiebreak[x[0]]))
         return indexed
 
     def rank(self, query_text: str, top_k: int = 10, mode: str = "hybrid_rrf") -> list[tuple[dict, float]]:
@@ -244,7 +249,7 @@ class MultiRetriever:
             for pos, (doc_idx, _) in enumerate(rlist, 1):
                 fused[doc_idx] += w / (rrf_k + pos)
 
-        ranked = sorted(fused.items(), key=lambda x: (-x[1], x[0]))
+        ranked = sorted(fused.items(), key=lambda x: (-x[1], self._tiebreak[x[0]]))
         return [(self.docs[i], round(s, 6)) for i, s in ranked[:top_k]]
 
     def rank_all_modes(self, query_text: str, top_k: int = 10) -> dict[str, list[tuple[dict, float]]]:

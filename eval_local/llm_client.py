@@ -25,7 +25,21 @@ def load_config() -> dict:
     model = os.environ.get("DEEPSEEK_MODEL") or cfg.get("model", "deepseek-chat")
     if not api_key or not base_url:
         raise RuntimeError("缺少 DeepSeek 配置：请检查 .eval_env.json 或环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL")
-    return {"api_key": api_key, "base_url": base_url, "model": model}
+    # max_tokens_floor：部分推理模型在 max_tokens 过小时只输出思考、正文为空，故保留下限（默认 8192，与旧版行为一致）；
+    # max_tokens_cap：可选上限，用于输出上限较小的模型（如 8192）。
+    floor = int(os.environ.get("LLM_MAX_TOKENS_FLOOR") or cfg.get("max_tokens_floor", 8192))
+    cap = int(os.environ.get("LLM_MAX_TOKENS_CAP") or cfg.get("max_tokens_cap", 0))
+    return {"api_key": api_key, "base_url": base_url, "model": model, "max_tokens_floor": floor, "max_tokens_cap": cap}
+
+
+def chat_completions_url(base_url: str) -> str:
+    """兼容两种 base_url 写法：`https://api.deepseek.com` 与已带版本号的 `https://xxx/compatible-mode/v1`。"""
+    b = base_url.rstrip("/")
+    if b.endswith("/chat/completions"):
+        return b
+    if re.search(r"/v\d+[a-z]*$", b):
+        return b + "/chat/completions"
+    return b + "/v1/chat/completions"
 
 
 class LLMClient:
@@ -34,6 +48,8 @@ class LLMClient:
         self.api_key = cfg["api_key"]
         self.base_url = cfg["base_url"]
         self.model = cfg["model"]
+        self.max_tokens_floor = cfg["max_tokens_floor"]
+        self.max_tokens_cap = cfg["max_tokens_cap"]
         self.timeout = timeout
         self.max_retries = max_retries
         self._lock = threading.Lock()
@@ -41,22 +57,29 @@ class LLMClient:
         self.prompt_tokens = 0
         self.completion_tokens = 0
 
+    def _effective_max_tokens(self, requested: int) -> int:
+        mt = max(self.max_tokens_floor, requested)
+        if self.max_tokens_cap > 0:
+            mt = min(mt, self.max_tokens_cap)
+        return mt
+
     def chat(self, messages: list, temperature: float = 0.0, max_tokens: int = 16384) -> str:
-        url = self.base_url + "/v1/chat/completions"
+        url = chat_completions_url(self.base_url)
         headers = {
             "Authorization": "Bearer " + self.api_key,
             "Content-Type": "application/json",
             "User-Agent": "curl/8.5.0",
         }
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max(8192, max_tokens),
-        }
-        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        cur_max = self._effective_max_tokens(max_tokens)
         last_err = None
         for attempt in range(self.max_retries):
+            payload = {
+                "model": self.model,
+                "messages": messages,
+                "temperature": temperature,
+                "max_tokens": cur_max,
+            }
+            data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             req = urllib.request.Request(url, data=data, headers=headers, method="POST")
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
@@ -78,6 +101,10 @@ class LLMClient:
                 last_err = f"HTTP {e.code}: {body}"
                 if e.code == 429 or e.code >= 500 or "拥挤" in body:
                     time.sleep(2.0 * (attempt + 1))
+                    continue
+                # 模型输出上限小于请求的 max_tokens 时自动减半重试，而不是直接失败
+                if e.code == 400 and "max_tokens" in body.lower() and cur_max > 2048:
+                    cur_max = max(2048, cur_max // 2)
                     continue
                 raise RuntimeError(last_err)
             except Exception as e:
