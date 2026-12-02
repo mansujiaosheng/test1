@@ -390,6 +390,11 @@ def cmd_arena(args):
     )
     t0 = time.time()
     results = []
+    errors = []
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    rep_path = REPORTS_DIR / f"arena-v2-{pid}-{ts}.json"
+    progress_path = REPORTS_DIR / f"arena-v2-{pid}-{ts}.progress.jsonl"
+    progress_path.write_text("", encoding="utf-8")
 
     def worker(task):
         q, perm_idx, persona, ordered, ret_ranks, ret_scores = task
@@ -412,10 +417,26 @@ def cmd_arena(args):
         futs = [ex.submit(worker, t) for t in tasks]
         done = 0
         for f in as_completed(futs):
-            results.append(f.result())
+            try:
+                res = f.result()
+            except Exception as e:
+                errors.append({"error": repr(e), "elapsed_s": round(time.time() - t0, 1)})
+                done += 1
+                print(f"  失败 {done}/{len(tasks)}: {e}")
+                if done % 6 == 0 or done == len(tasks):
+                    print(f"  进度 {done}/{len(tasks)} ({time.time() - t0:.1f}s)")
+                continue
+            results.append(res)
+            with progress_path.open("a", encoding="utf-8") as pf:
+                pf.write(json.dumps(res, ensure_ascii=False) + "\n")
             done += 1
             if done % 6 == 0 or done == len(tasks):
                 print(f"  进度 {done}/{len(tasks)} ({time.time() - t0:.1f}s)")
+
+    if not results:
+        safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
+        rep_path.write_text(json.dumps({"config": safe_cfg, "summary": {}, "results": [], "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
+        raise RuntimeError(f"全部评测请求失败；错误已保存在 {rep_path}")
 
     # 汇总所有 OUR + 强敌流派指标（便于同榜对比，看清谁是真正的池中霸主！）
     tracked_docs = list(our_docs) + ([d for d in comp_pool if d.get("pool") == "rival"] if args.show_rivals else [])
@@ -480,11 +501,12 @@ def cmd_arena(args):
         tag = "★" if m["pool"] == "ours" else " "
         print(f"{tag}{name:<17} " + " ".join(f"{m['by_family'].get(fm, 0):8.2f}" for fm in fams))
 
-    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
-    rep_path = REPORTS_DIR / f"arena-v2-{pid}-{ts}.json"
     safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
-    rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n完整报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
+    rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "results": results, "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
+    status = "完整" if not errors else f"部分（成功 {len(results)}/{len(tasks)}）"
+    print(f"\n{status}报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
+    if errors:
+        print(f"失败请求={len(errors)}；逐条进度见 {progress_path}")
 
 
 # ---------------------------------------------------------------------------
