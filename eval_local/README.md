@@ -12,6 +12,13 @@
 
 > 强敌文案实际长度约 1200–1900 字（非空白字符）。主程序已从 `platform.py` 更名为 `arena_platform.py`，避免与 Python 标准库 `platform` 模块重名。
 
+### v2.2 反过拟合升级
+
+- **零泄露反过拟合体检（`overfit-check`，零 API 消耗）**：自动计算每份文案对内置自写盲测词表的泄露比 `leak_ratio`（`> 0.55` 自动报 `LEAK_WARN`），并直接用**完全外部的官方主办方 30 题（`data/public.json`）**做四引擎召回评测。
+- **一次性 OOD 真盲测生成器（`gen-queries` + `--queries-file`）**：仅凭 16 条官方事实与官方公开题语气范例（对所有候选文案完全不可见）生成全新未知提问并存为 JSON；终选时用 `--queries-file` 一次性评测，彻底杜绝作者同源词表泄露。
+- **修复 300 队扩展池 IDF 失真**：`build_crowd_expansion` 改为混合官方原稿 + 6 固定同事实 + 8 强敌流派，并对每篇扩展文档施加随机职场同义词扰动，杜绝冷门词 `df=1` 套利。
+- **位置无关胜率（`双序R1`）**：排行榜新增 `双序R1` 列，仅统计正逆序两次置换都夺得第 1 名的题数，滤除位置偏置假高分；同时净化了检索概念词典与强敌模板中的非官方口语梗。
+
 ### v2.1 修正说明
 
 - **查询抽样**：`--queries N` 现按 family × (产品, 划分) 分层轮转抽样；`--product all` 时 T1/T2 各占一半，`--split all` 时覆盖 dev/blind/official/open，不再只抽到列表靠前的 T1 / dev。
@@ -47,7 +54,13 @@
 # 1. 零成本校准 + 校验 16/16 强敌库合规性
 python eval_local/arena_platform.py calibrate
 
-# 2. 零 API 消耗：300 队真实规模四引擎 Stage-1 召回压测（改稿前先跑！）
+# 1.5 零 API 消耗：反过拟合与词表泄露体检（含真实官方 30 题零泄露召回）
+python eval_local/arena_platform.py overfit-check --product t1 --files t1/your_t1.txt
+
+# 1.8 生成全新一次性 OOD 盲测查询集（终选只测一次，严禁偷看改词）
+python eval_local/arena_platform.py gen-queries --product t1 --count 18
+
+# 2. 零 API 消耗：300 队真实规模四引擎 Stage-1 召回压测（支持 --queries-file）
 python eval_local/arena_platform.py retrieval-audit --product t1 --files t1/your_t1.txt --split open --queries 12 --crowd-size 300 --retrieve-k 10
 python eval_local/arena_platform.py retrieval-audit --product t2 --files t2/your_t2.txt --split all --queries 60 --crowd-size 300 --retrieve-k 10
 

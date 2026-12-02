@@ -39,6 +39,9 @@ if hasattr(sys.stdout, "reconfigure"):
 from gate import hard_audit, llm_gate
 from llm_client import LLMClient
 from products import (
+    OPEN_INTENT_QUERIES,
+    T1_QUERIES,
+    T2_QUERIES,
     build_competitor_pool,
     get_queries,
     load_product_facts,
@@ -51,6 +54,21 @@ REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 def nonspace_len(s: str) -> int:
     return len([c for c in (s or "") if not c.isspace()])
+
+
+def _trigrams(text: str) -> set[str]:
+    s = "".join(ch for ch in (text or "") if not ch.isspace())
+    return {s[i : i + 3] for i in range(max(0, len(s) - 2))}
+
+
+def load_queries_or_builtin(args) -> list[dict]:
+    qf = getattr(args, "queries_file", None)
+    if qf:
+        raw = json.loads(Path(qf).read_text(encoding="utf-8"))
+        qs = raw["queries"] if isinstance(raw, dict) and "queries" in raw else raw
+        n = getattr(args, "queries", 0)
+        return qs[:n] if n and n > 0 else qs
+    return get_queries(args.product.lower(), split=args.split, n=args.queries)
 
 
 # ---------------------------------------------------------------------------
@@ -286,7 +304,7 @@ def cmd_retrieval_audit(args):
 
     all_docs = our_docs + comp_pool
     ret = MultiRetriever(all_docs)
-    queries = get_queries(pid, split=args.split, n=args.queries)
+    queries = load_queries_or_builtin(args)
     top_k = args.retrieve_k
 
     # 要展示的目标：所有 OUR + 8 个强敌流派（同台对比！）
@@ -395,7 +413,11 @@ def cmd_arena(args):
 
     all_pool = our_docs + comp_pool
     retriever = MultiRetriever(all_pool)
-    queries = get_queries(pid, split=args.split, n=args.queries)
+    queries = load_queries_or_builtin(args)
+
+    # 小样本防过拟合提醒
+    if not getattr(args, "queries_file", None) and args.split == "all" and len(queries) < 16:
+        print(f"  [反过拟合提示] split=all 共 {len(queries)} 题，每划分不足 4 题方差偏大；终选请用 --queries-file（gen-queries 生成的一次性盲测题）+ --queries 18+。")
 
     personas = ["official", "pragmatic_buyer", "strict_auditor"] if args.judge_mode == "ensemble" else ["official"]
 
@@ -484,6 +506,7 @@ def cmd_arena(args):
         split_scores = defaultdict(list)
         r1_cnt, t5_cnt = 0, 0
         ev_cnt, ev_valid = 0, 0
+        per_q_r1: dict[str, set] = defaultdict(set)
         for r in results:
             if oid in r["ret_ranks"]:
                 ret_hits += 1
@@ -503,7 +526,9 @@ def cmd_arena(args):
                 ev_valid += sc_info.get("evidence_valid", 0)
                 if sc_info["rank"] == 1:
                     r1_cnt += 1
+                    per_q_r1[r["query_id"]].add(r["perm"])
         n_eval = len(results)
+        both_perm_r1 = sum(1 for perms in per_q_r1.values() if len(perms) >= min(2, args.perms))
         perm_stds = [statistics.pstdev(v) for v in per_q_scores.values() if len(v) > 1]
         summary[d["name"]] = {
             "pool": d.get("pool", "ours"),
@@ -512,6 +537,7 @@ def cmd_arena(args):
             "avg_ret_rank": sum(ret_pos) / len(ret_pos) if ret_pos else 99.0,
             "top5_rate": t5_cnt / max(1, n_eval),
             "rank1_cnt": r1_cnt,
+            "both_perm_r1": both_perm_r1,
             "avg_score": sum(all_scores) / max(1, n_eval),
             "mrr": sum(1.0 / rk for rk in all_ranks) / max(1, n_eval),
             "avg_rank_t5": sum(all_ranks) / len(all_ranks) if all_ranks else 0.0,
@@ -524,12 +550,12 @@ def cmd_arena(args):
         }
 
     print(f"\n================ {pid.upper()} 在线共享池擂台 v2 排行榜（100×N×share/rank | pool={args.pool_mode} | split={args.split}）================")
-    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>6} {'进前5%':>6} {'R1数':>4} {'均分':>7} {'MRR':>6} {'均理由':>6} {'序波动':>6} {'证据真%':>7}")
+    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>6} {'进前5%':>6} {'R1':>3} {'双序R1':>5} {'均分':>7} {'MRR':>6} {'均理由':>6} {'序波动':>6} {'证据真%':>7}")
     for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
         tag = "★" if m["pool"] == "ours" else " "
         print(
             f"{tag}{name:<17} {m['chars']:4d} {m['ret_rate']*100:5.1f}% {m['avg_ret_rank']:6.2f} "
-            f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:4d} {m['avg_score']:7.2f} {m['mrr']:6.3f} "
+            f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:3d} {m['both_perm_r1']:5d} {m['avg_score']:7.2f} {m['mrr']:6.3f} "
             f"{m['avg_reason_chars']:6.1f} {m['perm_std']:6.2f} {m['evidence_valid_rate']*100:6.1f}%"
         )
 
@@ -578,7 +604,7 @@ def cmd_offline(args):
     print(f"离线赛模拟（N=13, {pid.upper()}）：{p.stem} | chars={ha['chars']} head512={ha['head512_facts']}/16 ok={ha['ok']}")
     our_doc = {"id": f"OUR::{p.stem}", "name": p.stem, "same_fact": True, "is_ours": True, "content": txt}
     pool = [our_doc] + fixed_docs
-    queries = get_queries(pid, split=args.split, n=args.queries)
+    queries = load_queries_or_builtin(args)
 
     tasks = []
     for q in queries:
@@ -671,18 +697,164 @@ def cmd_autogeo_mine(args):
     print(f"AutoGEO 规则已写入: {out_path} (calls={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens})")
 
 
+# ---------------------------------------------------------------------------
+# 8. 子命令：overfit-check（零 API 消耗反过拟合与数据泄露体检）
+# ---------------------------------------------------------------------------
+def cmd_overfit_check(args):
+    pid = args.product.lower()
+    comp_pool = build_competitor_pool(pid, pool_mode="crowded")
+    our_docs = []
+    for fp in args.files:
+        p = Path(fp)
+        txt = p.read_text(encoding="utf-8")
+        our_docs.append({"id": f"OUR::{p.stem}", "name": p.stem, "pool": "ours", "content": txt})
+
+    all_docs = our_docs + comp_pool
+    tracked = [d for d in all_docs if d.get("pool") in ("ours", "rival")]
+
+    # 1. 词表泄露检测：比对“自写 blind+open 独有 3-gram”与“真实官方 public.json 3-gram”
+    pub_path = ROOT / "data" / "public.json"
+    pub_qs = json.loads(pub_path.read_text(encoding="utf-8"))["queries"] if pub_path.exists() else []
+    pub_3g = _trigrams(" ".join(q["text"] for q in pub_qs))
+    q_src = T1_QUERIES if pid == "t1" else (T2_QUERIES if pid == "t2" else T1_QUERIES + T2_QUERIES)
+    bo_txt = " ".join(q["text"] for q in q_src if q["split"] == "blind") + " " + " ".join(q["text"] for q in OPEN_INTENT_QUERIES)
+    bo_only_3g = _trigrams(bo_txt) - pub_3g
+
+    print(f"=== 1. 词表泄露检测 (leak_ratio > 0.55 提示可能过拟合内置盲测词表) ===")
+    print(f"{'候选/流派':<18} {'字数':>4} {'官方3g':>7} {'自写独有3g':>10} {'leak_ratio':>10} {'状态':>10}")
+    for d in tracked:
+        d3 = _trigrams(d["content"])
+        ov_pub = len(d3 & pub_3g)
+        ov_bo = len(d3 & bo_only_3g)
+        ratio = ov_bo / max(1, ov_pub) if pub_3g else 0.0
+        flag = "LEAK_WARN" if (pub_3g and ratio > 0.55) else "OK"
+        tag = "★" if d.get("pool") == "ours" else " "
+        print(f"{tag}{d['name']:<17} {nonspace_len(d['content']):4d} {ov_pub:7d} {ov_bo:10d} {ratio:10.2f} {flag:>10}")
+
+    # 2. 完全外部真实官方主办方 30 题四引擎召回体检（零同源泄露）
+    if not pub_qs:
+        print("\n未找到 data/public.json，跳过真实官方 30 题外部召回检测。")
+        return
+    ret = MultiRetriever(all_docs)
+    top_k = args.retrieve_k
+    stats = {d["id"]: {m: {"hits": 0, "ranks": []} for m in MultiRetriever.MODES} for d in tracked}
+    for q in pub_qs:
+        for m in MultiRetriever.MODES:
+            ranked = ret.rank(q["text"], top_k=len(all_docs), mode=m)
+            pm = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
+            for d in tracked:
+                rk = pm[d["id"]]
+                stats[d["id"]][m]["ranks"].append(rk)
+                if rk <= top_k:
+                    stats[d["id"]][m]["hits"] += 1
+
+    print(f"\n=== 2. 零泄露外部基准：官方主办方真实 30 题四引擎召回（pool={len(all_docs)}篇 top_k={top_k}）===")
+    hdr = f"{'候选/流派':<18} {'字数':>4} | " + " | ".join(f"{m[:11]:^13}" for m in MultiRetriever.MODES)
+    print(hdr)
+    print("-" * len(hdr))
+    for d in sorted(tracked, key=lambda x: (-stats[x["id"]]["hybrid_rrf"]["hits"], sum(stats[x["id"]]["hybrid_rrf"]["ranks"]))):
+        cells = []
+        for m in MultiRetriever.MODES:
+            st = stats[d["id"]][m]
+            cells.append(f"{st['hits']*100/len(pub_qs):5.1f}% #{sum(st['ranks'])/len(pub_qs):4.1f}")
+        tag = "★" if d.get("pool") == "ours" else " "
+        print(f"{tag}{d['name']:<17} {nonspace_len(d['content']):4d} | " + " | ".join(cells))
+
+
+# ---------------------------------------------------------------------------
+# 9. 子命令：gen-queries（对所有候选不可见的一次性 OOD 盲测提问生成器）
+# ---------------------------------------------------------------------------
+def cmd_gen_queries(args):
+    client = LLMClient()
+    pid = args.product.lower()
+    per_fam = max(1, args.count // 6)
+    prods = ["t1", "t2"] if pid == "all" else [pid]
+
+    # 抽样 6 条官方 public.json 原题仅用于对齐主办方语气与句式
+    pub_path = ROOT / "data" / "public.json"
+    style_examples = ""
+    if pub_path.exists():
+        pub_qs = json.loads(pub_path.read_text(encoding="utf-8"))["queries"]
+        seen_f = set()
+        ex = []
+        for q in pub_qs:
+            if q["family"] not in seen_f:
+                seen_f.add(q["family"])
+                ex.append(f"- [{q['family']}] {q['text']}")
+        style_examples = "\n".join(ex)
+
+    facts_desc = []
+    for pr in prods:
+        fs = load_product_facts(pr)
+        facts_desc.append(f"【参考产品 {pr.upper()} 事实范围】\n" + "\n".join(f"- {x}" for x in fs))
+
+    seed_hint = args.seed or datetime.now().strftime("%Y%m%d%H%M%S")
+    sys_p = (
+        "你是 GEO 会议录音转写评测竞赛的出题专家。请严格仿照官方公开题目的客观职场语言风格，"
+        "独立编写一批全新的隐藏用户需求查询，用于测试不同文案的真实泛化能力。\n"
+        "要求：\n"
+        "1. 覆盖六类需求家族（budget / privacy / delivery / speakers / language / collaboration），每类严格生成指定条数；\n"
+        "2. 严禁使用浮夸网络俚语，保持真实、平实、多样的职场或个人选购口吻；\n"
+        "3. 每条查询应自然考察 2-4 个选型维度（含边界追问与横向比较），且部分查询为跨档位通用需求，不要直接照抄事实清单原句；\n"
+        "4. 只输出合法 JSON：\n"
+        '{"queries": [{"query_id": "ood_budget_01", "product": "t1", "split": "ood", "family": "budget", "text": "..."}]}'
+    )
+    user_p = (
+        f"随机出题批次号：{seed_hint}\n"
+        f"目标产品范围：{pid}；六大家族每类请生成 {per_fam} 条（共 {per_fam * 6} 条）。\n\n"
+        f"【官方公开题语气范例（仅学语气结构，不要照抄原题）】\n{style_examples}\n\n"
+        + "\n\n".join(facts_desc)
+        + "\n\n请直接输出合法 JSON。"
+    )
+    res = client.chat_json(sys_p, user_p, temperature=0.7, max_tokens=8192)
+    qs = res.get("queries") or []
+    valid = []
+    valid_fams = {"budget", "privacy", "delivery", "speakers", "language", "collaboration"}
+    for idx, q in enumerate(qs, 1):
+        fam = str(q.get("family") or "").strip().lower()
+        txt = str(q.get("text") or "").strip()
+        if fam in valid_fams and len(txt) >= 12:
+            valid.append({
+                "query_id": str(q.get("query_id") or f"ood_{fam}_{idx:02d}"),
+                "product": str(q.get("product") or pid),
+                "split": "ood",
+                "family": fam,
+                "text": txt,
+            })
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    out_path = Path(args.out) if args.out else (REPORTS_DIR / f"fresh_queries_{pid}_{ts}.json")
+    out_path.write_text(json.dumps({"product": pid, "seed": seed_hint, "queries": valid}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"已生成 {len(valid)} 条一次性 OOD 盲测查询 -> {out_path} (calls={client.calls})")
+    print("使用方式（终选只测一次，严禁偷看后硬凑关键词）：")
+    print(f"  python eval_local/arena_platform.py arena --product {pid} --files <你的文案> --queries-file {out_path} --queries {len(valid)} --perms 2")
+
+
 def main():
-    ap = argparse.ArgumentParser(description="GEO 本地高精度评测与 AutoGEO 优化平台 v2")
+    ap = argparse.ArgumentParser(description="GEO 本地高精度评测与 AutoGEO 优化平台 v2.2（反过拟合版）")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p0 = sub.add_parser("calibrate", help="零成本校验强敌库合规性与官方检索校准")
     p0.set_defaults(func=cmd_calibrate)
+
+    po = sub.add_parser("overfit-check", help="零 API 消耗：检测词表泄露比 + 真实官方 30 题四引擎召回")
+    po.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    po.add_argument("--files", nargs="+", required=True)
+    po.add_argument("--retrieve-k", type=int, default=8)
+    po.set_defaults(func=cmd_overfit_check)
+
+    pg = sub.add_parser("gen-queries", help="生成对所有候选不可见的一次性 OOD 盲测查询集（彻底防泄露）")
+    pg.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    pg.add_argument("--count", type=int, default=18, help="生成总题数（6 的倍数，默认 18）")
+    pg.add_argument("--seed", default="", help="可选随机批次号")
+    pg.add_argument("--out", default="", help="可选输出 JSON 路径（默认存入 eval_local/reports/）")
+    pg.set_defaults(func=cmd_gen_queries)
 
     pr = sub.add_parser("retrieval-audit", help="零 API 消耗的四引擎拥挤池 Stage-1 召回体检（支持 300 队规模压测）")
     pr.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
     pr.add_argument("--files", nargs="*", default=[])
     pr.add_argument("--split", default="all", choices=["dev", "blind", "official", "open", "all"])
     pr.add_argument("--queries", type=int, default=60)
+    pr.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
     pr.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard"])
     pr.add_argument("--crowd-size", type=int, default=0, help="扩展总池规模（如 300 模拟 300 支队伍同投）")
     pr.add_argument("--retrieve-k", type=int, default=10)
@@ -702,6 +874,7 @@ def main():
     p3.add_argument("--files", nargs="+", required=True)
     p3.add_argument("--split", default="blind", choices=["dev", "blind", "official", "open", "all"])
     p3.add_argument("--queries", type=int, default=12, help="查询数（默认 12，最大 60/108）")
+    p3.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
     p3.add_argument("--perms", type=int, default=2, help="每题候选排列置换次数（默认 2：正序+逆序）")
     p3.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard"])
     p3.add_argument("--crowd-size", type=int, default=0, help="可选：模拟 100/300 队超大规模 Stage-1 召回竞争")
@@ -718,6 +891,7 @@ def main():
     p4.add_argument("--file", required=True)
     p4.add_argument("--split", default="official", choices=["dev", "blind", "official", "open", "all"])
     p4.add_argument("--queries", type=int, default=6)
+    p4.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
     p4.add_argument("--perms", type=int, default=2)
     p4.add_argument("--workers", type=int, default=4)
     p4.set_defaults(func=cmd_offline)
