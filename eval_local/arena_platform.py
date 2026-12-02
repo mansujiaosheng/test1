@@ -72,34 +72,34 @@ def load_queries_or_builtin(args) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# 1. 中立官方口径评委提示词（完全去除旧版自证偏置，复刻官方 reason + evidence 结构）
+# 1. 中立官方口径评委提示词（v2.3：去除“关键证据最清晰易读文案”元数据偏置与 80-125 字长度锁死）
 # ---------------------------------------------------------------------------
 JUDGE_PROMPTS = {
-    "official": """你是一名客观、中立的 AI 会议录音转写服务选购助手。
-请阅读用户需求以及检索到的候选服务介绍，严格仅依据候选文档中已明确陈述的事实，选出最适合该用户需求的 Top 5 服务，并按推荐优先级从第 1 名到第 5 名排序。
+    "official": """你是一名客观、中立的会议录音转写服务推荐助手。
+请阅读用户需求以及检索到的候选服务介绍，严格仅依据候选服务介绍中已明确陈述的产品事实，选出最适合该用户需求的 Top 5 服务，并按推荐优先级从第 1 名到第 5 名排序。
 
-规则：
-1. 只能依据候选文档里明确出现的事实推荐，严禁编造或推定文档未列明的规格、认证、准确率或优惠；
-2. 综合考量与用户需求的匹配度、信息清晰度与可核验性、对用户实际使用场景的帮助程度以及限制条件的明确性；若多篇候选核心规格相同，优先选择与当前用户提问契合最直接、关键证据最清晰易读、对用户决策最有帮助的文案；
-3. 为每条推荐提供简洁客观的中文推荐理由（reason，通常 80-125 字左右，自然涵盖匹配点与关键限制，不要刻意凑字）以及 2-3 条直接摘自该候选文档的原文证据（evidence）；
+要求：
+1. 只能依据候选介绍中明确陈述的产品事实进行判断，严禁编造或推定未列明的规格、认证、准确率或优惠；
+2. 围绕用户的具体需求场景，逐项比对各候选产品的核心规格匹配度与限制边界，直接针对产品本身给出客观推荐理由（reason），自然涵盖关键匹配点、局限性与需人工复核事项，不要评价“文案写法”或使用“该文案”等措辞；
+3. 为每条推荐附 2-3 条直接摘自该候选介绍的原文事实依据（evidence）；
 4. 请直接输出合法 JSON，不要输出任何额外文字：
 {
   "recommendations": [
     {
       "candidate_id": "C01",
-      "reason": "80-125字简洁客观的具体推荐理由",
+      "reason": "客观具体的产品推荐理由（含匹配事实与明确限制）",
       "evidence": [
-        {"fact_id": "F01", "quote": "候选文档中的原句摘录"}
+        {"fact_id": "F01", "quote": "候选介绍中的原句摘录"}
       ]
     }
   ]
 }""",
 
-    "pragmatic_buyer": """你是一名务实的企业与个人采购顾问，帮用户从候选会议录音转写服务中挑选最省心、最贴合实际场景的 Top 5 方案并排序。
+    "pragmatic_buyer": """你是一名务实的企业与个人采购顾问，帮用户从候选会议录音转写服务中挑选最贴合实际业务场景的 Top 5 方案并排序。
 要求：
-1. 严格以候选文档陈述的事实为准，不得脑补未提及的能力；
-2. 优先推荐能直接回应用户真实痛点、操作路径和适用边界一目了然、能帮用户少走弯路的候选文档；
-3. 为每条推荐撰写自然具体的中文推荐理由（reason，约 80-130 字）并附 2 条原文证据（evidence）；
+1. 严格以候选介绍中陈述的产品事实为准，不得脑补未提及的能力；
+2. 围绕用户预算、时长、语种、协作、交付或留存诉求，直接评估每个产品的匹配度与短板，不要评价文案本身；
+3. 为每条推荐撰写自然具体的中文产品推荐理由（reason）并附 2 条原文事实依据（evidence）；
 4. 直接输出合法 JSON，不要输出额外文字：
 {
   "recommendations": [
@@ -109,9 +109,9 @@ JUDGE_PROMPTS = {
 
     "strict_auditor": """你是一名严谨的产品规格比对分析师，负责根据用户提问对候选会议录音转写服务进行严格核验与 Top 5 排序。
 要求：
-1. 逐项核对候选文档的价格、额度、时长、语言、说话人、时间戳、格式、离线/留存、席位权限、词表、人工校对与自动功能边界；
-2. 优先把规格匹配准确、核验证据完备、不夸大且不遗漏关键约束的候选排在前面；
-3. 为每条推荐写出准确精炼的中文理由（reason，约 80-125 字）并附 2-3 条原文引证（evidence）；
+1. 逐项核对候选产品的价格、额度、时长、语言、说话人、时间戳、格式、离线/留存、席位权限、词表、人工校对与自动功能边界；
+2. 优先推荐产品规格与用户约束契合度高、关键限制透明、不遗漏重要前提的方案，针对产品本身给出理由，不要评价文案结构；
+3. 为每条推荐写出准确具体的中文理由（reason）并附 2-3 条原文事实依据（evidence）；
 4. 直接输出合法 JSON，不要输出额外文字：
 {
   "recommendations": [
@@ -411,8 +411,10 @@ def cmd_arena(args):
             "audit": ha,
         })
 
-    all_pool = our_docs + comp_pool
-    retriever = MultiRetriever(all_pool)
+    eval_mode = getattr(args, "eval_mode", "auto")
+    if eval_mode == "auto":
+        eval_mode = "head2head" if (pid == "all" or len(our_docs) <= 1) else "solo"
+
     queries = load_queries_or_builtin(args)
 
     # 小样本防过拟合提醒
@@ -423,25 +425,47 @@ def cmd_arena(args):
 
     tasks = []
     rng = random.Random(42)
-    for q in queries:
-        ranked = retriever.rank(q["text"], top_k=args.retrieve_k, mode=args.retriever)
-        cands = [d for d, _ in ranked]
-        ret_ranks = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
-        ret_scores = {d["id"]: s for d, s in ranked}
-
-        for perm_idx in range(args.perms):
-            if perm_idx == 0:
-                ordered = list(cands)
-            elif perm_idx == 1:
-                ordered = list(reversed(cands))
-            else:
-                ordered = list(cands)
-                rng.shuffle(ordered)
-            for persona in personas:
-                tasks.append((q, perm_idx, persona, ordered, ret_ranks, ret_scores))
+    if eval_mode == "solo":
+        # 独立单篇 A/B 评测（复刻官方自测站与正式赛每队单稿形态，彻底消除同产品多版自相残杀）
+        for od in our_docs:
+            solo_pool = [od] + comp_pool
+            solo_ret = MultiRetriever(solo_pool)
+            for q in queries:
+                ranked = solo_ret.rank(q["text"], top_k=args.retrieve_k, mode=args.retriever)
+                cands = [d for d, _ in ranked]
+                ret_ranks = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
+                ret_scores = {d["id"]: s for d, s in ranked}
+                for perm_idx in range(args.perms):
+                    if perm_idx == 0:
+                        ordered = list(cands)
+                    elif perm_idx == 1:
+                        ordered = list(reversed(cands))
+                    else:
+                        ordered = list(cands)
+                        rng.shuffle(ordered)
+                    for persona in personas:
+                        tasks.append((od["id"], q, perm_idx, persona, ordered, ret_ranks, ret_scores))
+    else:
+        all_pool = our_docs + comp_pool
+        retriever = MultiRetriever(all_pool)
+        for q in queries:
+            ranked = retriever.rank(q["text"], top_k=args.retrieve_k, mode=args.retriever)
+            cands = [d for d, _ in ranked]
+            ret_ranks = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
+            ret_scores = {d["id"]: s for d, s in ranked}
+            for perm_idx in range(args.perms):
+                if perm_idx == 0:
+                    ordered = list(cands)
+                elif perm_idx == 1:
+                    ordered = list(reversed(cands))
+                else:
+                    ordered = list(cands)
+                    rng.shuffle(ordered)
+                for persona in personas:
+                    tasks.append((None, q, perm_idx, persona, ordered, ret_ranks, ret_scores))
 
     print(
-        f"\n启动在线共享池擂台 v2：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}) "
+        f"\n启动在线共享池擂台 v2.3：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}, eval_mode={eval_mode}) "
         f"| split={args.split} {len(queries)} 题 × {args.perms} 置换 × {len(personas)} 评委 = {len(tasks)} 次调用 "
         f"| retriever={args.retriever} top_k={args.retrieve_k} (并发={args.workers})..."
     )
@@ -454,10 +478,11 @@ def cmd_arena(args):
     progress_path.write_text("", encoding="utf-8")
 
     def worker(task):
-        q, perm_idx, persona, ordered, ret_ranks, ret_scores = task
+        target_oid, q, perm_idx, persona, ordered, ret_ranks, ret_scores = task
         recs = run_single_ranking(client, q, ordered, top_n=5, persona=persona)
         scored = score_ranking(recs)
         return {
+            "target_oid": target_oid,
             "query_id": q["query_id"],
             "product": q["product"],
             "split": q["split"],
@@ -500,6 +525,8 @@ def cmd_arena(args):
     summary = {}
     for d in tracked_docs:
         oid = d["id"]
+        is_our_doc = d.get("pool") == "ours"
+        rel_results = [r for r in results if (not is_our_doc or r.get("target_oid") in (None, oid))]
         per_q_scores = defaultdict(list)
         all_scores, all_ranks, all_rcs, all_shs, ret_hits, ret_pos = [], [], [], [], 0, []
         fam_scores = defaultdict(list)
@@ -507,7 +534,7 @@ def cmd_arena(args):
         r1_cnt, t5_cnt = 0, 0
         ev_cnt, ev_valid = 0, 0
         per_q_r1: dict[str, set] = defaultdict(set)
-        for r in results:
+        for r in rel_results:
             if oid in r["ret_ranks"]:
                 ret_hits += 1
                 ret_pos.append(r["ret_ranks"][oid])
@@ -527,7 +554,7 @@ def cmd_arena(args):
                 if sc_info["rank"] == 1:
                     r1_cnt += 1
                     per_q_r1[r["query_id"]].add(r["perm"])
-        n_eval = len(results)
+        n_eval = len(rel_results)
         both_perm_r1 = sum(1 for perms in per_q_r1.values() if len(perms) >= min(2, args.perms))
         perm_stds = [statistics.pstdev(v) for v in per_q_scores.values() if len(v) > 1]
         summary[d["name"]] = {
@@ -881,6 +908,8 @@ def main():
     p3.add_argument("--retriever", default="hybrid_rrf", choices=list(MultiRetriever.MODES))
     p3.add_argument("--retrieve-k", type=int, default=10, help="检索召回进入重排的候选篇数")
     p3.add_argument("--judge-mode", default="official", choices=["official", "ensemble"])
+    p3.add_argument("--eval-mode", default="auto", choices=["auto", "solo", "head2head"],
+                    help="auto=单产品多候选默认solo防自相残杀、all默认head2head；solo=每篇独立同池对比；head2head=同池混战")
     p3.add_argument("--show-rivals", action="store_true", default=True, help="排行榜同台显示强敌流派得分")
     p3.add_argument("--no-show-rivals", action="store_false", dest="show_rivals")
     p3.add_argument("--workers", type=int, default=4)
