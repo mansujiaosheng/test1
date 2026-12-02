@@ -76,7 +76,7 @@ class LLMClient:
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", "replace")[:300]
                 last_err = f"HTTP {e.code}: {body}"
-                if e.code in (429, 500, 502, 503, 504) or "拥挤" in body:
+                if e.code == 429 or e.code >= 500 or "拥挤" in body:
                     time.sleep(2.0 * (attempt + 1))
                     continue
                 raise RuntimeError(last_err)

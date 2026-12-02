@@ -13,5 +13,8 @@ data/me.json
 answer.zip
 *.zip
 t1src/
+t2src/
+t3src/
+t4src/
 比赛要求.txt
 eval_local/reports/

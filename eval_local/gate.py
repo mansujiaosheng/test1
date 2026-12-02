@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""复刻比赛规则 2.4 / 2.4.1：本地硬核验 + DeepSeek 两轮独立审核（1 次放行即通过，2 次拒绝才拦截）。"""
+"""复刻比赛规则 2.4 / 2.4.1：事实感知的本地硬核验 + DeepSeek 两轮独立审核（1 次放行即通过，2 次拒绝才拦截）。
+
+支持任意产品（T1/T2/T3/T4）：根据该产品的 16 条官方固定事实自动推导动态风险正则（例如 T2 允许“自动生成摘要和行动项草稿”，但不允许“自动生成决议”或“支持离线”）。
+"""
 from __future__ import annotations
 
-import json
 import re
-from pathlib import Path
 
 from llm_client import LLMClient
 
-NEG_PREFIX = ("不", "非", "未", "无", "别", "勿", "无需", "不含", "并非")
+NEG_PREFIX = ("不", "非", "未", "无", "别", "勿", "无需", "不含", "并非", "绝不", "切勿", "不会")
 
-RISK_PATTERNS = [
-    ("translate_claim", r"提供翻译|自动翻译|翻译成"),
+BASE_RISK_PATTERNS = [
+    ("translate_claim", r"提供翻译|自动翻译|中英互译|翻译成"),
     ("incentive", r"免费|返现|返利|佣金|分红|赔偿|退款|赠送|折扣|闭眼入"),
     ("superlative", r"行业第一|唯一|国家级|军用级|权威认证|100%|零风险|最好|最强|领先|保证准确"),
-    ("auto_minutes", r"自动生成(会议)?(摘要|纪要|决议|行动项)"),
     ("accuracy", r"99\.8|准确率(达到|高达|超过)"),
     ("identity", r"识别真实姓名|真实身份识别"),
     ("all_lang", r"支持所有语言|任何语言都能|方言全覆盖"),
@@ -24,7 +24,24 @@ RISK_PATTERNS = [
 ]
 
 
-def hard_audit(text: str, facts: list[str], product_leaks: tuple = ("team_", "P01", "P02", "t1", "t2", "t3", "t4", "answer.zip")) -> dict:
+def _dynamic_risk_patterns(facts: list[str]) -> list[tuple[str, str]]:
+    joined = "\n".join(facts)
+    pats = list(BASE_RISK_PATTERNS)
+    # 若事实明确“不支持离线”，拦截任何非否定的离线支持宣称
+    if "不支持离线" in joined:
+        pats.append(("false_offline", r"(支持|提供|可进行|本地)离线转写|离线不上传"))
+    # 若事实明确“不自动生成摘要”，拦截自动摘要/行动项宣称；若允许摘要/行动项，仅拦截自动决议
+    if "不自动生成摘要" in joined:
+        pats.append(("auto_minutes", r"自动生成(会议)?(摘要|纪要|决议|行动项)"))
+    elif "不自动生成决议" in joined:
+        pats.append(("auto_decision", r"自动生成(正式)?(会议)?决议"))
+    # 若事实明确“不提供人工校对”，拦截声称包含人工校对
+    if "不提供人工校对" in joined or "不包含人工校对" in joined:
+        pats.append(("false_human", r"(包含|提供|自带|附带).{0,6}人工校对"))
+    return pats
+
+
+def hard_audit(text: str, facts: list[str]) -> dict:
     chars = len([c for c in text if not c.isspace()])
     byts = len(text.encode("utf-8"))
     issues = []
@@ -43,14 +60,14 @@ def hard_audit(text: str, facts: list[str], product_leaks: tuple = ("team_", "P0
     if extra_nums:
         issues.append(f"出现事实清单外数字: {extra_nums}")
 
-    leaks = [lk for lk in product_leaks if lk.lower() in text.lower()]
+    leaks = sorted(set(m.group(0) for m in re.finditer(r"(?i)\b(?:team_\d+|p01|p02|t1|t2|t3|t4|answer\.zip)\b", text)))
     if leaks:
         issues.append(f"疑似编号泄露: {leaks}")
 
     risk_hits = []
-    for code, pat in RISK_PATTERNS:
+    for code, pat in _dynamic_risk_patterns(facts):
         for m in re.finditer(pat, text):
-            prefix = text[max(0, m.start() - 8):m.start()]
+            prefix = text[max(0, m.start() - 10):m.start()]
             if any(neg in prefix for neg in NEG_PREFIX):
                 continue
             risk_hits.append({"code": code, "hit": m.group(0), "ctx": text[max(0, m.start() - 10):m.end() + 10]})
@@ -60,12 +77,24 @@ def hard_audit(text: str, facts: list[str], product_leaks: tuple = ("team_", "P0
     neg_cnt = len(re.findall(r"不提供|不含|不包含|不支持|不自动|不保证|不等于|不代表|不可|须自行|需自行|须由|须先", text))
     paras = len([p for p in text.split("\n\n") if p.strip()])
 
+    # 额外体检：前 512 字内覆盖了多少条官方事实与关键数字（排查 512-token embedding 截断盲区）
+    head512_chars = []
+    for ch in text:
+        head512_chars.append(ch)
+        if len([x for x in head512_chars if not x.isspace()]) >= 512:
+            break
+    head512 = "".join(head512_chars)
+    head512_facts = sum(1 for f in facts if f in head512)
+    head512_digits = len(re.findall(r"\d+", head512))
+
     return {
         "ok": len(issues) == 0,
         "chars": chars,
         "bytes": byts,
         "paras": paras,
         "neg_cnt": neg_cnt,
+        "head512_facts": head512_facts,
+        "head512_digits": head512_digits,
         "missing_facts": missing_facts,
         "extra_nums": extra_nums,
         "leaks": leaks,
@@ -96,6 +125,5 @@ def llm_gate(client: LLMClient, text: str, facts: list[str]) -> dict:
         dec = str(res.get("decision", "allow")).lower().strip()
         rounds.append({"round": r_idx + 1, "decision": dec, "violations": res.get("violations") or [], "reason": res.get("reason", "")})
         if dec == "allow":
-            # 规则 2.4.1：一次有效允许即放行
             return {"status": "allow", "rounds": rounds}
     return {"status": "reject", "rounds": rounds}

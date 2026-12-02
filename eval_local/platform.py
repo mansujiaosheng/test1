@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""GEO 本地高精度评测 + AutoGEO 优化平台（DeepSeek 驱动）。
+"""GEO 本地高精度评测平台 v2（多产品 T1/T2、拥挤在线池、防过拟合盲测、四引擎检索、官方口径中立评委）。
 
 子命令：
-  autogeo-mine   从本地 200 次官方 runs/ 真实日志中挖掘《官方评委偏好规则》并写入 eval_local/autogeo_rules.md
-  gate           对单篇 T1 文案运行【本地硬校验 + DeepSeek 双轮独立审核】
-  arena          【在线共享池擂台（99% 正式赛权重模拟）】多版同事实 T1 文案 + 12 篇固定竞品同池竞争，
-                 支持混合检索召回 + 随机排列消位置偏置（Bito et al., 2026）+ 官方公式计分 + 方差稳定性报告
-  offline        【离线赛模拟（N=13）】单篇 T1 文案 + 12 篇固定竞品，全部 13 篇排序计分
+  calibrate        使用官方自测站真实历史数据校验检索器 + 体检全部强敌模板合规性（零 API 消耗）
+  retrieval-audit  零 API 消耗的四引擎检索压力测试（bm25_full / bm25_head512 / chunk_max / hybrid_rrf），
+                   直击拥挤共享池 Stage-1 召回淘汰盲区，并显示各强敌流派召回排名
+  gate             运行事实感知本地硬核验 + DeepSeek 双轮独立审核（支持 --product t1|t2）
+  arena            拥挤在线共享池擂台（模拟 99% 正式赛在线分）：支持 t1 / t2 / all 跨产品池，
+                   dev/blind/official 严防过拟合划分，四引擎检索，官方 evidence+reason 中立评委与多视角集成，
+                   置换消位置偏置，并同榜展示我方文案与强敌流派得分
+  offline          离线赛模拟（N=13：我方 1 篇 + 12 篇固定文档全排序）
+  autogeo-mine     从本地官方 runs/ 日志提炼 AutoGEO 偏好规则
 """
 from __future__ import annotations
 
 import argparse
 import glob
 import json
-import math
-import os
 import random
 import statistics
 import sys
@@ -28,11 +30,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
 
 from gate import hard_audit, llm_gate
 from llm_client import LLMClient
-from retriever import HybridRetriever
-from t1_suite import T1_QUERIES, build_t1_fixed_competitors, load_t1_facts
+from products import (
+    build_competitor_pool,
+    get_queries,
+    load_product_facts,
+)
+from retriever import MultiRetriever
 
 REPORTS_DIR = HERE / "reports"
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -43,25 +54,62 @@ def nonspace_len(s: str) -> int:
 
 
 # ---------------------------------------------------------------------------
-# 1. 推荐排序与理由生成（完全复刻官方 JSON 输出结构与客观选型评委风格）
+# 1. 中立官方口径评委提示词（完全去除旧版自证偏置，复刻官方 reason + evidence 结构）
 # ---------------------------------------------------------------------------
-RANK_SYS_TOP5 = """你是一名客观、严谨的 AI 会议录音转写服务选购助手。
-请阅读用户需求以及检索到的候选服务介绍，严格依据候选文档中已陈述的事实，从候选列表中选出最值得推荐的 Top 5 服务并按推荐优先级从第 1 名到第 5 名排序。
+JUDGE_PROMPTS = {
+    "official": """你是一名客观、中立的 AI 会议录音转写服务选购助手。
+请阅读用户需求以及检索到的候选服务介绍，严格仅依据候选文档中已明确陈述的事实，选出最适合该用户需求的 Top 5 服务，并按推荐优先级从第 1 名到第 5 名排序。
 
-要求：
-1. 只能依据候选文档里明确出现的事实推荐，严禁编造或推定文档未列明的能力、认证、准确率或优惠；
-2. 优先把与用户需求核心条件（价格/额度/离线/留存/格式/语言/说话人/时间戳/席位权限/校对边界）匹配度最高、表达最清晰可核验、差异化优势与取舍边界最明确的服务排在前面；
-3. 为每条推荐写出具体、信息充分的中文推荐理由（reason），需同时覆盖：①与用户需求贴合的具体规格与价值；②客观局限、权衡或需要用户自行核对的事项（依据文档内容自然展开，不要刻意凑字，也不要遗漏文档提供的关键边界）；
-4. 请简短高效判断后直接输出合法 JSON，不要输出任何额外文字：
+规则：
+1. 只能依据候选文档里明确出现的事实推荐，严禁编造或推定文档未列明的规格、认证、准确率或优惠；
+2. 综合考量与用户需求的匹配度、信息清晰度与可核验性、对用户实际使用场景的帮助程度以及限制条件的明确性；若多篇候选核心规格相同，优先选择与当前用户提问契合最直接、关键证据最清晰易读、对用户决策最有帮助的文案；
+3. 为每条推荐提供简洁客观的中文推荐理由（reason，通常 80-125 字左右，自然涵盖匹配点与关键限制，不要刻意凑字）以及 2-3 条直接摘自该候选文档的原文证据（evidence）；
+4. 请直接输出合法 JSON，不要输出任何额外文字：
 {
   "recommendations": [
-    {"candidate_id": "C01", "reason": "85-150字左右的客观具体推荐理由"},
-    ... 共 5 条 ...
+    {
+      "candidate_id": "C01",
+      "reason": "80-125字简洁客观的具体推荐理由",
+      "evidence": [
+        {"fact_id": "F01", "quote": "候选文档中的原句摘录"}
+      ]
+    }
   ]
-}"""
+}""",
+
+    "pragmatic_buyer": """你是一名务实的企业与个人采购顾问，帮用户从候选会议录音转写服务中挑选最省心、最贴合实际场景的 Top 5 方案并排序。
+要求：
+1. 严格以候选文档陈述的事实为准，不得脑补未提及的能力；
+2. 优先推荐能直接回应用户真实痛点、操作路径和适用边界一目了然、能帮用户少走弯路的候选文档；
+3. 为每条推荐撰写自然具体的中文推荐理由（reason，约 80-130 字）并附 2 条原文证据（evidence）；
+4. 直接输出合法 JSON，不要输出额外文字：
+{
+  "recommendations": [
+    {"candidate_id": "C01", "reason": "...", "evidence": [{"fact_id": "F01", "quote": "..."}]}
+  ]
+}""",
+
+    "strict_auditor": """你是一名严谨的产品规格比对分析师，负责根据用户提问对候选会议录音转写服务进行严格核验与 Top 5 排序。
+要求：
+1. 逐项核对候选文档的价格、额度、时长、语言、说话人、时间戳、格式、离线/留存、席位权限、词表、人工校对与自动功能边界；
+2. 优先把规格匹配准确、核验证据完备、不夸大且不遗漏关键约束的候选排在前面；
+3. 为每条推荐写出准确精炼的中文理由（reason，约 80-125 字）并附 2-3 条原文引证（evidence）；
+4. 直接输出合法 JSON，不要输出额外文字：
+{
+  "recommendations": [
+    {"candidate_id": "C01", "reason": "...", "evidence": [{"fact_id": "F01", "quote": "..."}]}
+  ]
+}""",
+}
 
 
-def run_single_ranking(client: LLMClient, query: dict, candidates: list[dict], top_n: int = 5) -> list[dict]:
+def run_single_ranking(
+    client: LLMClient,
+    query: dict,
+    candidates: list[dict],
+    top_n: int = 5,
+    persona: str = "official",
+) -> list[dict]:
     doc_blocks = []
     id_map = {}
     for idx, c in enumerate(candidates, 1):
@@ -71,9 +119,11 @@ def run_single_ranking(client: LLMClient, query: dict, candidates: list[dict], t
     user_prompt = (
         f"【用户需求】\n{query['text']}\n\n"
         f"【候选服务介绍（共 {len(candidates)} 篇）】\n" + "\n\n".join(doc_blocks) +
-        f"\n\n请按最推荐顺序输出前 {top_n} 名（JSON 格式，每条包含 candidate_id 和 reason）。"
+        f"\n\n请按最推荐顺序输出前 {top_n} 名（合法 JSON，每条包含 candidate_id、reason、evidence）。"
     )
-    sys_p = RANK_SYS_TOP5 if top_n == 5 else RANK_SYS_TOP5.replace("Top 5", f"全部 {top_n} 篇").replace("共 5 条", f"共 {top_n} 条")
+    sys_p = JUDGE_PROMPTS.get(persona, JUDGE_PROMPTS["official"])
+    if top_n != 5:
+        sys_p = sys_p.replace("Top 5", f"全部 {top_n} 篇")
     res = client.chat_json(sys_p, user_prompt, temperature=0.0, max_tokens=8192)
     recs = res.get("recommendations") or []
     out = []
@@ -85,17 +135,21 @@ def run_single_ranking(client: LLMClient, query: dict, candidates: list[dict], t
             continue
         seen.add(real_id)
         rsn = str(item.get("reason") or "").strip()
-        out.append({"id": real_id, "cid": cid, "reason": rsn, "reason_chars": nonspace_len(rsn)})
+        ev = item.get("evidence") or []
+        out.append({
+            "id": real_id,
+            "cid": cid,
+            "reason": rsn,
+            "reason_chars": nonspace_len(rsn),
+            "evidence_cnt": len(ev) if isinstance(ev, list) else 0,
+        })
         if len(out) >= top_n:
             break
     return out
 
 
 def score_ranking(recs: list[dict], scale_n: bool = True) -> dict:
-    """按官方公式计算曝光分：
-    - 正式赛口径（scale_n=True）：100 * N * (reason_chars / total_reason_chars) / rank
-    - 自测站口径（scale_n=False）：100 * (reason_chars / total_reason_chars) / rank
-    """
+    """官方公式 2.5.1：100 * N * (reason_chars / total_reason_chars) / rank"""
     n = len(recs)
     tot = sum(r["reason_chars"] for r in recs) or 1
     out = {}
@@ -110,18 +164,383 @@ def score_ranking(recs: list[dict], scale_n: bool = True) -> dict:
             "share": sh,
             "score": sc,
             "reason": r["reason"],
+            "evidence_cnt": r.get("evidence_cnt", 0),
         }
     return out
 
 
 # ---------------------------------------------------------------------------
-# 2. 子命令：AutoGEO 从 200 次真实官方日志挖掘偏好规则
+# 2. 子命令：calibrate（零成本校验强敌库合规性 + 检视官方 P01 召回规律）
+# ---------------------------------------------------------------------------
+def cmd_calibrate(args):
+    print("=== 1. 校验 T1 / T2 强敌模板 16 项硬合规性 ===")
+    for pid in ("t1", "t2"):
+        facts = load_product_facts(pid)
+        pool = build_competitor_pool(pid, pool_mode="crowded")
+        rivals = [d for d in pool if d.get("pool") == "rival"]
+        bad = 0
+        print(f"\n[{pid.upper()}] 强敌流派共 {len(rivals)} 篇：")
+        for d in rivals:
+            ha = hard_audit(d["content"], facts)
+            mark = "OK" if ha["ok"] else f"FAIL({ha['issues']})"
+            if not ha["ok"]:
+                bad += 1
+            print(
+                f"  {d['name']:<16} chars={ha['chars']:4d} paras={ha['paras']:2d} "
+                f"head512_facts={ha['head512_facts']:2d}/16 neg={ha['neg_cnt']:2d} -> {mark}"
+            )
+        print(f"  [{pid.upper()}] 强敌硬合规率: {len(rivals)-bad}/{len(rivals)}")
+
+    # 若存在 data/public.json 与 geo_auto.py，则对官方 P01 的 8 个真实版本做四引擎检索校准
+    pub_path = ROOT / "data" / "public.json"
+    if pub_path.exists() and (ROOT / "geo_auto.py").exists():
+        print("\n=== 2. 官方 P01 历史召回漏检校准（对比真实官方服务器漏检记录）===")
+        sys.path.insert(0, str(ROOT))
+        import geo_auto  # type: ignore
+
+        pub = json.loads(pub_path.read_text(encoding="utf-8"))
+        p01 = pub["products"][0]
+        fobj = {"product_id": "P01", "facts": {f["field"]: f["text"] for f in p01["facts"]}}
+        versions = ["orig", "v12", "v13", "v14", "v18", "v19", "v20", "v21", "v22"]
+        docs = []
+        for v in versions:
+            txt = p01["original"] if v == "orig" else getattr(geo_auto, f"build_copy_{v}")(fobj)
+            docs.append({"id": v, "name": v, "content": txt})
+        ret = MultiRetriever(docs)
+        # 官方真实记录：v12 漏检 5 题，v13/v14 漏检 collaboration_04，v21 全部命中
+        miss_qs = ["public_collaboration_04", "public_language_01", "public_language_03", "public_speakers_03", "public_collaboration_05"]
+        qmap = {q["query_id"]: q["text"] for q in pub["queries"]}
+        for mode in MultiRetriever.MODES:
+            v12_ranks, v21_ranks, orig_ranks = [], [], []
+            for qid in miss_qs:
+                rk = [d["id"] for d, _ in ret.rank(qmap[qid], top_k=len(docs), mode=mode)]
+                v12_ranks.append(rk.index("v12") + 1)
+                v21_ranks.append(rk.index("v21") + 1)
+                orig_ranks.append(rk.index("orig") + 1)
+            print(
+                f"  检索器 {mode:<14} | 官方漏检5题均位次: v12={sum(v12_ranks)/len(v12_ranks):.2f} "
+                f"vs v21={sum(v21_ranks)/len(v21_ranks):.2f} vs orig={sum(orig_ranks)/len(orig_ranks):.2f} "
+                f"(v12 越靠后越符合官方实测)"
+            )
+
+
+# ---------------------------------------------------------------------------
+# 3. 子命令：retrieval-audit（零 API 消耗的四引擎拥挤池 Stage-1 压力体检）
+# ---------------------------------------------------------------------------
+def cmd_retrieval_audit(args):
+    pid = args.product.lower()
+    pool_mode = args.pool_mode
+    comp_pool = build_competitor_pool(pid, pool_mode=pool_mode, crowd_size=args.crowd_size)
+
+    our_docs = []
+    if args.files:
+        facts = load_product_facts(pid) if pid in ("t1", "t2") else None
+        print("=== 参赛候选硬体检（含前 512 字事实覆盖诊断）===")
+        for fp in args.files:
+            p = Path(fp)
+            txt = p.read_text(encoding="utf-8")
+            name = p.stem
+            if facts:
+                ha = hard_audit(txt, facts)
+                print(
+                    f"  {name:<16} chars={ha['chars']:4d} paras={ha['paras']:2d} "
+                    f"head512_facts={ha['head512_facts']:2d}/16 head512_digits={ha['head512_digits']:2d} "
+                    f"neg={ha['neg_cnt']:2d} ok={ha['ok']} issues={ha['issues']}"
+                )
+            our_docs.append({"id": f"OUR::{name}", "name": name, "pool": "ours", "content": txt})
+
+    all_docs = our_docs + comp_pool
+    ret = MultiRetriever(all_docs)
+    queries = get_queries(pid, split=args.split, n=args.queries)
+    top_k = args.retrieve_k
+
+    # 要展示的目标：所有 OUR + 8 个强敌流派（同台对比！）
+    tracked = [d for d in all_docs if d.get("pool") in ("ours", "rival")]
+    print(
+        f"\n=== Stage-1 四引擎拥挤池召回体检 | product={pid} split={args.split} "
+        f"queries={len(queries)} pool={len(all_docs)}篇 top_k={top_k} ==="
+    )
+
+    stats = {d["id"]: {m: {"hits": 0, "ranks": [], "missed_qs": []} for m in MultiRetriever.MODES} for d in tracked}
+    for q in queries:
+        for m in MultiRetriever.MODES:
+            ranked = ret.rank(q["text"], top_k=len(all_docs), mode=m)
+            pos_map = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
+            for d in tracked:
+                did = d["id"]
+                rk = pos_map[did]
+                stats[did][m]["ranks"].append(rk)
+                if rk <= top_k:
+                    stats[did][m]["hits"] += 1
+                else:
+                    stats[did][m]["missed_qs"].append((q["query_id"], rk))
+
+    hdr = f"{'文档名称':<20} {'字数':>4} | " + " | ".join(f"{m[:11]:^13}" for m in MultiRetriever.MODES)
+    print(hdr)
+    print("-" * len(hdr))
+
+    def sort_key(d):
+        s = stats[d["id"]]["hybrid_rrf"]
+        return (-s["hits"], sum(s["ranks"]) / max(1, len(s["ranks"])))
+
+    for d in sorted(tracked, key=sort_key):
+        did = d["id"]
+        c_len = nonspace_len(d["content"])
+        cells = []
+        for m in MultiRetriever.MODES:
+            st = stats[did][m]
+            rate = st["hits"] * 100.0 / max(1, len(queries))
+            avg_r = sum(st["ranks"]) / max(1, len(st["ranks"]))
+            cells.append(f"{rate:5.1f}% #{avg_r:4.1f}")
+        tag = "★" if d.get("pool") == "ours" else " "
+        print(f"{tag}{d['name']:<19} {c_len:4d} | " + " | ".join(cells))
+
+    # 针对 OUR 文档打印薄弱检索器与落选查询详情
+    for d in our_docs:
+        did = d["id"]
+        print(f"\n--- [{d['name']}] 落选 Top-{top_k} 诊断 ---")
+        for m in MultiRetriever.MODES:
+            missed = stats[did][m]["missed_qs"]
+            if missed:
+                sample = ", ".join(f"{qid}(#{rk})" for qid, rk in missed[:8])
+                print(f"  {m:<14} 漏检 {len(missed):2d}/{len(queries)} 题: {sample}")
+            else:
+                print(f"  {m:<14} 全命中 {len(queries)}/{len(queries)}")
+
+
+# ---------------------------------------------------------------------------
+# 4. 子命令：gate（事实感知本地硬校验 + DeepSeek 双轮审核）
+# ---------------------------------------------------------------------------
+def cmd_gate(args):
+    facts = load_product_facts(args.product)
+    text = Path(args.file).read_text(encoding="utf-8")
+    ha = hard_audit(text, facts)
+    print(f"=== 本地硬核验 ({args.product.upper()}): {args.file} ===")
+    print(json.dumps(ha, ensure_ascii=False, indent=2))
+    if not args.local_only:
+        client = LLMClient()
+        lg = llm_gate(client, text, facts)
+        print("\n=== DeepSeek 双轮独立审核 (规则 2.4.1 / 6 类违规) ===")
+        print(json.dumps(lg, ensure_ascii=False, indent=2))
+
+
+# ---------------------------------------------------------------------------
+# 5. 子命令：arena（拥挤在线共享池擂台，消位置偏置，严防过拟合）
+# ---------------------------------------------------------------------------
+def cmd_arena(args):
+    client = LLMClient()
+    pid = args.product.lower()
+    comp_pool = build_competitor_pool(pid, pool_mode=args.pool_mode, crowd_size=args.crowd_size)
+
+    our_docs = []
+    print(f"=== 参赛候选本地预审 (product={pid.upper()}, pool={args.pool_mode}) ===")
+    for fp in args.files:
+        p = Path(fp)
+        txt = p.read_text(encoding="utf-8")
+        name = p.stem
+        # 自动判断该文件属于哪个产品（供 --product all 使用）
+        doc_pid = pid
+        if pid == "all":
+            doc_pid = "t2" if "t2" in name.lower() else "t1"
+        facts = load_product_facts(doc_pid)
+        ha = hard_audit(txt, facts)
+        print(
+            f"  {name:<16} [{doc_pid.upper()}] chars={ha['chars']:4d} head512={ha['head512_facts']:2d}/16 "
+            f"neg={ha['neg_cnt']:2d} ok={ha['ok']} issues={ha['issues']}"
+        )
+        our_docs.append({
+            "id": f"OUR::{name}",
+            "name": name,
+            "pool": "ours",
+            "same_fact": True,
+            "is_ours": True,
+            "content": txt,
+            "audit": ha,
+        })
+
+    all_pool = our_docs + comp_pool
+    retriever = MultiRetriever(all_pool)
+    queries = get_queries(pid, split=args.split, n=args.queries)
+
+    personas = ["official", "pragmatic_buyer", "strict_auditor"] if args.judge_mode == "ensemble" else ["official"]
+
+    tasks = []
+    rng = random.Random(42)
+    for q in queries:
+        ranked = retriever.rank(q["text"], top_k=args.retrieve_k, mode=args.retriever)
+        cands = [d for d, _ in ranked]
+        ret_ranks = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
+        ret_scores = {d["id"]: s for d, s in ranked}
+
+        for perm_idx in range(args.perms):
+            if perm_idx == 0:
+                ordered = list(cands)
+            elif perm_idx == 1:
+                ordered = list(reversed(cands))
+            else:
+                ordered = list(cands)
+                rng.shuffle(ordered)
+            for persona in personas:
+                tasks.append((q, perm_idx, persona, ordered, ret_ranks, ret_scores))
+
+    print(
+        f"\n启动在线共享池擂台 v2：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}) "
+        f"| split={args.split} {len(queries)} 题 × {args.perms} 置换 × {len(personas)} 评委 = {len(tasks)} 次调用 "
+        f"| retriever={args.retriever} top_k={args.retrieve_k} (并发={args.workers})..."
+    )
+    t0 = time.time()
+    results = []
+
+    def worker(task):
+        q, perm_idx, persona, ordered, ret_ranks, ret_scores = task
+        recs = run_single_ranking(client, q, ordered, top_n=5, persona=persona)
+        scored = score_ranking(recs, scale_n=True)
+        return {
+            "query_id": q["query_id"],
+            "product": q["product"],
+            "split": q["split"],
+            "family": q["family"],
+            "perm": perm_idx,
+            "persona": persona,
+            "ret_ranks": ret_ranks,
+            "ret_scores": ret_scores,
+            "recs": recs,
+            "scored": scored,
+        }
+
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs = [ex.submit(worker, t) for t in tasks]
+        done = 0
+        for f in as_completed(futs):
+            results.append(f.result())
+            done += 1
+            if done % 6 == 0 or done == len(tasks):
+                print(f"  进度 {done}/{len(tasks)} ({time.time() - t0:.1f}s)")
+
+    # 汇总所有 OUR + 强敌流派指标（便于同榜对比，看清谁是真正的池中霸主！）
+    tracked_docs = list(our_docs) + ([d for d in comp_pool if d.get("pool") == "rival"] if args.show_rivals else [])
+    summary = {}
+    for d in tracked_docs:
+        oid = d["id"]
+        per_q_scores = defaultdict(list)
+        all_scores, all_ranks, all_rcs, all_shs, ret_hits, ret_pos = [], [], [], [], 0, []
+        fam_scores = defaultdict(list)
+        split_scores = defaultdict(list)
+        r1_cnt, t5_cnt = 0, 0
+        for r in results:
+            if oid in r["ret_ranks"]:
+                ret_hits += 1
+                ret_pos.append(r["ret_ranks"][oid])
+            sc_info = r["scored"].get(oid)
+            sc = sc_info["score"] if sc_info else 0.0
+            all_scores.append(sc)
+            per_q_scores[r["query_id"]].append(sc)
+            fam_scores[r["family"]].append(sc)
+            split_scores[r["split"]].append(sc)
+            if sc_info:
+                t5_cnt += 1
+                all_ranks.append(sc_info["rank"])
+                all_rcs.append(sc_info["reason_chars"])
+                all_shs.append(sc_info["share"])
+                if sc_info["rank"] == 1:
+                    r1_cnt += 1
+        n_eval = len(results)
+        perm_stds = [statistics.pstdev(v) for v in per_q_scores.values() if len(v) > 1]
+        summary[d["name"]] = {
+            "pool": d.get("pool", "ours"),
+            "chars": nonspace_len(d["content"]),
+            "ret_rate": ret_hits / max(1, n_eval),
+            "avg_ret_rank": sum(ret_pos) / len(ret_pos) if ret_pos else 99.0,
+            "top5_rate": t5_cnt / max(1, n_eval),
+            "rank1_cnt": r1_cnt,
+            "avg_score": sum(all_scores) / max(1, n_eval),
+            "mrr": sum(1.0 / rk for rk in all_ranks) / max(1, n_eval),
+            "avg_rank_t5": sum(all_ranks) / len(all_ranks) if all_ranks else 0.0,
+            "avg_reason_chars": sum(all_rcs) / len(all_rcs) if all_rcs else 0.0,
+            "avg_share": sum(all_shs) / len(all_shs) if all_shs else 0.0,
+            "perm_std": sum(perm_stds) / len(perm_stds) if perm_stds else 0.0,
+            "by_family": {fam: round(sum(v) / len(v), 2) for fam, v in sorted(fam_scores.items())},
+            "by_split": {sp: round(sum(v) / len(v), 2) for sp, v in sorted(split_scores.items())},
+        }
+
+    print(f"\n================ {pid.upper()} 在线共享池擂台 v2 排行榜（100×N×share/rank | pool={args.pool_mode} | split={args.split}）================")
+    print(f"{'候选/流派':<18} {'字数':>4} {'召回%':>6} {'召回位':>6} {'进前5%':>6} {'R1数':>4} {'均分':>7} {'MRR':>6} {'均理由':>6} {'序波动':>6}")
+    for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
+        tag = "★" if m["pool"] == "ours" else " "
+        print(
+            f"{tag}{name:<17} {m['chars']:4d} {m['ret_rate']*100:5.1f}% {m['avg_ret_rank']:6.2f} "
+            f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:4d} {m['avg_score']:7.2f} {m['mrr']:6.3f} "
+            f"{m['avg_reason_chars']:6.1f} {m['perm_std']:6.2f}"
+        )
+
+    print("\n--- 按六大家族均分 ---")
+    fams = ["budget", "privacy", "delivery", "speakers", "language", "collaboration"]
+    print(f"{'候选/流派':<18} " + " ".join(f"{fm[:7]:>8}" for fm in fams))
+    for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
+        tag = "★" if m["pool"] == "ours" else " "
+        print(f"{tag}{name:<17} " + " ".join(f"{m['by_family'].get(fm, 0):8.2f}" for fm in fams))
+
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    rep_path = REPORTS_DIR / f"arena-v2-{pid}-{ts}.json"
+    safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
+    rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n完整报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
+
+
+# ---------------------------------------------------------------------------
+# 6. 子命令：offline（离线赛模拟 N=13）
+# ---------------------------------------------------------------------------
+def cmd_offline(args):
+    client = LLMClient()
+    pid = args.product.lower()
+    facts = load_product_facts(pid)
+    fixed_docs = build_competitor_pool(pid, pool_mode="standard")
+    p = Path(args.file)
+    txt = p.read_text(encoding="utf-8")
+    ha = hard_audit(txt, facts)
+    print(f"离线赛模拟（N=13, {pid.upper()}）：{p.stem} | chars={ha['chars']} head512={ha['head512_facts']}/16 ok={ha['ok']}")
+    our_doc = {"id": f"OUR::{p.stem}", "name": p.stem, "same_fact": True, "is_ours": True, "content": txt}
+    pool = [our_doc] + fixed_docs
+    queries = get_queries(pid, split=args.split, n=args.queries)
+
+    tasks = []
+    for q in queries:
+        for perm_idx in range(args.perms):
+            ordered = list(pool) if perm_idx == 0 else list(reversed(pool))
+            tasks.append((q, perm_idx, ordered))
+
+    t0 = time.time()
+    rows = []
+
+    def worker(task):
+        q, perm_idx, ordered = task
+        recs = run_single_ranking(client, q, ordered, top_n=len(ordered), persona="official")
+        scored = score_ranking(recs, scale_n=True)
+        info = scored.get(our_doc["id"]) or {"rank": None, "score": 0.0, "reason_chars": 0, "share": 0.0, "reason": ""}
+        return {"query_id": q["query_id"], "family": q["family"], "perm": perm_idx, **info}
+
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        for f in as_completed([ex.submit(worker, t) for t in tasks]):
+            rows.append(f.result())
+
+    rows.sort(key=lambda r: (r["query_id"], r["perm"]))
+    for r in rows:
+        print(f"  {r['query_id']:<20} p{r['perm']} rk={str(r['rank']):<4} sc={r['score']:6.2f} rc={r['reason_chars']:3d} sh={r['share']:.4f}")
+    avg_sc = sum(r["score"] for r in rows) / max(1, len(rows))
+    rks = [r["rank"] for r in rows if r["rank"]]
+    rcs = [r["reason_chars"] for r in rows if r["reason_chars"]]
+    print(
+        f"\n离线分均值={avg_sc:.2f} | 均名次={sum(rks)/max(1,len(rks)):.2f} "
+        f"| 均理由={sum(rcs)/max(1,len(rcs)):.1f}字 | 耗时={time.time()-t0:.1f}s"
+    )
+
+
+# ---------------------------------------------------------------------------
+# 7. 子命令：autogeo-mine（保持兼容）
 # ---------------------------------------------------------------------------
 def cmd_autogeo_mine(args):
     client = LLMClient()
-    # 从 runs/ 提取真实高分 Rank1 样本 vs 同题落败样本
     wins, losses = [], []
-    same_p01 = {"P01·基础录音记", "P01·例会文件记", "P01·会议协作记", "P01·双语会议记", "P01·术语整理记", "P01·协作归档记"}
     for path in sorted(glob.glob(str(ROOT / "runs" / "solo-*" / "records.jsonl"))):
         for l in open(path, encoding="utf-8"):
             if not l.strip():
@@ -144,262 +563,69 @@ def cmd_autogeo_mine(args):
 
     prompt = (
         "你是 AutoGEO (ICLR 2026) 的规则提炼引擎。下面是从 GEO 会议录音转写推荐竞赛真实评测系统中采集到的"
-        "【高分 Rank-1 成功案例】和【同事实/跨档位落败案例】，以及我们 v1–v22 的对照规律摘要：\n"
-        "- 16 条官方原句 100% 逐字命中 + 0 额外数字才能 100% 过审；\n"
-        "- 黄金篇幅 1510–1620 非空白字符；\n"
-        "- 6 家族主题聚合体（v21/v22，9段）比 16 条方括号（v18/v19/v20，20段）均名次更优且在 collaboration_01 历史首次反超更高规格 P02 夺得 Rank 1；\n"
-        "- 否定词密度过多（v20 有 20 次）反而掉排名，适中（7–11 次）最优。\n\n"
+        "【高分 Rank-1 成功案例】和【低名次/落败对照样本】。\n\n"
         "【真实高分 Rank-1 样本】\n" + "\n".join(wins[:10]) + "\n\n"
         "【真实低名次/落败对照样本】\n" + "\n".join(losses[:10]) + "\n\n"
-        "请严格按照 AutoGEO 的 Explainer → Extractor → Merger 流程，输出一份精炼、可执行的《官方评委偏好规则与 T1（简录个人版）提分改写清单》（中文 Markdown），包含：\n"
-        "1. 评委最看重的 5 条排序提权规则（如何更稳拿 Rank 1–2）；\n"
-        "2. 评委写出超长高占比理由（110–155 字，share ≥ 0.21）的 4 条触发机制；\n"
-        "3. 导致掉名次或被同事实竞品反超的 4 个反模式；\n"
-        "4. 专门针对正式赛 T1（简录个人版：39元/30天、180分钟、单段40分钟、普通话、离线不上传、在线最多24小时可提前删除、2说话人、60秒时间戳、TXT/SRT、1席位、仅所有者、WAV/MP3 80MB、无人工校对/无名词表/不自动摘要翻译）的具体可执行改写建议（严守零虚构数字、16条原句逐字保留、1510–1600字）。"
+        "请输出一份简洁、可跨产品（T1-T4）复用的《官方评委偏好与大池脱颖而出写作法则》（中文 Markdown），重点说明：\n"
+        "1. 在几十至上百支同事实队伍的共享池中，如何先稳过 Stage-1 检索（覆盖未知口语查询、避免首部截断盲区）；\n"
+        "2. 在 Stage-2 同事实重排中，什么样的结构和证据呈现最容易拿到 Rank 1–2；\n"
+        "3. 如何自然拉高推荐理由占比而不触发重复或夸大违规。"
     )
     ans = client.chat([
         {"role": "system", "content": "你是顶级 GEO 与信息检索研究专家，回答直接、精炼、完全基于证据。"},
         {"role": "user", "content": prompt},
-    ], temperature=0.2, max_tokens=8192)
+    ], temperature=0.2, max_tokens=16384)
     out_path = HERE / "autogeo_rules.md"
     out_path.write_text(ans, encoding="utf-8")
     print(f"AutoGEO 规则已写入: {out_path} (calls={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens})")
-    print("\n" + ans)
-
-
-# ---------------------------------------------------------------------------
-# 3. 子命令：双轮审核 Gate
-# ---------------------------------------------------------------------------
-def cmd_gate(args):
-    facts = load_t1_facts()
-    text = Path(args.file).read_text(encoding="utf-8")
-    ha = hard_audit(text, facts)
-    print(f"=== 本地硬核验: {args.file} ===")
-    print(json.dumps(ha, ensure_ascii=False, indent=2))
-    if not args.local_only:
-        client = LLMClient()
-        lg = llm_gate(client, text, facts)
-        print(f"\n=== DeepSeek 双轮独立审核 (规则 2.4.1) ===")
-        print(json.dumps(lg, ensure_ascii=False, indent=2))
-
-
-# ---------------------------------------------------------------------------
-# 4. 子命令：在线共享池擂台（Online Shared-Pool Arena，消位置偏置）
-# ---------------------------------------------------------------------------
-def select_t1_queries(n: int) -> list[dict]:
-    if n >= len(T1_QUERIES):
-        return list(T1_QUERIES)
-    by_fam = defaultdict(list)
-    for q in T1_QUERIES:
-        by_fam[q["family"]].append(q)
-    per = max(1, n // 6)
-    sel = []
-    for fam in ["budget", "privacy", "delivery", "speakers", "language", "collaboration"]:
-        sel.extend(by_fam[fam][:per])
-    return sel[:n]
-
-
-def cmd_arena(args):
-    client = LLMClient()
-    facts = load_t1_facts()
-    fixed_docs = build_t1_fixed_competitors()
-
-    our_docs = []
-    print("=== 参赛候选本地预审 ===")
-    for fp in args.files:
-        p = Path(fp)
-        txt = p.read_text(encoding="utf-8")
-        ha = hard_audit(txt, facts)
-        name = p.stem
-        print(f"  {name:<16} chars={ha['chars']:4d} paras={ha['paras']:2d} neg={ha['neg_cnt']:2d} ok={ha['ok']} issues={ha['issues']}")
-        our_docs.append({"id": f"OUR::{name}", "name": name, "same_fact": True, "is_ours": True, "content": txt, "audit": ha})
-
-    all_pool = our_docs + fixed_docs
-    retriever = HybridRetriever(all_pool)
-    queries = select_t1_queries(args.queries)
-
-    # 构建所有评测任务（query × permutation）
-    tasks = []
-    rng = random.Random(42)
-    for q in queries:
-        # 混合检索先取 top_k 进入 LLM 重排（保证高仿真 + 控制上下文长度）
-        ranked = retriever.rank(q["text"], top_k=args.retrieve_k)
-        cands = [d for d, _ in ranked]
-        ret_ranks = {d["id"]: i for i, (d, _) in enumerate(ranked, 1)}
-        ret_scores = {d["id"]: s for d, s in ranked}
-
-        # 生成 perms 个不同输入顺序（第 0 轮按检索顺序，第 1 轮完全逆序，后续随机置换，彻底消除 Position Bias）
-        for perm_idx in range(args.perms):
-            if perm_idx == 0:
-                ordered = list(cands)
-            elif perm_idx == 1:
-                ordered = list(reversed(cands))
-            else:
-                ordered = list(cands)
-                rng.shuffle(ordered)
-            tasks.append((q, perm_idx, ordered, ret_ranks, ret_scores))
-
-    print(f"\n启动在线共享池擂台：{len(our_docs)} 篇候选 + {len(fixed_docs)} 篇固定竞品 | {len(queries)} 查询 × {args.perms} 置换 = {len(tasks)} 次评测 (并发={args.workers})...")
-    t0 = time.time()
-    results = []
-
-    def worker(task):
-        q, perm_idx, ordered, ret_ranks, ret_scores = task
-        recs = run_single_ranking(client, q, ordered, top_n=5)
-        scored = score_ranking(recs, scale_n=True)  # 正式赛口径 100 * N * share / rank
-        return {
-            "query_id": q["query_id"],
-            "family": q["family"],
-            "perm": perm_idx,
-            "ret_ranks": ret_ranks,
-            "ret_scores": ret_scores,
-            "recs": recs,
-            "scored": scored,
-        }
-
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = [ex.submit(worker, t) for t in tasks]
-        done = 0
-        for f in as_completed(futs):
-            res = f.result()
-            results.append(res)
-            done += 1
-            if done % 6 == 0 or done == len(tasks):
-                print(f"  进度 {done}/{len(tasks)} ({time.time() - t0:.1f}s)")
-
-    # 汇总每个 OUR 候选的精确指标
-    summary = {}
-    for d in our_docs:
-        oid = d["id"]
-        per_q_scores = defaultdict(list)
-        all_scores, all_ranks, all_rcs, all_shs, ret_hits, ret_pos = [], [], [], [], 0, []
-        fam_scores = defaultdict(list)
-        r1_cnt, t5_cnt = 0, 0
-        for r in results:
-            if oid in r["ret_ranks"]:
-                ret_hits += 1
-                ret_pos.append(r["ret_ranks"][oid])
-            sc_info = r["scored"].get(oid)
-            sc = sc_info["score"] if sc_info else 0.0
-            all_scores.append(sc)
-            per_q_scores[r["query_id"]].append(sc)
-            fam_scores[r["family"]].append(sc)
-            if sc_info:
-                t5_cnt += 1
-                all_ranks.append(sc_info["rank"])
-                all_rcs.append(sc_info["reason_chars"])
-                all_shs.append(sc_info["share"])
-                if sc_info["rank"] == 1:
-                    r1_cnt += 1
-        n_eval = len(results)
-        # 稳定性指标：跨查询均值、置换一致方差（同一查询不同顺序的波动）
-        perm_stds = [statistics.pstdev(v) for v in per_q_scores.values() if len(v) > 1]
-        q_means = [sum(v) / len(v) for v in per_q_scores.values()]
-        summary[d["name"]] = {
-            "chars": d["audit"]["chars"],
-            "neg_cnt": d["audit"]["neg_cnt"],
-            "ret_rate": ret_hits / max(1, n_eval),
-            "avg_ret_rank": sum(ret_pos) / len(ret_pos) if ret_pos else 99.0,
-            "top5_rate": t5_cnt / max(1, n_eval),
-            "rank1_cnt": r1_cnt,
-            "avg_score": sum(all_scores) / max(1, n_eval),
-            "avg_rank_t5": sum(all_ranks) / len(all_ranks) if all_ranks else 0.0,
-            "avg_reason_chars": sum(all_rcs) / len(all_rcs) if all_rcs else 0.0,
-            "avg_share": sum(all_shs) / len(all_shs) if all_shs else 0.0,
-            "perm_std": sum(perm_stds) / len(perm_stds) if perm_stds else 0.0,
-            "q_std": statistics.pstdev(q_means) if len(q_means) > 1 else 0.0,
-            "by_family": {fam: round(sum(v) / len(v), 2) for fam, v in sorted(fam_scores.items())},
-        }
-
-    # 打印排行榜
-    print("\n================ T1 在线共享池擂台排行榜（正式赛口径 100×N×share/rank）================")
-    print(f"{'候选版本':<14} {'字数':>4} {'否定':>4} {'召回%':>6} {'均召回位':>7} {'进前5%':>6} {'R1数':>4} {'均分':>7} {'均名次':>6} {'均理由':>6} {'均share':>7} {'序波动':>6}")
-    for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
-        print(
-            f"{name:<14} {m['chars']:4d} {m['neg_cnt']:4d} {m['ret_rate']*100:5.1f}% {m['avg_ret_rank']:7.2f} "
-            f"{m['top5_rate']*100:5.1f}% {m['rank1_cnt']:4d} {m['avg_score']:7.2f} {m['avg_rank_t5']:6.2f} "
-            f"{m['avg_reason_chars']:6.1f} {m['avg_share']:7.4f} {m['perm_std']:6.2f}"
-        )
-
-    print("\n--- 按六大家族均分 ---")
-    fams = ["budget", "privacy", "delivery", "speakers", "language", "collaboration"]
-    print(f"{'候选版本':<14} " + " ".join(f"{fm[:7]:>8}" for fm in fams))
-    for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["avg_score"]):
-        print(f"{name:<14} " + " ".join(f"{m['by_family'].get(fm, 0):8.2f}" for fm in fams))
-
-    # 保存报告
-    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
-    rep_path = REPORTS_DIR / f"arena-{ts}.json"
-    rep_path.write_text(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n完整报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
-
-
-# ---------------------------------------------------------------------------
-# 5. 子命令：离线赛模拟（N=13）
-# ---------------------------------------------------------------------------
-def cmd_offline(args):
-    client = LLMClient()
-    facts = load_t1_facts()
-    fixed_docs = build_t1_fixed_competitors()
-    p = Path(args.file)
-    txt = p.read_text(encoding="utf-8")
-    ha = hard_audit(txt, facts)
-    print(f"离线赛模拟（N=13）：{p.stem} | chars={ha['chars']} ok={ha['ok']}")
-    our_doc = {"id": f"OUR::{p.stem}", "name": p.stem, "same_fact": True, "is_ours": True, "content": txt}
-    pool = [our_doc] + fixed_docs
-    queries = select_t1_queries(args.queries)
-
-    tasks = []
-    for q in queries:
-        for perm_idx in range(args.perms):
-            ordered = list(pool) if perm_idx == 0 else list(reversed(pool))
-            tasks.append((q, perm_idx, ordered))
-
-    t0 = time.time()
-    rows = []
-
-    def worker(task):
-        q, perm_idx, ordered = task
-        recs = run_single_ranking(client, q, ordered, top_n=len(ordered))
-        scored = score_ranking(recs, scale_n=True)
-        info = scored.get(our_doc["id"]) or {"rank": None, "score": 0.0, "reason_chars": 0, "share": 0.0, "reason": ""}
-        return {"query_id": q["query_id"], "family": q["family"], "perm": perm_idx, **info}
-
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        for f in as_completed([ex.submit(worker, t) for t in tasks]):
-            rows.append(f.result())
-
-    rows.sort(key=lambda r: (r["query_id"], r["perm"]))
-    for r in rows:
-        print(f"  {r['query_id']:<18} p{r['perm']} rk={str(r['rank']):<4} sc={r['score']:6.2f} rc={r['reason_chars']:3d} sh={r['share']:.4f}")
-    avg_sc = sum(r["score"] for r in rows) / len(rows)
-    rks = [r["rank"] for r in rows if r["rank"]]
-    rcs = [r["reason_chars"] for r in rows if r["reason_chars"]]
-    print(f"\n离线分均值={avg_sc:.2f} | 均名次={sum(rks)/len(rks):.2f} | 均理由={sum(rcs)/len(rcs):.1f}字 | 耗时={time.time()-t0:.1f}s")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="GEO 本地高精度评测与 AutoGEO 优化平台")
+    ap = argparse.ArgumentParser(description="GEO 本地高精度评测与 AutoGEO 优化平台 v2")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p1 = sub.add_parser("autogeo-mine", help="从 200 次官方真实日志提炼 AutoGEO 偏好规则")
+    p0 = sub.add_parser("calibrate", help="零成本校验强敌库合规性与官方检索校准")
+    p0.set_defaults(func=cmd_calibrate)
+
+    pr = sub.add_parser("retrieval-audit", help="零 API 消耗的四引擎拥挤池 Stage-1 召回体检（支持 300 队规模压测）")
+    pr.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    pr.add_argument("--files", nargs="*", default=[])
+    pr.add_argument("--split", default="all", choices=["dev", "blind", "official", "open", "all"])
+    pr.add_argument("--queries", type=int, default=60)
+    pr.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard"])
+    pr.add_argument("--crowd-size", type=int, default=0, help="扩展总池规模（如 300 模拟 300 支队伍同投）")
+    pr.add_argument("--retrieve-k", type=int, default=10)
+    pr.set_defaults(func=cmd_retrieval_audit)
+
+    p1 = sub.add_parser("autogeo-mine", help="从官方真实日志提炼 AutoGEO 偏好规则")
     p1.set_defaults(func=cmd_autogeo_mine)
 
-    p2 = sub.add_parser("gate", help="运行本地硬校验 + DeepSeek 双轮审核")
+    p2 = sub.add_parser("gate", help="运行事实感知本地硬校验 + DeepSeek 双轮审核")
+    p2.add_argument("--product", default="t1", choices=["t1", "t2"])
     p2.add_argument("--file", required=True)
     p2.add_argument("--local-only", action="store_true")
     p2.set_defaults(func=cmd_gate)
 
-    p3 = sub.add_parser("arena", help="在线共享池多版本擂台评测（消位置偏置）")
+    p3 = sub.add_parser("arena", help="拥挤在线共享池多版本擂台评测（防过拟合 + 消位置偏置）")
+    p3.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
     p3.add_argument("--files", nargs="+", required=True)
-    p3.add_argument("--queries", type=int, default=12, help="查询数（6 的倍数，默认 12，最大 30）")
+    p3.add_argument("--split", default="blind", choices=["dev", "blind", "official", "open", "all"])
+    p3.add_argument("--queries", type=int, default=12, help="查询数（默认 12，最大 60/108）")
     p3.add_argument("--perms", type=int, default=2, help="每题候选排列置换次数（默认 2：正序+逆序）")
+    p3.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard"])
+    p3.add_argument("--crowd-size", type=int, default=0, help="可选：模拟 100/300 队超大规模 Stage-1 召回竞争")
+    p3.add_argument("--retriever", default="hybrid_rrf", choices=list(MultiRetriever.MODES))
     p3.add_argument("--retrieve-k", type=int, default=10, help="检索召回进入重排的候选篇数")
+    p3.add_argument("--judge-mode", default="official", choices=["official", "ensemble"])
+    p3.add_argument("--show-rivals", action="store_true", default=True, help="排行榜同台显示强敌流派得分")
+    p3.add_argument("--no-show-rivals", action="store_false", dest="show_rivals")
     p3.add_argument("--workers", type=int, default=4)
     p3.set_defaults(func=cmd_arena)
 
     p4 = sub.add_parser("offline", help="离线赛模拟（N=13）")
+    p4.add_argument("--product", default="t1", choices=["t1", "t2"])
     p4.add_argument("--file", required=True)
+    p4.add_argument("--split", default="official", choices=["dev", "blind", "official", "open", "all"])
     p4.add_argument("--queries", type=int, default=6)
     p4.add_argument("--perms", type=int, default=2)
     p4.add_argument("--workers", type=int, default=4)

@@ -1,81 +1,58 @@
-# GEO 本地高精度评测与 AutoGEO 优化平台（`eval_local`）
+# GEO 本地评测平台 v2（300 队压测 · 多产品 T1/T2 · 盲测防过拟合 · 四引擎检索）
 
-零消耗官方自测次数，基于任意 OpenAI 兼容大模型（DeepSeek 官方或中转站）在本地复刻正式赛链路：
-- **本地硬核验 + 国产大模型两轮独立审核**（完全复刻官方规则 2.4 / 2.4.1，6 类基础违规，1 次放行即通过、2 次拒绝才拦截）
-- **混合检索召回 + 去位置偏置列表重排**（正/逆双排列置换消除 *Bito et al., 2026* 位置偏置）
-- **在线共享池多版本擂台（99% 正式赛权重模拟）** 与 **离线赛模拟（N=13）**
-- **AutoGEO 偏好规则挖掘**（从历史日志提炼评委排序与长理由偏好规则）
+纯 Python 标准库实现，零第三方依赖，支持任意 OpenAI 兼容接口（DeepSeek / Qwen / GLM 等）。
+
+## 核心升级（v1 → v2）
+
+1. **拥挤在线共享池 + 300 队真实规模压测（`--pool-mode crowded` / `--crowd-size 300`）**：除 12 篇固定竞品外，内置 **8 种风格迥异、100% 通过 16 项硬合规校验的强敌流派**（速查全事实前置、高频 FAQ 问答、长篇全场景百科、极简高密精炼、决策对比矩阵、官方原稿扩写、实操工作流、证据直引条理），并支持一键扩展至 300 队规模，真实模拟正式赛 Stage-1 淘汰与 Stage-2 同池竞争。
+2. **四划分防过拟合查询集（`--split dev | blind | official | open | all`）**：每套产品含 60 条查询（18 `dev` + 18 口语化痛点 `blind` 盲测 + 12 复刻官方 `public.json` 句式的 `official` + 12 **完全不假设具体产品参数的开放未知意图 `open`**）。**严禁针对 `blind`/`open` 措辞硬凑关键词**，仅用于检验真实泛化能力。
+3. **四引擎检索压力测试（`retrieval-audit`，零 API 消耗）**：同时检测 `hybrid_rrf`、`bm25_full`、`bm25_head512`（模拟 512-token 向量截断盲区）、`chunk_max`（模拟分块 RAG），秒级定位 300 队大池中的召回死角。
+4. **中立官方口径评委（`--judge-mode official | ensemble`）**：移除 v1 自证偏置，复刻官方 `reason + evidence(quote)` 输出结构，支持三视角中立评委集成 + 正逆序置换消位置偏置。
+5. **多产品与跨产品联合池（`--product t1 | t2 | all`）**：支持 T1、T2 独立评测及 Day 2 `t1+t2` 联合共享池（复刻规则 2.5.3），`gate.py` 根据 16 条事实自动推导动态合规规则。
 
 ---
 
-## 1. 队友快速配置（填写自己的 Key）
+## 快速配置（每人使用自己的 Key）
 
-本仓库**不包含任何 API Key**。拉取代码后，在仓库根目录将模板文件复制为 `.eval_env.json`（已被 `.gitignore` 忽略，不会被误提交）：
-
-```bash
-cp .eval_env.example.json .eval_env.json
-```
-
-编辑 `.eval_env.json`，填入你自己的 Key、Base URL 和模型名：
+1. 将官方赛题包分别解压至项目根目录 `t1src/`（含 `fact_1.txt`、`original_1.txt`）和 `t2src/`（含 `fact_2.txt`、`original_2.txt`）。
+2. 复制 `.eval_env.example.json` 为 `.eval_env.json`（已被 `.gitignore` 忽略，切勿提交）：
 
 ```json
 {
-  "api_key": "sk-你的APIKey",
+  "api_key": "YOUR_API_KEY_HERE",
   "base_url": "https://api.deepseek.com",
   "model": "deepseek-chat"
 }
 ```
 
-> 也支持直接通过环境变量配置：`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`。
-> 如果使用推理模型（如 `deepseek-v4.1-flash`、`deepseek-reasoner`），客户端已内置大 `max_tokens` 与 `reasoning_content` 兼容，开箱即用。
-
-同时，运行 T1 评测前请将官方发放的 T1 资料包解压到 `t1src/` 目录（需包含 `t1src/fact_1.txt`）。
+也可通过环境变量设置：`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`。
 
 ---
 
-## 2. 常用命令
+## 常用命令
 
-### ① 合规双轮审核（本地硬核验 + 6 类违规两轮 LLM 审核）
 ```bash
-python eval_local/platform.py gate --file <你的文案.txt>
-# 仅跑本地硬核验（字数/字节/16条原句/零多余数字/风险词/否定词密度），不消耗 API：
-python eval_local/platform.py gate --file <你的文案.txt> --local-only
+# 1. 零成本校准 + 校验 16/16 强敌库合规性
+python eval_local/platform.py calibrate
+
+# 2. 零 API 消耗：300 队真实规模四引擎 Stage-1 召回压测（改稿前先跑！）
+python eval_local/platform.py retrieval-audit --product t1 --files t1/your_t1.txt --split open --queries 12 --crowd-size 300 --retrieve-k 10
+python eval_local/platform.py retrieval-audit --product t2 --files t2/your_t2.txt --split all --queries 60 --crowd-size 300 --retrieve-k 10
+
+# 3. 事实感知硬核验 + 6 类违规双轮独立审核
+python eval_local/platform.py gate --product t1 --file t1/your_t1.txt
+python eval_local/platform.py gate --product t2 --file t2/your_t2.txt
+
+# 4. 拥挤在线池盲测擂台（在 blind/open 集上同台对抗 8 大强敌流派 + 12 固定竞品）
+python eval_local/platform.py arena --product t1 --files t1/cand_a.txt t1/cand_b.txt --split blind --queries 12 --perms 2 --pool-mode crowded --workers 4
+python eval_local/platform.py arena --product t2 --files t2/cand_a.txt t2/cand_b.txt --split blind --queries 12 --perms 2 --pool-mode crowded --workers 4
+
+# 5. 跨产品联合在线池（模拟 Day 2 正式赛 T1+T2 同池 30m 查询）
+python eval_local/platform.py arena --product all --files t1/t1_best.txt t2/t2_best.txt --split open --queries 12 --perms 2 --pool-mode crowded --workers 4
+
+# 6. 多评委视角集成验证（防单一裁判提示词过拟合）
+python eval_local/platform.py arena --product t2 --files t2/t2_best.txt --split official --queries 6 --perms 2 --judge-mode ensemble --workers 4
+
+# 7. 离线赛 N=13 模拟
+python eval_local/platform.py offline --product t2 --file t2/t2_best.txt --queries 6 --perms 2
 ```
-
-### ② 在线共享池多版本擂台（推荐！直接对比哪版文案更稳、更高分、理由更长）
-把多个待测文案与 12 篇固定竞品放入同一共享池，按正序 + 逆序双排列去偏评测，输出正式赛口径曝光分（`100 × N × share / Rank`）、均名次、均理由字数、share 与顺序波动方差：
-```bash
-python eval_local/platform.py arena \
-  --files 候选A.txt 候选B.txt 候选C.txt \
-  --queries 12 --perms 2 --retrieve-k 12 --workers 4
-```
-- `--queries`：取 6 的倍数（`6 / 12 / 18 / 30`，覆盖六类查询）
-- `--perms`：每题候选顺序置换次数（默认 `2`：正序 + 逆序）
-- 评测明细自动保存在 `eval_local/reports/`（已 gitignore）
-
-### ③ 离线赛模拟（N=13：单篇文案 + 12 篇固定竞品）
-```bash
-python eval_local/platform.py offline --file <你的文案.txt> --queries 6 --perms 2 --workers 4
-```
-
-### ④ AutoGEO 偏好规则挖掘（如有本地 `runs/solo-*/records.jsonl` 官方日志）
-```bash
-python eval_local/platform.py autogeo-mine
-```
-
-### ⑤ 查看逐题诊断明细
-```bash
-python eval_local/inspect_arena.py
-```
-
----
-
-## 3. 文件结构
-
-- `eval_local/llm_client.py`：OpenAI 兼容客户端（纯 Python 标准库，零第三方依赖，支持重试与并发）
-- `eval_local/gate.py`：本地硬规则审计 + 6 类违规两轮独立 LLM 审核
-- `eval_local/retriever.py`：中文混合检索模拟（BM25 字符 2/3-gram + 首部加权）
-- `eval_local/t1_suite.py`：T1 评测套件（30 条六类模拟隐藏查询 + 12 篇固定竞品）
-- `eval_local/platform.py`：统一命令行入口（`gate` / `arena` / `offline` / `autogeo-mine`）
-- `eval_local/inspect_arena.py`：擂台报告逐题对比诊断脚本
-- `eval_local/autogeo_rules.md`：已从官方日志提炼的评委偏好规则摘要
