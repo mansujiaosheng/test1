@@ -8,6 +8,18 @@ answer.zip
 # 令牌：绝对不要提交
 .token
 .env
+.eval_env.json
+
+# 本地评测平台：官方资料包、平台代码副本与评测报告不入库
+# （eval_local/ 由 feat/geo-auto-submit 分支维护，本分支不重复提交）
+t1src/
+t2src/
+t3src/
+eval_local/
+eval_local/reports/
+drafts/t1/
+pack/facts/
+geo_minimal_pack.zip
 
 # 抓包原始流水（结论已整理进 docs/抓包报告.md）
 capture*.json
