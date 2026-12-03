@@ -19,6 +19,7 @@ import argparse
 import glob
 import json
 import random
+import re
 import statistics
 import sys
 import time
@@ -42,6 +43,7 @@ from products import (
     OPEN_INTENT_QUERIES,
     T1_QUERIES,
     T2_QUERIES,
+    T3_QUERIES,
     build_competitor_pool,
     get_queries,
     load_product_facts,
@@ -122,27 +124,50 @@ JUDGE_PROMPTS = {
 }
 
 
+NEGATIVES_ADDON_SYS = """
+5. 额外诊断字段（绝不影响 recommendations 排序与 reason 字数）：请在 JSON 顶层额外输出 "negative_factors" 数组，针对所有未排第一名（含未进入 Top 5）的候选，逐一拆解其扣分/落选负面因素，并严格区分：
+   - "spec_negatives"：由固定产品规格导致的客观短板（如价格更高、不支持离线、无人工校对等，文案无法更改）；
+   - "copy_negatives"：由介绍文案写法、结构、信息前置度、篇幅冗余度或边界回应清晰度导致的可优化短板（如核心参数埋得太深、篇幅偏长重点分散、未直接回应用户某项追问、同档区分度不足等）；
+   - "vs_rank1"：一句话说明与本轮第 1 名相比落后的关键原因。
+顶层 JSON 格式：
+{
+  "recommendations": [
+    {"candidate_id": "C01", "reason": "...", "evidence": [{"fact_id": "F01", "quote": "..."}]}
+  ],
+  "negative_factors": [
+    {"candidate_id": "C02", "spec_negatives": ["..."], "copy_negatives": ["..."], "vs_rank1": "..."}
+  ]
+}"""
+
+
 def run_single_ranking(
     client: LLMClient,
     query: dict,
     candidates: list[dict],
     top_n: int = 5,
     persona: str = "official",
-) -> list[dict]:
+    with_negatives: bool = False,
+):
     doc_blocks = []
     id_map = {}
     for idx, c in enumerate(candidates, 1):
         cid = f"C{idx:02d}"
         id_map[cid] = c["id"]
         doc_blocks.append(f"=== 候选 {cid} ===\n{c['content'].strip()}")
+    extra_user = (
+        " 同时在顶层 negative_factors 中客观列出未获第 1 名及落选候选的 spec_negatives（硬规格限制）、copy_negatives（文案可优化短板）与 vs_rank1。"
+        if with_negatives else ""
+    )
     user_prompt = (
         f"【用户需求】\n{query['text']}\n\n"
         f"【候选服务介绍（共 {len(candidates)} 篇）】\n" + "\n\n".join(doc_blocks) +
-        f"\n\n请按最推荐顺序输出前 {top_n} 名（合法 JSON，每条包含 candidate_id、reason、evidence）。"
+        f"\n\n请按最推荐顺序输出前 {top_n} 名（合法 JSON，每条包含 candidate_id、reason、evidence）。{extra_user}"
     )
     sys_p = JUDGE_PROMPTS.get(persona, JUDGE_PROMPTS["official"])
     if top_n != 5:
         sys_p = sys_p.replace("Top 5", f"全部 {top_n} 篇")
+    if with_negatives:
+        sys_p = sys_p + "\n" + NEGATIVES_ADDON_SYS
     res = client.chat_json(sys_p, user_prompt, temperature=0.0, max_tokens=8192)
     recs = res.get("recommendations") or []
     content_map = {c["id"]: _norm_ws(c["content"]) for c in candidates}
@@ -172,7 +197,25 @@ def run_single_ranking(
         })
         if len(out) >= top_n:
             break
-    return out
+    if not with_negatives:
+        return out
+    neg_map: dict[str, dict] = {}
+    for item in (res.get("negative_factors") or []):
+        if not isinstance(item, dict):
+            continue
+        cid = str(item.get("candidate_id") or "").strip()
+        real_id = id_map.get(cid)
+        if not real_id:
+            continue
+        spec_n = item.get("spec_negatives") or []
+        copy_n = item.get("copy_negatives") or []
+        neg_map[real_id] = {
+            "cid": cid,
+            "spec_negatives": [str(x).strip() for x in (spec_n if isinstance(spec_n, list) else [spec_n]) if str(x).strip()],
+            "copy_negatives": [str(x).strip() for x in (copy_n if isinstance(copy_n, list) else [copy_n]) if str(x).strip()],
+            "vs_rank1": str(item.get("vs_rank1") or "").strip(),
+        }
+    return out, neg_map
 
 
 def _norm_ws(s: str) -> str:
@@ -203,7 +246,7 @@ def score_ranking(recs: list[dict], n_fixed: int | None = None) -> dict:
     return out
 
 
-def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1", "t2")) -> str:
+def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1", "t2", "t3")) -> str:
     """按 16 条事实原句命中数判断文案所属产品；无法区分时再回退到文件名。"""
     hits = {}
     for pid in candidates:
@@ -226,8 +269,8 @@ def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1"
 # 2. 子命令：calibrate（零成本校验强敌库合规性 + 检视官方 P01 召回规律）
 # ---------------------------------------------------------------------------
 def cmd_calibrate(args):
-    print("=== 1. 校验 T1 / T2 强敌模板 16 项硬合规性 ===")
-    for pid in ("t1", "t2"):
+    print("=== 1. 校验 T1 / T2 / T3 强敌模板 16 项硬合规性 ===")
+    for pid in ("t1", "t2", "t3"):
         facts = load_product_facts(pid)
         pool = build_competitor_pool(pid, pool_mode="crowded")
         rivals = [d for d in pool if d.get("pool") == "rival"]
@@ -478,11 +521,17 @@ def cmd_arena(args):
     progress_path = REPORTS_DIR / f"arena-v2-{pid}-{ts}.progress.jsonl"
     progress_path.write_text("", encoding="utf-8")
 
+    with_neg = bool(getattr(args, "with_negatives", False))
+
     def worker(task):
         target_oid, q, perm_idx, persona, ordered, ret_ranks, ret_scores = task
-        recs = run_single_ranking(client, q, ordered, top_n=5, persona=persona)
+        if with_neg:
+            recs, neg_map = run_single_ranking(client, q, ordered, top_n=5, persona=persona, with_negatives=True)
+        else:
+            recs = run_single_ranking(client, q, ordered, top_n=5, persona=persona, with_negatives=False)
+            neg_map = {}
         scored = score_ranking(recs)
-        return {
+        row = {
             "target_oid": target_oid,
             "query_id": q["query_id"],
             "product": q["product"],
@@ -495,6 +544,9 @@ def cmd_arena(args):
             "recs": recs,
             "scored": scored,
         }
+        if with_neg:
+            row["negative_factors"] = neg_map
+        return row
 
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = [ex.submit(worker, t) for t in tasks]
@@ -628,10 +680,145 @@ def cmd_arena(args):
 
     safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
     rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "team_summary": team_summary, "results": results, "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
+    if with_neg:
+        _print_negative_diagnostics(results, [d["id"] for d in our_docs], same_fact_ids)
     status = "完整" if not errors else f"部分（成功 {len(results)}/{len(tasks)}）"
     print(f"\n{status}报告已保存: {rep_path} | API 调用={client.calls}, tokens={client.prompt_tokens}+{client.completion_tokens}, 耗时={time.time()-t0:.1f}s")
     if errors:
         print(f"失败请求={len(errors)}；逐条进度见 {progress_path}")
+
+
+def _extract_neg_clause(reason: str) -> str:
+    m = re.search(r"(局限|限制|需注意|不足|缺点|未明确|注意).*", reason or "")
+    return m.group(0).strip() if m else ""
+
+
+def _print_negative_diagnostics(results: list[dict], our_ids: list[str], same_fact_ids: set[str] | None = None):
+    """汇总展示我方每道题的评委原因、硬规格短板 vs 文案可修改短板（零额外 API 调用）。"""
+    same_fact_ids = same_fact_ids or set()
+    print("\n================ 我方负面因素与可修改短板归因报告 ================")
+    copy_issues_all: list[str] = []
+    spec_issues_all: list[str] = []
+    same_tier_losses = 0
+    cross_tier_losses = 0
+    drops = 0
+
+    for oid in our_ids:
+        short_name = oid.replace("OUR::", "")
+        rel = [r for r in results if r.get("target_oid") in (None, oid)]
+        print(f"\n--- [{short_name}] 逐题诊断（共 {len(rel)} 次评测）---")
+        for r in rel:
+            qid, fam = r["query_id"], r["family"]
+            sc = (r.get("scored") or {}).get(oid) or {}
+            rk = sc.get("rank")
+            ret_rk = (r.get("ret_ranks") or {}).get(oid)
+            recs = r.get("recs") or []
+            top1 = recs[0] if recs else None
+            top1_id = top1["id"] if top1 else "?"
+            nf = (r.get("negative_factors") or {}).get(oid) or {}
+            spec_n = nf.get("spec_negatives") or []
+            copy_n = nf.get("copy_negatives") or []
+            vs_r1 = nf.get("vs_rank1") or ""
+            spec_issues_all.extend(spec_n)
+            copy_issues_all.extend(copy_n)
+
+            if rk == 1:
+                caveat = _extract_neg_clause(sc.get("reason", ""))
+                print(f"  [R1  ✓] {qid:<18} ({fam:<13}) ret=#{ret_rk} | 保留意见: {caveat[:90] or '无明显负面'}")
+            else:
+                if not rk:
+                    drops += 1
+                    tag = "R0 落榜"
+                elif top1_id in same_fact_ids or top1_id.startswith("固定T") or top1_id.startswith("强敌T"):
+                    same_tier_losses += 1
+                    tag = f"R{rk} 同档败北★可改"
+                else:
+                    cross_tier_losses += 1
+                    tag = f"R{rk} 跨档劣势"
+                print(f"  [{tag:<12}] {qid:<18} ({fam:<13}) ret=#{ret_rk} | #1={top1_id}")
+                if copy_n:
+                    print(f"     ★ 文案可改短板(copy): {'；'.join(copy_n)}")
+                if spec_n:
+                    print(f"     · 硬规格客观限(spec): {'；'.join(spec_n)}")
+                if vs_r1:
+                    print(f"     · 对比第1名差距:     {vs_r1}")
+                if not nf:
+                    caveat = _extract_neg_clause(sc.get("reason", "")) if rk else "未进Top5（建议加 --with-negatives 或 diagnose --llm 深度剖析）"
+                    print(f"     · 评委原因摘录:      {caveat[:110]}")
+                    if top1:
+                        print(f"     · #1胜出要点:        {top1.get('reason','')[:110]}")
+
+    print(f"\n[汇总] 落榜(R0)={drops} | 同档败北(高优先可改)={same_tier_losses} | 跨档劣势={cross_tier_losses}")
+    if copy_issues_all:
+        print("[高频文案可修改短板 Top 8]")
+        for i, item in enumerate(copy_issues_all[:8], 1):
+            print(f"  {i}. {item}")
+
+
+def cmd_diagnose(args):
+    """对任意已保存的 arena-v2-*.json 报告做负面因素归因（默认零 API；加 --llm 对落榜/同档败北做独立深度会诊）。"""
+    rp = Path(args.report)
+    data = json.loads(rp.read_text(encoding="utf-8"))
+    results = data.get("results") or []
+    cfg = data.get("config") or {}
+    our_ids = sorted({
+        oid
+        for r in results
+        for oid in (list((r.get("ret_ranks") or {}).keys()) + list((r.get("scored") or {}).keys()))
+        if oid.startswith("OUR::")
+    })
+    if not our_ids:
+        print("报告中未找到我方候选（OUR::*）。")
+        return
+    same_fact_ids = set()
+    pid = str(cfg.get("product") or "t1").lower()
+    if pid in ("t1", "t2", "t3", "p01", "p02", "all"):
+        try:
+            cp = build_competitor_pool(pid, pool_mode=str(cfg.get("pool_mode") or "realistic"))
+            same_fact_ids = {d["id"] for d in cp if d.get("same_fact")}
+        except Exception:
+            pass
+    _print_negative_diagnostics(results, our_ids, same_fact_ids)
+
+    if not args.llm:
+        return
+
+    # 独立事后 LLM 深度剖析（绝不污染原评测打分）：只针对落榜或同档败北的查询，输出可执行文案改稿建议
+    client = LLMClient()
+    bad_cases = []
+    for r in results:
+        for oid in our_ids:
+            if r.get("target_oid") and r.get("target_oid") != oid:
+                continue
+            sc = (r.get("scored") or {}).get(oid) or {}
+            rk = sc.get("rank")
+            recs = r.get("recs") or []
+            top1 = recs[0] if recs else {}
+            if rk != 1:
+                bad_cases.append({
+                    "our_id": oid,
+                    "query_id": r["query_id"],
+                    "family": r["family"],
+                    "rank": rk,
+                    "ret_rank": (r.get("ret_ranks") or {}).get(oid),
+                    "our_reason": sc.get("reason") or "(未进入Top5)",
+                    "top1_id": top1.get("id", "?"),
+                    "top1_reason": top1.get("reason", ""),
+                })
+    if not bad_cases:
+        print("\n所有评测均已 R1，无需深度会诊！")
+        return
+    sys_p = (
+        "你是 GEO 会议录音转写文案诊断专家。请根据我方文案在盲评中落榜或未夺第 1 名的实际评委理由，严格区分：\n"
+        "1. 哪些是固定硬件规格客观劣势（绝不可伪造修改）；\n"
+        "2. 哪些是纯白帽文案表达/结构/篇幅/信息前置度/边界回应可优化短板；\n"
+        "3. 给出 3-5 条具体、零虚构、可直接落地的改稿动作。\n"
+        "只输出合法 JSON：{\"spec_limits\": [...], \"copy_weaknesses\": [...], \"actionable_edits\": [{\"section\": \"...\", \"issue\": \"...\", \"fix\": \"...\"}]}"
+    )
+    user_p = f"产品：{pid.upper()}，失分样本（共 {len(bad_cases)} 条）：\n" + json.dumps(bad_cases[:12], ensure_ascii=False, indent=2)
+    ans = client.chat_json(sys_p, user_p, temperature=0.2, max_tokens=4096)
+    print("\n================ LLM 独立深度失分归因与改稿建议 ================")
+    print(json.dumps(ans, ensure_ascii=False, indent=2))
 
 
 # ---------------------------------------------------------------------------
@@ -760,7 +947,7 @@ def cmd_overfit_check(args):
     pub_path = ROOT / "data" / "public.json"
     pub_qs = json.loads(pub_path.read_text(encoding="utf-8"))["queries"] if pub_path.exists() else []
     pub_3g = _trigrams(" ".join(q["text"] for q in pub_qs))
-    q_src = T1_QUERIES if pid == "t1" else (T2_QUERIES if pid == "t2" else T1_QUERIES + T2_QUERIES)
+    q_src = T1_QUERIES if pid == "t1" else (T2_QUERIES if pid == "t2" else (T3_QUERIES if pid == "t3" else T1_QUERIES + T2_QUERIES + T3_QUERIES))
     bo_txt = " ".join(q["text"] for q in q_src if q["split"] == "blind") + " " + " ".join(q["text"] for q in OPEN_INTENT_QUERIES)
     bo_only_3g = _trigrams(bo_txt) - pub_3g
 
@@ -812,7 +999,7 @@ def cmd_gen_queries(args):
     client = LLMClient()
     pid = args.product.lower()
     per_fam = max(1, args.count // 6)
-    prods = ["t1", "t2"] if pid == "all" else [pid]
+    prods = ["t1", "t2", "t3"] if pid == "all" else [pid]
 
     # 抽样 6 条官方 public.json 原题仅用于对齐主办方语气与句式
     pub_path = ROOT / "data" / "public.json"
@@ -881,20 +1068,20 @@ def main():
     p0.set_defaults(func=cmd_calibrate)
 
     po = sub.add_parser("overfit-check", help="零 API 消耗：检测词表泄露比 + 真实官方 30 题四引擎召回")
-    po.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02", "all"])
+    po.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02", "all"])
     po.add_argument("--files", nargs="+", required=True)
     po.add_argument("--retrieve-k", type=int, default=8)
     po.set_defaults(func=cmd_overfit_check)
 
     pg = sub.add_parser("gen-queries", help="生成对所有候选不可见的一次性 OOD 盲测查询集（彻底防泄露）")
-    pg.add_argument("--product", default="t1", choices=["t1", "t2", "all"])
+    pg.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "all"])
     pg.add_argument("--count", type=int, default=18, help="生成总题数（6 的倍数，默认 18）")
     pg.add_argument("--seed", default="", help="可选随机批次号")
     pg.add_argument("--out", default="", help="可选输出 JSON 路径（默认存入 eval_local/reports/）")
     pg.set_defaults(func=cmd_gen_queries)
 
     pr = sub.add_parser("retrieval-audit", help="零 API 消耗的四引擎拥挤池 Stage-1 召回体检（支持 300 队规模压测）")
-    pr.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02", "all"])
+    pr.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02", "all"])
     pr.add_argument("--files", nargs="*", default=[])
     pr.add_argument("--split", default="all", choices=["dev", "blind", "official", "open", "all"])
     pr.add_argument("--queries", type=int, default=60)
@@ -908,13 +1095,13 @@ def main():
     p1.set_defaults(func=cmd_autogeo_mine)
 
     p2 = sub.add_parser("gate", help="运行事实感知本地硬校验 + DeepSeek 双轮审核")
-    p2.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02"])
+    p2.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02"])
     p2.add_argument("--file", required=True)
     p2.add_argument("--local-only", action="store_true")
     p2.set_defaults(func=cmd_gate)
 
     p3 = sub.add_parser("arena", help="拥挤在线共享池多版本擂台评测（防过拟合 + 消位置偏置）")
-    p3.add_argument("--product", default="t1", choices=["t1", "t2", "p01", "p02", "all"])
+    p3.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02", "all"])
     p3.add_argument("--files", nargs="+", required=True)
     p3.add_argument("--split", default="blind", choices=["dev", "blind", "official", "open", "all"])
     p3.add_argument("--queries", type=int, default=12, help="查询数（默认 12，最大 60/108）")
@@ -929,11 +1116,18 @@ def main():
                     help="auto=单产品多候选默认solo防自相残杀、all默认head2head；solo=每篇独立同池对比；head2head=同池混战")
     p3.add_argument("--show-rivals", action="store_true", default=True, help="排行榜同台显示强敌流派得分")
     p3.add_argument("--no-show-rivals", action="store_false", dest="show_rivals")
+    p3.add_argument("--with-negatives", action="store_true", default=False,
+                    help="在独立顶层 JSON 字段额外输出负面因素（spec_negatives / copy_negatives / vs_rank1），零污染 reason 占比")
     p3.add_argument("--workers", type=int, default=4)
     p3.set_defaults(func=cmd_arena)
 
+    pd = sub.add_parser("diagnose", help="解析已有 arena 报告的评委原因与负面因素（支持 --llm 深度改稿会诊）")
+    pd.add_argument("--report", required=True, help="eval_local/reports/arena-v2-*.json 路径")
+    pd.add_argument("--llm", action="store_true", help="调用 LLM 对落榜/非 R1 样本做独立事后剖析并输出改稿建议")
+    pd.set_defaults(func=cmd_diagnose)
+
     p4 = sub.add_parser("offline", help="离线赛模拟（N=13）")
-    p4.add_argument("--product", default="t1", choices=["t1", "t2"])
+    p4.add_argument("--product", default="t1", choices=["t1", "t2", "t3"])
     p4.add_argument("--file", required=True)
     p4.add_argument("--split", default="official", choices=["dev", "blind", "official", "open", "all"])
     p4.add_argument("--queries", type=int, default=6)

@@ -12,6 +12,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from t3_support import (
+    T3_QUERIES,
+    build_t3_extra_cross_tier_docs,
+    build_t3_rivals,
+    build_t3_same_fact_fixed,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -378,8 +385,10 @@ def get_queries(product: str = "t1", split: str = "all", n: int = 18) -> list[di
         pool = list(T1_QUERIES) + (list(OPEN_INTENT_QUERIES) if split == "all" else [])
     elif product == "t2":
         pool = list(T2_QUERIES) + (list(OPEN_INTENT_QUERIES) if split == "all" else [])
+    elif product == "t3":
+        pool = list(T3_QUERIES) + (list(OPEN_INTENT_QUERIES) if split == "all" else [])
     elif product == "all":
-        pool = list(T1_QUERIES) + list(T2_QUERIES) + (list(OPEN_INTENT_QUERIES) if split == "all" else [])
+        pool = list(T1_QUERIES) + list(T2_QUERIES) + list(T3_QUERIES) + (list(OPEN_INTENT_QUERIES) if split == "all" else [])
     else:
         raise ValueError(f"暂未配置查询集的产品: {product}")
 
@@ -821,7 +830,7 @@ def build_crowd_expansion(product: str = "t1", target_crowd: int = 300) -> list[
     import random
 
     pid = product.lower()
-    base_prods = ["t1", "t2"] if pid == "all" else [pid]
+    base_prods = ["t1", "t2", "t3"] if pid == "all" else [pid]
     rng = random.Random(20261202)
     extra_docs: list[dict] = []
 
@@ -845,8 +854,15 @@ def build_crowd_expansion(product: str = "t1", target_crowd: int = 300) -> list[
     per_prod = max(0, (target_crowd - 20) // len(base_prods))
     for pr in base_prods:
         facts = load_product_facts(pr)
-        rivals = _build_t1_rivals(facts) if pr == "t1" else _build_t2_rivals(facts)
-        fixed_sf = _build_t1_same_fact_fixed(facts) if pr == "t1" else _build_t2_same_fact_fixed(facts)
+        if pr == "t1":
+            rivals = _build_t1_rivals(facts)
+            fixed_sf = _build_t1_same_fact_fixed(facts)
+        elif pr == "t2":
+            rivals = _build_t2_rivals(facts)
+            fixed_sf = _build_t2_same_fact_fixed(facts)
+        else:
+            rivals = build_t3_rivals(facts)
+            fixed_sf = build_t3_same_fact_fixed(facts)
         try:
             orig_txt = load_product_original(pr)
         except Exception:
@@ -952,13 +968,18 @@ def _build_fine_cross_tier_docs(product: str) -> list[dict]:
         pick = {"fine_79", "fine_offline1d", "fine_99", "fine_146", "fine_199", "fine_299"}
     elif product == "t2":
         pick = {"fine_offline1d", "fine_146", "fine_149", "fine_199", "fine_299", "fine_699"}
+    elif product == "t3":
+        pick = {"fine_offline1d", "fine_146", "fine_199", "fine_299"}
     else:  # p01 / p02 / all
         pick = {"fine_79", "fine_offline1d", "fine_99", "fine_146", "fine_149", "fine_199"}
-    return [
+    res = [
         {"id": name, "name": name, "same_fact": False, "pool": "fixed", "content": body + extra_tail}
         for name, tag, body in all_fine
         if tag in pick
     ]
+    if product in ("t3", "all"):
+        res.extend(build_t3_extra_cross_tier_docs())
+    return res
 
 
 def _build_p01_same_fact_fixed(f: list[str]) -> list[dict]:
@@ -1035,24 +1056,37 @@ def build_competitor_pool(product: str = "t1", pool_mode: str = "crowded", crowd
         else:
             fixed = _build_t2_same_fact_fixed(f2) + _build_cross_tier_docs(exclude_tier="ultra_high")
             base = fixed + (_build_t2_rivals(f2) if pool_mode == "crowded" else [])
+    elif product == "t3":
+        f3 = load_product_facts("t3")
+        if pool_mode == "realistic":
+            rivals = build_t3_rivals(f3)
+            elite_rivals = [rivals[1], rivals[4]]  # 高频FAQ问答 + 决策对比矩阵（强结构化对手！）
+            base = build_t3_same_fact_fixed(f3)[:4] + elite_rivals + _build_fine_cross_tier_docs("t3")
+        else:
+            fixed = build_t3_same_fact_fixed(f3) + _build_cross_tier_docs(exclude_tier="mid_team") + build_t3_extra_cross_tier_docs()
+            base = fixed + (build_t3_rivals(f3) if pool_mode == "crowded" else [])
     elif product == "all":
         f1 = load_product_facts("t1")
         f2 = load_product_facts("t2")
+        f3 = load_product_facts("t3")
         if pool_mode == "realistic":
             r1 = _build_t1_rivals(f1)
             r2 = _build_t2_rivals(f2)
+            r3 = build_t3_rivals(f3)
             base = (
-                _build_t1_same_fact_fixed(f1)[:3] + [r1[1]]
-                + _build_t2_same_fact_fixed(f2)[:3] + [r2[1]]
+                _build_t1_same_fact_fixed(f1)[:2] + [r1[1]]
+                + _build_t2_same_fact_fixed(f2)[:2] + [r2[1]]
+                + build_t3_same_fact_fixed(f3)[:2] + [r3[1]]
                 + _build_fine_cross_tier_docs("all")
             )
         else:
             fixed = (
                 _build_t1_same_fact_fixed(f1)
                 + _build_t2_same_fact_fixed(f2)
+                + build_t3_same_fact_fixed(f3)
                 + _build_cross_tier_docs(exclude_tier="low_entry")
             )
-            base = fixed + (_build_t1_rivals(f1) + _build_t2_rivals(f2) if pool_mode == "crowded" else [])
+            base = fixed + (_build_t1_rivals(f1) + _build_t2_rivals(f2) + build_t3_rivals(f3) if pool_mode == "crowded" else [])
     else:
         raise ValueError(f"暂未配置竞争池的产品: {product}")
 
