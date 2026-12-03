@@ -20,11 +20,11 @@ def load_config() -> dict:
     env_file = ROOT / ".eval_env.json"
     if env_file.exists():
         cfg = json.loads(env_file.read_text(encoding="utf-8"))
-    api_key = os.environ.get("DEEPSEEK_API_KEY") or cfg.get("api_key", "")
-    base_url = (os.environ.get("DEEPSEEK_BASE_URL") or cfg.get("base_url", "")).rstrip("/")
-    model = os.environ.get("DEEPSEEK_MODEL") or cfg.get("model", "deepseek-chat")
+    api_key = os.environ.get("LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or cfg.get("api_key", "")
+    base_url = (os.environ.get("LLM_BASE_URL") or os.environ.get("DEEPSEEK_BASE_URL") or cfg.get("base_url", "")).rstrip("/")
+    model = os.environ.get("LLM_MODEL") or os.environ.get("DEEPSEEK_MODEL") or cfg.get("model", "deepseek-chat")
     if not api_key or not base_url:
-        raise RuntimeError("缺少 DeepSeek 配置：请检查 .eval_env.json 或环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL")
+        raise RuntimeError("缺少 LLM 配置：请检查 .eval_env.json 或环境变量 LLM_API_KEY/LLM_BASE_URL（兼容 DEEPSEEK_*）")
     # max_tokens_floor：部分推理模型在 max_tokens 过小时只输出思考、正文为空，故保留下限（默认 8192，与旧版行为一致）；
     # max_tokens_cap：可选上限，用于输出上限较小的模型（如 8192）。
     floor = int(os.environ.get("LLM_MAX_TOKENS_FLOOR") or cfg.get("max_tokens_floor", 8192))
@@ -43,15 +43,23 @@ def chat_completions_url(base_url: str) -> str:
 
 
 class LLMClient:
-    def __init__(self, timeout: int = 90, max_retries: int = 4):
+    def __init__(
+        self,
+        timeout: int = 90,
+        max_retries: int = 4,
+        base_url: str | None = None,
+        api_key: str | None = None,
+        model: str | None = None,
+        max_tokens_floor: int | None = None,
+    ):
         cfg = load_config()
-        self.api_key = cfg["api_key"]
-        self.base_url = cfg["base_url"]
-        self.model = cfg["model"]
-        self.max_tokens_floor = cfg["max_tokens_floor"]
+        self.api_key = api_key or cfg["api_key"]
+        self.base_url = (base_url or cfg["base_url"]).rstrip("/")
+        self.model = model or cfg["model"]
+        self.max_tokens_floor = max_tokens_floor if max_tokens_floor is not None else cfg["max_tokens_floor"]
         self.max_tokens_cap = cfg["max_tokens_cap"]
         env_timeout = int(os.environ.get("LLM_TIMEOUT") or cfg.get("timeout", 0))
-        self.timeout = env_timeout if env_timeout > 0 else timeout
+        self.timeout = timeout if base_url else (env_timeout if env_timeout > 0 else timeout)
         self.max_retries = max_retries
         self._lock = threading.Lock()
         self.calls = 0

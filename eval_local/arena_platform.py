@@ -509,8 +509,8 @@ def cmd_arena(args):
                     tasks.append((None, q, perm_idx, persona, ordered, ret_ranks, ret_scores))
 
     print(
-        f"\n启动在线共享池擂台 v2.4：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}, eval_mode={eval_mode}) "
-        f"| split={args.split} {len(queries)} 题 × {args.perms} 置换 × {len(personas)} 评委 = {len(tasks)} 次调用 "
+        f"\n启动在线共享池擂台 v2.5：{len(our_docs)} 篇我方 + {len(comp_pool)} 篇对手({args.pool_mode}, eval_mode={eval_mode}) "
+        f"| model={client.model} | split={args.split} {len(queries)} 题 × {args.perms} 置换 × {len(personas)} 评委 = {len(tasks)} 次调用 "
         f"| retriever={args.retriever} top_k={args.retrieve_k} (并发={args.workers})..."
     )
     t0 = time.time()
@@ -570,6 +570,8 @@ def cmd_arena(args):
 
     if not results:
         safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
+    safe_cfg["model"] = client.model
+    safe_cfg["base_url"] = client.base_url
         rep_path.write_text(json.dumps({"config": safe_cfg, "summary": {}, "results": [], "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
         raise RuntimeError(f"全部评测请求失败；错误已保存在 {rep_path}")
 
@@ -679,6 +681,8 @@ def cmd_arena(args):
         )
 
     safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
+    safe_cfg["model"] = client.model
+    safe_cfg["base_url"] = client.base_url
     rep_path.write_text(json.dumps({"config": safe_cfg, "summary": summary, "team_summary": team_summary, "results": results, "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
     if with_neg:
         _print_negative_diagnostics(results, [d["id"] for d in our_docs], same_fact_ids)
