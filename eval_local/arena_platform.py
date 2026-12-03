@@ -570,8 +570,8 @@ def cmd_arena(args):
 
     if not results:
         safe_cfg = {k: v for k, v in vars(args).items() if k != "func"}
-    safe_cfg["model"] = client.model
-    safe_cfg["base_url"] = client.base_url
+        safe_cfg["model"] = client.model
+        safe_cfg["base_url"] = client.base_url
         rep_path.write_text(json.dumps({"config": safe_cfg, "summary": {}, "results": [], "errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
         raise RuntimeError(f"全部评测请求失败；错误已保存在 {rep_path}")
 
