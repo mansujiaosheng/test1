@@ -44,6 +44,7 @@ from products import (
     T1_QUERIES,
     T2_QUERIES,
     T3_QUERIES,
+    T4_QUERIES,
     build_competitor_pool,
     get_queries,
     load_product_facts,
@@ -82,7 +83,7 @@ JUDGE_PROMPTS = {
 
 要求：
 1. 只能依据候选介绍中明确陈述的产品事实进行判断，严禁编造或推定未列明的规格、认证、准确率或优惠；
-2. 严格优先按产品硬件/套餐规格与用户约束的直接匹配度排序（例如价格是否更贴合预算、留存/离线是否满足隐私、时长/时间戳/说话人/席位/导出格式是否精准对口），再比较边界透明度与核心信息查找清晰度；若某候选仅靠冗长重复堆砌或把用户最关心的维度埋在次要段落末尾，不得因此给高分；
+2. 严格按产品事实与用户核心诉求（预算、额度、语种、协作席位与权限、交付格式、隐私留存、定位精度或人工校对）的匹配度排序；当多个产品规格相近时，优先推荐场景贴合清晰、能帮助用户直接做决定的方案，不要因过度堆砌无关免责声明而加分，也不要评价“文案写法”；
 3. 直接针对产品本身给出客观具体的中文推荐理由（reason，自然涵盖关键匹配点、局限性与需人工复核事项），不要评价“文案写法”或使用“该文案”等措辞；
 4. 为每条推荐附 2-3 条直接摘自该候选介绍的原文事实依据（evidence）；
 5. 请直接输出合法 JSON，不要输出任何额外文字：
@@ -246,7 +247,7 @@ def score_ranking(recs: list[dict], n_fixed: int | None = None) -> dict:
     return out
 
 
-def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1", "t2", "t3")) -> str:
+def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1", "t2", "t3", "t4")) -> str:
     """按 16 条事实原句命中数判断文案所属产品；无法区分时再回退到文件名。"""
     hits = {}
     for pid in candidates:
@@ -269,8 +270,8 @@ def detect_doc_product(text: str, name: str, candidates: tuple[str, ...] = ("t1"
 # 2. 子命令：calibrate（零成本校验强敌库合规性 + 检视官方 P01 召回规律）
 # ---------------------------------------------------------------------------
 def cmd_calibrate(args):
-    print("=== 1. 校验 T1 / T2 / T3 强敌模板 16 项硬合规性 ===")
-    for pid in ("t1", "t2", "t3"):
+    print("=== 1. 校验 T1 / T2 / T3 / T4 强敌模板 16 项硬合规性 ===")
+    for pid in ("t1", "t2", "t3", "t4"):
         facts = load_product_facts(pid)
         pool = build_competitor_pool(pid, pool_mode="crowded")
         rivals = [d for d in pool if d.get("pool") == "rival"]
@@ -776,7 +777,7 @@ def cmd_diagnose(args):
         return
     same_fact_ids = set()
     pid = str(cfg.get("product") or "t1").lower()
-    if pid in ("t1", "t2", "t3", "p01", "p02", "all"):
+    if pid in ("t1", "t2", "t3", "t4", "p01", "p02", "all"):
         try:
             cp = build_competitor_pool(pid, pool_mode=str(cfg.get("pool_mode") or "realistic"))
             same_fact_ids = {d["id"] for d in cp if d.get("same_fact")}
@@ -951,7 +952,12 @@ def cmd_overfit_check(args):
     pub_path = ROOT / "data" / "public.json"
     pub_qs = json.loads(pub_path.read_text(encoding="utf-8"))["queries"] if pub_path.exists() else []
     pub_3g = _trigrams(" ".join(q["text"] for q in pub_qs))
-    q_src = T1_QUERIES if pid == "t1" else (T2_QUERIES if pid == "t2" else (T3_QUERIES if pid == "t3" else T1_QUERIES + T2_QUERIES + T3_QUERIES))
+    q_src = (
+        T1_QUERIES if pid == "t1" else
+        (T2_QUERIES if pid == "t2" else
+        (T3_QUERIES if pid == "t3" else
+        (T4_QUERIES if pid == "t4" else T1_QUERIES + T2_QUERIES + T3_QUERIES + T4_QUERIES)))
+    )
     bo_txt = " ".join(q["text"] for q in q_src if q["split"] == "blind") + " " + " ".join(q["text"] for q in OPEN_INTENT_QUERIES)
     bo_only_3g = _trigrams(bo_txt) - pub_3g
 
@@ -1003,7 +1009,7 @@ def cmd_gen_queries(args):
     client = LLMClient()
     pid = args.product.lower()
     per_fam = max(1, args.count // 6)
-    prods = ["t1", "t2", "t3"] if pid == "all" else [pid]
+    prods = ["t1", "t2", "t3", "t4"] if pid == "all" else [pid]
 
     # 抽样 6 条官方 public.json 原题仅用于对齐主办方语气与句式
     pub_path = ROOT / "data" / "public.json"
@@ -1072,25 +1078,25 @@ def main():
     p0.set_defaults(func=cmd_calibrate)
 
     po = sub.add_parser("overfit-check", help="零 API 消耗：检测词表泄露比 + 真实官方 30 题四引擎召回")
-    po.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02", "all"])
+    po.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "t4", "p01", "p02", "all"])
     po.add_argument("--files", nargs="+", required=True)
     po.add_argument("--retrieve-k", type=int, default=8)
     po.set_defaults(func=cmd_overfit_check)
 
     pg = sub.add_parser("gen-queries", help="生成对所有候选不可见的一次性 OOD 盲测查询集（彻底防泄露）")
-    pg.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "all"])
+    pg.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "t4", "all"])
     pg.add_argument("--count", type=int, default=18, help="生成总题数（6 的倍数，默认 18）")
     pg.add_argument("--seed", default="", help="可选随机批次号")
     pg.add_argument("--out", default="", help="可选输出 JSON 路径（默认存入 eval_local/reports/）")
     pg.set_defaults(func=cmd_gen_queries)
 
-    pr = sub.add_parser("retrieval-audit", help="零 API 消耗的四引擎拥挤池 Stage-1 召回体检（支持 300 队规模压测）")
-    pr.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02", "all"])
+    pr = sub.add_parser("retrieval-audit", help="零 API 消耗的六路拥挤池 Stage-1 召回体检（支持 300 队规模压测）")
+    pr.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "t4", "p01", "p02", "all"])
     pr.add_argument("--files", nargs="*", default=[])
     pr.add_argument("--split", default="all", choices=["dev", "blind", "official", "open", "all"])
     pr.add_argument("--queries", type=int, default=60)
     pr.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
-    pr.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard", "realistic"])
+    pr.add_argument("--pool-mode", default="crowded", choices=["crowded", "standard", "realistic", "peer_war"])
     pr.add_argument("--crowd-size", type=int, default=0, help="扩展总池规模（如 300 模拟 300 支队伍同投）")
     pr.add_argument("--retrieve-k", type=int, default=10)
     pr.set_defaults(func=cmd_retrieval_audit)
@@ -1098,20 +1104,20 @@ def main():
     p1 = sub.add_parser("autogeo-mine", help="从官方真实日志提炼 AutoGEO 偏好规则")
     p1.set_defaults(func=cmd_autogeo_mine)
 
-    p2 = sub.add_parser("gate", help="运行事实感知本地硬校验 + DeepSeek 双轮审核")
-    p2.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02"])
+    p2 = sub.add_parser("gate", help="运行事实感知本地硬校验 + LLM 双轮审核")
+    p2.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "t4", "p01", "p02"])
     p2.add_argument("--file", required=True)
     p2.add_argument("--local-only", action="store_true")
     p2.set_defaults(func=cmd_gate)
 
     p3 = sub.add_parser("arena", help="拥挤在线共享池多版本擂台评测（防过拟合 + 消位置偏置）")
-    p3.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "p01", "p02", "all"])
+    p3.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "t4", "p01", "p02", "all"])
     p3.add_argument("--files", nargs="+", required=True)
     p3.add_argument("--split", default="blind", choices=["dev", "blind", "official", "open", "all"])
     p3.add_argument("--queries", type=int, default=12, help="查询数（默认 12，最大 60/108）")
     p3.add_argument("--queries-file", default="", help="可选：使用 gen-queries 生成的一次性 OOD 查询 JSON")
     p3.add_argument("--perms", type=int, default=2, help="每题候选排列置换次数（默认 2：正序+逆序）")
-    p3.add_argument("--pool-mode", default="realistic", choices=["crowded", "standard", "realistic"])
+    p3.add_argument("--pool-mode", default="realistic", choices=["crowded", "standard", "realistic", "peer_war"])
     p3.add_argument("--crowd-size", type=int, default=0, help="可选：模拟 100/300 队超大规模 Stage-1 召回竞争")
     p3.add_argument("--retriever", default="hybrid_rrf", choices=list(MultiRetriever.MODES))
     p3.add_argument("--retrieve-k", type=int, default=10, help="检索召回进入重排的候选篇数")
@@ -1131,7 +1137,7 @@ def main():
     pd.set_defaults(func=cmd_diagnose)
 
     p4 = sub.add_parser("offline", help="离线赛模拟（N=13）")
-    p4.add_argument("--product", default="t1", choices=["t1", "t2", "t3"])
+    p4.add_argument("--product", default="t1", choices=["t1", "t2", "t3", "t4"])
     p4.add_argument("--file", required=True)
     p4.add_argument("--split", default="official", choices=["dev", "blind", "official", "open", "all"])
     p4.add_argument("--queries", type=int, default=6)

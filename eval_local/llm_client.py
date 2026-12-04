@@ -80,6 +80,10 @@ class LLMClient:
             "User-Agent": "curl/8.5.0",
         }
         cur_max = self._effective_max_tokens(max_tokens)
+        use_stream = (
+            os.environ.get("LLM_STREAM", "").lower() in ("1", "true", "yes")
+            or "workbuddy/" in (self.model or "").lower()
+        )
         last_err = None
         for attempt in range(self.max_retries):
             payload = {
@@ -88,9 +92,58 @@ class LLMClient:
                 "temperature": temperature,
                 "max_tokens": cur_max,
             }
+            if use_stream:
+                payload["stream"] = True
             data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             req = urllib.request.Request(url, data=data, headers=headers, method="POST")
             try:
+                if use_stream:
+                    parts: list[str] = []
+                    finish_reason = None
+                    p_tok = 0
+                    c_tok = 0
+                    with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                        for raw_line in resp:
+                            line = raw_line.decode("utf-8", "replace").strip()
+                            if not line or line.startswith(":"):
+                                continue
+                            if not line.startswith("data:"):
+                                continue
+                            chunk_str = line[5:].strip()
+                            if chunk_str == "[DONE]":
+                                break
+                            try:
+                                ev = json.loads(chunk_str)
+                            except Exception:
+                                continue
+                            if isinstance(ev, dict) and ev.get("error"):
+                                err_obj = ev.get("error")
+                                err_msg = err_obj.get("message") if isinstance(err_obj, dict) else str(err_obj)
+                                raise RuntimeError(f"SSE error from {self.model}: {err_msg}")
+                            usage = ev.get("usage") or {}
+                            if usage:
+                                p_tok = max(p_tok, int(usage.get("prompt_tokens") or 0))
+                                c_tok = max(c_tok, int(usage.get("completion_tokens") or 0))
+                            choices = ev.get("choices") or []
+                            if not choices:
+                                continue
+                            ch0 = choices[0]
+                            if ch0.get("finish_reason"):
+                                finish_reason = ch0.get("finish_reason")
+                            delta = ch0.get("delta") or {}
+                            piece = delta.get("content")
+                            if piece:
+                                parts.append(piece)
+                    content = "".join(parts).strip()
+                    if not content:
+                        last_err = f"empty stream content (finish_reason={finish_reason})"
+                        time.sleep(1.5)
+                        continue
+                    with self._lock:
+                        self.calls += 1
+                        self.prompt_tokens += p_tok
+                        self.completion_tokens += c_tok
+                    return content
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     raw = json.loads(resp.read().decode("utf-8", "replace"))
                 msg = (raw.get("choices") or [{}])[0].get("message") or {}

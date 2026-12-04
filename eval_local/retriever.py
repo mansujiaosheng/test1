@@ -25,19 +25,19 @@ CONCEPT_GROUPS: dict[str, tuple[str, ...]] = {
     "C_PRICE": ("价格", "费用", "预算", "月费", "收费", "元", "试用", "成本", "多付费", "有效期"),
     "C_QUOTA": ("额度", "分钟", "时长", "总时长", "总量", "小时", "录音量", "频率", "余量", "周期"),
     "C_SINGLE": ("单段", "单次", "最长", "上限", "切分", "分段", "长录音"),
-    "C_UPLOAD": ("上传", "导入", "文件大小", "MB", "GB", "WAV", "MP3", "M4A", "FLAC", "格式", "文件条件"),
-    "C_EXPORT": ("导出", "交付", "下载", "输出", "TXT", "DOCX", "WORD", "PDF", "SRT", "CSV", "纯文本", "字幕", "文字稿", "可编辑", "可修改", "表格", "文档"),
-    "C_LANG": ("普通话", "英语", "英文", "双语", "外语", "语言", "语言范围"),
+    "C_UPLOAD": ("上传", "导入", "文件大小", "MB", "GB", "WAV", "MP3", "M4A", "FLAC", "OGG", "格式", "文件条件"),
+    "C_EXPORT": ("导出", "交付", "下载", "输出", "TXT", "DOCX", "WORD", "PDF", "SRT", "VTT", "CSV", "JSON", "中英对照", "纯文本", "字幕", "文字稿", "可编辑", "可修改", "表格", "文档"),
+    "C_LANG": ("普通话", "粤语", "英语", "英文", "日语", "韩语", "法语", "德语", "双语", "多语种", "外语", "语言", "语言范围"),
     "C_SPEAKER": ("说话人", "发言人", "发言者", "人物区分", "人物标签", "多人发言", "区分", "真实姓名", "真实身份"),
     "C_TIME": ("时间戳", "时间位置", "时间标记", "回听", "回查", "定位", "原录音", "开头反复"),
     "C_OFFLINE": ("离线", "本地", "不上传", "联网", "在线", "云端", "联网要求"),
     "C_RETENTION": ("保留", "留存", "删除", "提前删除", "手动删除", "到期", "保存期限", "临时保存", "归档", "清理"),
     "C_CONSENT": ("授权", "同意", "用途", "代办", "参会人员", "安全认证", "合规"),
     "C_SEATS": ("席位", "协作", "多人", "单人", "登录", "几人", "团队", "分工", "使用席位"),
-    "C_ROLES": ("权限", "角色", "所有者", "管理员", "编辑者", "审核者", "只读者", "查看", "编辑权限", "只读"),
+    "C_ROLES": ("权限", "角色", "所有者", "管理员", "归档员", "编辑者", "审核者", "只读者", "查看", "编辑权限", "只读"),
     "C_HUMAN": ("人工校对", "校对", "人工核对", "复核", "核对", "准确率", "金额", "日期", "姓名", "会议结论"),
     "C_GLOSSARY": ("专有名词", "名词表", "词表", "词目", "术语", "缩写", "项目名称", "产品缩写", "同音词"),
-    "C_AUTO": ("摘要", "行动项", "待办", "决议", "纪要", "翻译", "草稿", "自动生成"),
+    "C_AUTO": ("摘要", "行动项", "待办", "决议", "决议草稿", "纪要", "翻译", "草稿", "自动生成"),
 }
 
 
@@ -142,9 +142,9 @@ class _BM25Index:
 
 
 class MultiRetriever:
-    """四引擎融合检索器：支持按指定模式（hybrid_rrf / bm25_full / bm25_head512 / chunk_max）召回。"""
+    """六路融合检索器 v3.0：支持 hybrid_rrf / bm25_full / bm25_head512 / chunk_max / tfidf_full / tfidf_head512。"""
 
-    MODES = ("hybrid_rrf", "bm25_full", "bm25_head512", "chunk_max")
+    MODES = ("hybrid_rrf", "bm25_full", "bm25_head512", "chunk_max", "tfidf_full", "tfidf_head512")
 
     def __init__(self, docs: list[dict]):
         self.docs = docs
@@ -159,7 +159,8 @@ class MultiRetriever:
         self.idx_full = _BM25Index(full_toks, k1=1.5, b=0.75)
 
         # 2. 前 512 字截断 BM25 (模拟 512-token embedding / 强首部权重)
-        head_toks = [tokenize_lexical(nonspace_head(d["content"], 512)) for d in docs]
+        head_texts = [nonspace_head(d["content"], 512) for d in docs]
+        head_toks = [tokenize_lexical(ht) for ht in head_texts]
         self.idx_head = _BM25Index(head_toks, k1=1.4, b=0.50)
 
         # 3. 段落分块 BM25 (模拟 Chunked RAG)
@@ -173,16 +174,39 @@ class MultiRetriever:
             self.doc_chunk_ids.append(cids)
         self.idx_chunk = _BM25Index(chunk_toks, k1=1.4, b=0.60)
 
-        # 4. 概念语义余弦相似度（模拟 Dense Embedding 语义覆盖）
+        # 4. 概念语义余弦相似度
         self.doc_concepts = [extract_concepts(d["content"]) for d in docs]
         self.doc_concept_norms = [
             math.sqrt(sum(v * v for v in c.values())) or 1.0 for c in self.doc_concepts
         ]
-        # 概念 IDF（降低所有文档都有的基础概念权重，突出差异化概念）
         self.c_df: Counter = Counter()
         for c in self.doc_concepts:
             for k in c:
                 self.c_df[k] += 1
+
+        # 5 & 6. 字符 2-3gram Sublinear TF-IDF Cosine（全文 + 前512字截断，更真实模拟 Dense 语义密度与竖线/冗长稀释）
+        self._tfidf_full_vec = None
+        self._tfidf_full_mat = None
+        self._tfidf_head_vec = None
+        self._tfidf_head_mat = None
+        try:
+            from sklearn.feature_extraction.text import TfidfVectorizer
+            raw_full = [d["content"] or "" for d in docs]
+            self._tfidf_full_vec = TfidfVectorizer(analyzer="char", ngram_range=(2, 3), sublinear_tf=True)
+            self._tfidf_full_mat = self._tfidf_full_vec.fit_transform(raw_full)
+            self._tfidf_head_vec = TfidfVectorizer(analyzer="char", ngram_range=(2, 3), sublinear_tf=True)
+            self._tfidf_head_mat = self._tfidf_head_vec.fit_transform(head_texts)
+        except Exception:
+            pass
+
+    def _score_tfidf(self, query_text: str, head: bool = False) -> list[float]:
+        vec = self._tfidf_head_vec if head else self._tfidf_full_vec
+        mat = self._tfidf_head_mat if head else self._tfidf_full_mat
+        if vec is None or mat is None:
+            return self.idx_head.score_all(tokenize_lexical(query_text)) if head else self.idx_full.score_all(tokenize_lexical(query_text))
+        qv = vec.transform([query_text or ""])
+        sims = (mat @ qv.T).toarray().ravel()
+        return [float(x) for x in sims]
 
     def _score_chunk_max(self, q_tokens: list[str]) -> list[float]:
         ch_scores = self.idx_chunk.score_all(q_tokens)
@@ -231,19 +255,29 @@ class MultiRetriever:
         if mode == "chunk_max":
             ranked = self._rank_from_scores(self._score_chunk_max(q_tokens))
             return [(self.docs[i], round(s, 4)) for i, s in ranked[:top_k]]
+        if mode == "tfidf_full":
+            ranked = self._rank_from_scores(self._score_tfidf(query_text, head=False))
+            return [(self.docs[i], round(s, 4)) for i, s in ranked[:top_k]]
+        if mode == "tfidf_head512":
+            ranked = self._rank_from_scores(self._score_tfidf(query_text, head=True))
+            return [(self.docs[i], round(s, 4)) for i, s in ranked[:top_k]]
 
-        # 默认：hybrid_rrf（四路 RRF 融合：全文 BM25 + 分块 Max + 首部 512 + 概念语义）
+        # 默认：hybrid_rrf v3.0（六路 RRF 融合：全文BM25 + 分块Max + TF-IDF全文余弦 + TF-IDF首512截断 + 首部BM25 + 概念语义）
         r_full = self._rank_from_scores(self.idx_full.score_all(q_tokens))
         r_head = self._rank_from_scores(self.idx_head.score_all(q_tokens))
         r_chunk = self._rank_from_scores(self._score_chunk_max(q_tokens))
         r_sem = self._rank_from_scores(self._score_concept_sim(query_text))
+        r_tf_full = self._rank_from_scores(self._score_tfidf(query_text, head=False))
+        r_tf_head = self._rank_from_scores(self._score_tfidf(query_text, head=True))
 
         rrf_k = 12.0
         weights = (
-            (r_full, 0.35),
-            (r_chunk, 0.30),
-            (r_head, 0.20),
-            (r_sem, 0.15),
+            (r_full, 0.25),
+            (r_chunk, 0.25),
+            (r_tf_full, 0.20),
+            (r_tf_head, 0.15),
+            (r_head, 0.10),
+            (r_sem, 0.05),
         )
         fused = defaultdict(float)
         for rlist, w in weights:
