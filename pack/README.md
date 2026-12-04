@@ -14,16 +14,23 @@
 |---|---|---|---|---|---|
 | t1 | `drafts/final_t1.txt` | 1689 | 62.01（dev）/ 52.25（official） | 74.41 / 62.70 | 召回 100%，已到瓶颈 |
 | t2 | `drafts/final_t2.txt` | 3516 | 65.25 | 78.30 | delivery / collaboration 仍弱 |
-| t3 | `drafts/t3_v0.txt` | 3204 | 未评测 | — | **优先做这个** |
+| t3 | `drafts/final_t3.txt` | 3482 | 84.94（v0 基线，样本不全） | 101.93（v0） | v5g 前 512 字锚词重构，dev 六引擎近满分，**待补 LLM 审核** |
 
-`answer.zip` 是当前可用提交包（t1 + t2）。
+`answer.zip` 是当前可用提交包（t1 + t2）；t3 未到发布点，暂不入包。
+`drafts/t3_v0.txt` 保留为已通过 `allow` 的回退版（**审核不过就回退这一版**）。
+仓库 `drafts/t3/t3_v4.txt` 是上一轮定稿。
+
+> 当前阻塞：评测 API 余额耗尽（HTTP 402），`gate` 完整审核与 `arena` 跑不了。
+> 零成本链路（硬核验 + 六引擎检索审计 + 官方 30 题基准）仍可正常使用。
 
 ## 3. 目录
 
 ```
 facts/     t1/t2/t3 的 16 条事实 + 原始介绍（改文案的唯一依据）
-drafts/    t1/t2 定稿，t3 原始版
+drafts/    t1/t2/t3 定稿 + t3_v0 基线
 docs/      单片风格对比.md（历史最优架构结论）、优化方法.md（怎么做）
+patches/   tfidf_zero_dep_fallback.patch（v3.0 六引擎修复，见第 6 节）
+tools/     t3_head_v5.py（第 2 轮八个候选的可复现生成脚本）
 answer.zip 当前提交包
 ```
 
@@ -45,15 +52,37 @@ cp .eval_env.example.json .eval_env.json   # 填自己的 key
 ## 5. 一轮完整流程
 
 ```bash
-# 零成本：召回审计，先看漏在哪
+# 零成本：六引擎召回审计（T3 的 dev 只有 12 题，别写 18）
 python eval_local/arena_platform.py retrieval-audit --product t3 \
-  --files drafts/t3_v0.txt --split dev --queries 18 --crowd-size 300 --retrieve-k 10
+  --files drafts/final_t3.txt --split dev --queries 12 --crowd-size 300 --retrieve-k 10
 
-# 改完再跑一次，召回上去了再花 API
-python eval_local/arena_platform.py gate --product t3 --file drafts/t3_v1.txt
+# 改完再跑一次，六引擎都稳了再花 API
+python eval_local/arena_platform.py gate --product t3 --file drafts/final_t3.txt
 python eval_local/arena_platform.py arena --product t3 \
-  --files drafts/t3_v1.txt drafts/t3_v0.txt --split dev --queries 12 --perms 2 \
-  --pool-mode realistic --workers 4
+  --files drafts/final_t3.txt --split blind --queries 12 --perms 2 \
+  --pool-mode realistic --judge-mode ensemble --workers 4
 ```
 
-`retrieval-audit` 不花 API，先把它刷到 90% 以上再跑 arena。
+`retrieval-audit` 不花 API，先看六列里最弱的那一列，别只盯 `hybrid_rrf`。
+
+## 6. v3.0 平台必读
+
+新版 `retriever.py` 的 TF-IDF 依赖 sklearn；若本机没装，代码会**静默降级成 BM25**，
+「六引擎」实际只有四路，且 `hybrid_rrf` 里 35% 的 TF-IDF 权重变成 BM25 重复计三次。
+先确认六列数字是否两两相同，若相同则应用 `patches/tfidf_zero_dep_fallback.patch`
+（纯标准库实现，无需装包）：
+
+```bash
+git apply patches/tfidf_zero_dep_fallback.patch
+```
+
+已验证的有效策略：**不增不减、只把措辞换成查询原词**（等长锚词替换）。
+加「核心规格速览」和纯压缩在 t3 上都是负收益。
+
+第 2 轮结论（详见 `docs/T3_BUILD.md` 第六节）：**头部 512 字窗口是性价比最高的改动位置**。
+只换标题 + 定位段、表格与问答逐字节不动，16 条事实天然保留；
+把 289 字抽象定位段改成查询原词密集版后，dev 六引擎 `hybrid` 91.7→100%、
+`tfidf_head512` 16.7→75.0%。但压缩定位段、把事实行挤进头部都是负收益，
+`head512_facts` 低也不代表差（head512 只管 Stage-1 排序，评委读整篇）。
+生成脚本见 `tools/t3_head_v5.py`；改完必须跑 blind / official / 官方真实 30 题
+三组交叉验证，dev 的满分含过拟合（`leak_ratio` 会从 0.57 升到 0.64）。

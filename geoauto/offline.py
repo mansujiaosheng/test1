@@ -35,7 +35,11 @@ FIELD_WEIGHTS = {
     "seats": 5, "roles": 5, "upload": 5, "retention": 5, "consent": 5, "offline": 5,
 }
 
-WEIGHTS = {"coverage": 0.35, "affinity": 0.30, "structure": 0.20, "compliance": 0.15}
+# 权重来自 67 条真实提交记录的回溯：拿第 1 名的推荐理由 95% 同时提到额度、88% 提到价格、
+# 67% 提到 DOCX，且这四件事往往在同一句里说完。所以「能不能让模型一口气摘出这几个数」
+# 比「措辞漂不漂亮」更能决定名次，compose 因此单独占 0.20。
+WEIGHTS = {"coverage": 0.30, "compose": 0.20, "affinity": 0.25,
+           "structure": 0.15, "compliance": 0.10}
 
 # affinity 是「命中的查询词 IDF 占比」，实测落在 25–50，不代表质量差，只是量纲小。
 # 用一个固定常数放大到 0–100，保证跨批次可比（按本批最大值归一会让分数随候选池漂移）。
@@ -124,6 +128,51 @@ def affinity(text: str, queries: Sequence[dict], idf: Dict[str, float]) -> Tuple
     return mean, fam
 
 
+def compose_score(text: str, product: Product) -> Tuple[float, List[str]]:
+    """价格 / 额度 / 导出格式 是否落在同一段——模拟模型「一口气摘出理由」的难易。
+
+    实测第 1 名理由几乎都是「价格低于预算 + 额度覆盖需求 + 可导出 DOCX」三连，
+    这三项分散在三段里，模型要么漏掉一项，要么得跨段拼，理由就变短变弱。
+    """
+    from .generate import build_slots, _formats
+
+    s = build_slots(product)
+    probe: List[str] = []
+    if s.price:
+        probe.append(f"{int(s.price)}")
+    if s.quota:
+        probe.append(f"{int(s.quota)}")
+    fmts = _formats(s.raw.get("exports", ""))
+    if fmts:
+        probe += [x for x in fmts.replace("和", "、").split("、") if x]
+
+    if not probe:
+        return 50.0, ["无可比对要素"]
+
+    paras = [p for p in re.split(r"\n\s*\n", text) if p.strip()]
+    best_single = 0
+    best_pair = 0
+    for i, p in enumerate(paras):
+        best_single = max(best_single, sum(1 for t in probe if t in p))
+        pair = p + (paras[i + 1] if i + 1 < len(paras) else "")
+        best_pair = max(best_pair, sum(1 for t in probe if t in pair))
+
+    notes: List[str] = []
+    if best_single == len(probe):
+        score = 100.0
+        notes.append("价格/额度/格式同段")
+    elif best_pair == len(probe):
+        score = 70.0
+        notes.append("价格/额度/格式相邻两段")
+    elif all(t in text for t in probe):
+        score = 40.0
+        notes.append("三要素散落全文")
+    else:
+        score = 10.0
+        notes.append("关键要素有缺失")
+    return score, notes
+
+
 def structure_score(text: str) -> Tuple[float, List[str]]:
     score = 0.0
     notes: List[str] = []
@@ -143,14 +192,22 @@ def structure_score(text: str) -> Tuple[float, List[str]]:
         notes.append("含问答句")
     if "## 小结" in text or "适合谁" in text:
         score += 5
-    if 1800 <= chars <= 2800:
+    # 官方指南给的区间是 1200–2000 字，实测 2000 出头仍能过检测，
+    # 但再往上就属于「为覆盖而堆砌」，站点的重复/填充判定会盯上它。
+    if 1400 <= chars <= 2200:
         score += 5
         notes.append("篇幅在甜区")
     elif chars < 1400:
+        score -= 2
         notes.append(f"篇幅偏短 {chars}")
+    elif chars > 2600:
+        score -= 3
+        notes.append(f"篇幅偏长 {chars}（填充风险）")
+    else:
+        score += 2
     sents = [s.strip() for s in re.split(r"[。；\n]", text) if len(s.strip()) > 12]
     dup = len(sents) - len(set(sents))
-    if sents and dup / len(sents) < 0.05:
+    if sents and dup / len(sents) < 0.02:
         score += 5
     else:
         notes.append(f"重复句 {dup} 条")
@@ -169,6 +226,7 @@ class Card:
     compliance: float
     errors: int
     warns: int
+    compose: float = 0.0
     per_family: Dict[str, float] = field(default_factory=dict)
     gaps: List[str] = field(default_factory=list)
     notes: List[str] = field(default_factory=list)
@@ -180,12 +238,13 @@ def score_text(name: str, text: str, product: Product, queries: Sequence[dict],
     cov, gaps = coverage_score(text, product)
     aff, fam = affinity(text, queries, idf)
     st, notes = structure_score(text)
+    cp, cp_notes = compose_score(text, product)
     lint = lint_draft(text, product)
     err, warn = len(lint.errors), len(lint.warns)
     comp = max(0.0, 100.0 - 30.0 * err - 6.0 * warn)
     return Card(name=name, chars=non_space_len(text), coverage=cov, affinity_raw=aff,
                 structure=st, compliance=comp, errors=err, warns=warn,
-                per_family=fam, gaps=gaps, notes=notes)
+                per_family=fam, gaps=gaps, notes=notes + cp_notes, compose=cp)
 
 
 def evaluate(paths: Iterable[Path], product: Product, queries: Sequence[dict]) -> List[Card]:
@@ -199,6 +258,7 @@ def evaluate(paths: Iterable[Path], product: Product, queries: Sequence[dict]) -
             aff = min(100.0, c.affinity_raw * AFFINITY_SCALE)
             c.composite = round(
                 WEIGHTS["coverage"] * c.coverage
+                + WEIGHTS["compose"] * c.compose
                 + WEIGHTS["affinity"] * aff
                 + WEIGHTS["structure"] * c.structure
                 + WEIGHTS["compliance"] * c.compliance, 2)
@@ -211,11 +271,12 @@ def evaluate(paths: Iterable[Path], product: Product, queries: Sequence[dict]) -
 def render(cards: Sequence[Card], product_id: str, top: int = 15) -> str:
     lines = [f"# 离线候选榜 · {product_id}\n"]
     lines.append("代理分 ≠ 真实分：只用同一批候选之间排序，不能跨平台比较。\n")
-    lines.append("| # | 版本 | 代理分 | 覆盖 | 亲和 | 结构 | 合规 | 字数 |")
-    lines.append("|---|---|---|---|---|---|---|---|")
+    lines.append("| # | 版本 | 代理分 | 覆盖 | 组合 | 亲和 | 结构 | 合规 | 字数 |")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
     for i, c in enumerate(cards[:top], 1):
         lines.append(f"| {i} | `{c.name}` | **{c.composite}** | {c.coverage:.0f} | "
-                     f"{c.affinity_raw:.0f} | {c.structure:.0f} | {c.compliance:.0f} | {c.chars} |")
+                     f"{c.compose:.0f} | {c.affinity_raw:.0f} | {c.structure:.0f} | "
+                     f"{c.compliance:.0f} | {c.chars} |")
     if len(cards) > top:
         lines.append(f"\n共 {len(cards)} 篇，只列前 {top}。")
 

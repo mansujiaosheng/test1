@@ -53,3 +53,6 @@ state/state.json
 .github-pr-body.md
 *.bundle
 *.patch
+# 例外：交付给其他 agent 的 v3.0 六引擎修复补丁必须入库
+!docs/patches/tfidf_zero_dep_fallback.patch
+!pack/patches/tfidf_zero_dep_fallback.patch

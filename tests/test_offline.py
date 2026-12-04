@@ -3,7 +3,9 @@ import unittest
 from pathlib import Path
 
 from geoauto.facts import non_space_len
-from geoauto.generate import Knobs, all_combos, assemble, build_slots, stable_seed
+from geoauto.generate import (
+    FRAMINGS, Knobs, all_combos, assemble, build_slots, sentence_ok, stable_seed,
+)
 from geoauto.loaders import load_public
 from geoauto.offline import affinity, build_idf, coverage_score, structure_score
 
@@ -27,7 +29,41 @@ class TestGenerate(unittest.TestCase):
         self.assertEqual(assemble(self.p01, k), assemble(self.p01, k))
 
     def test_all_combos_bounded(self):
-        self.assertEqual(len(all_combos()), 108)
+        # 5 旋钮 108 组 + pack 2 + framing 4 = 864；只锁数量级，加旋钮不必改测试
+        combos = all_combos()
+        self.assertGreaterEqual(len(combos), 108)
+        self.assertEqual(len({k.key() for k in combos}), len(combos), "旋钮组合 key 有重复")
+        self.assertTrue(all(k.framing in FRAMINGS for k in combos))
+
+    def test_framing_sections_present(self):
+        base = Knobs(order="fact", summary="dense", scenarios=1)
+        plain = assemble(self.p01, base)
+        both = assemble(self.p01, Knobs(order="fact", summary="dense",
+                                        scenarios=1, framing="both"))
+        self.assertNotIn("## 规格一览", plain)
+        self.assertIn("## 规格一览", both)
+        self.assertIn("## 挑选这类服务", both)
+        self.assertIn("| 转写额度 | 600 分钟 |", both)
+
+    def test_library_sentence_audit(self):
+        ok, _ = sentence_ok("上传前先确认授权由谁负责，录音涉及第三方时由上传人取得同意。")
+        self.assertTrue(ok)
+        for bad in (
+            "第四个同事要接入就得共用账号",
+            "按时间戳几秒钟就能定位到原话",
+            "转写效率大幅提升",
+            "闭眼入这个套餐",
+        ):
+            self.assertFalse(sentence_ok(bad)[0], f"危险句漏过审查：{bad}")
+
+    def test_dedupe_removes_repeated_sentences(self):
+        k = Knobs(order="fact", summary="dense", scenarios=2, framing="both")
+        text = assemble(self.p01, k)
+        import re
+        from collections import Counter
+        sents = [s.strip() for s in re.split(r"[。；\n]", text) if len(s.strip()) > 12]
+        dup = sum(n - 1 for n in Counter(sents).values() if n > 1)
+        self.assertLessEqual(dup, 2, f"重复句过多：{dup}")
 
     def test_length_within_budget(self):
         for k in all_combos()[:12]:

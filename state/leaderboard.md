@@ -2,36 +2,36 @@
 
 代理分 ≠ 真实分：只用同一批候选之间排序，不能跨平台比较。
 
-| # | 版本 | 代理分 | 覆盖 | 亲和 | 结构 | 合规 | 字数 |
-|---|---|---|---|---|---|---|---|
-| 1 | `p01_fact-compare-s1-summary-task` | **94.6** | 100 | 39 | 100 | 94 | 2101 |
-| 2 | `p01_fact-dense-s1-fit-category` | **94.15** | 100 | 38 | 100 | 94 | 2081 |
-| 3 | `p01_fact-task-s1-summary-task` | **94.13** | 100 | 38 | 100 | 94 | 2095 |
-| 4 | `p01_fact-compare-s1-fit-category` | **93.99** | 100 | 38 | 100 | 94 | 2068 |
-| 5 | `p01_fact-dense-s1-summary-category` | **93.95** | 100 | 38 | 100 | 94 | 2096 |
-| 6 | `p01_fact-dense-s1-fit-task` | **93.88** | 100 | 38 | 100 | 94 | 2081 |
-| 7 | `p01_fact-dense-s1-summary-task` | **93.54** | 100 | 37 | 100 | 94 | 2083 |
-| 8 | `p01_task-task-s1-fit-task` | **93.5** | 100 | 37 | 100 | 94 | 1985 |
-| 9 | `p01_fact-dense-s1-fit-task_o1` | **93.14** | 100 | 36 | 100 | 94 | 1994 |
-| 10 | `p01_fact-compare-s2-fit-task` | **93.12** | 100 | 40 | 88 | 94 | 2575 |
-| 11 | `p01_fact-task-s1-summary-task_o2` | **93.09** | 100 | 36 | 100 | 94 | 1983 |
-| 12 | `p01_fact-task-s1-summary-category_o1` | **93.04** | 100 | 36 | 100 | 94 | 1969 |
+| # | 版本 | 代理分 | 覆盖 | 组合 | 亲和 | 结构 | 合规 | 字数 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `p01_fact-compare-s2-summary-task-split-table` | **97.17** | 100 | 100 | 43 | 92 | 94 | 2542 |
+| 2 | `p01_fact-compare-s2-fit-category-split-table` | **97.09** | 100 | 100 | 43 | 92 | 94 | 2581 |
+| 3 | `p01_fact-compare-s2-fit-task-split-table` | **96.86** | 100 | 100 | 43 | 92 | 94 | 2539 |
+| 4 | `p01_fact-task-s2-summary-task-split-table` | **96.81** | 100 | 100 | 43 | 92 | 94 | 2560 |
+| 5 | `p01_fact-dense-s1-summary-category-split-both` | **96.71** | 100 | 100 | 43 | 92 | 94 | 2539 |
+| 6 | `p01_fact-dense-s2-fit-task-split-table` | **96.62** | 100 | 100 | 42 | 92 | 94 | 2560 |
+| 7 | `p01_fact-task-s2-summary-category-split-table` | **96.59** | 100 | 100 | 42 | 92 | 94 | 2545 |
+| 8 | `p01_fact-dense-s2-summary-task-split-table` | **96.54** | 100 | 100 | 42 | 92 | 94 | 2559 |
+| 9 | `p01_task-task-s2-summary-task-split-table` | **96.52** | 100 | 100 | 42 | 92 | 94 | 2434 |
+| 10 | `p01_fact-dense-s2-summary-category-split-table` | **96.47** | 100 | 100 | 42 | 92 | 94 | 2515 |
+| 11 | `p01_fact-task-s2-fit-category-split-table` | **96.44** | 100 | 100 | 42 | 92 | 94 | 2544 |
+| 12 | `p01_fact-task-s2-fit-task-split-table` | **96.39** | 100 | 100 | 42 | 92 | 94 | 2549 |
 
-共 321 篇，只列前 12。
+共 865 篇，只列前 12。
 
 ## 前 5 名的分族亲和（越高越贴该族问法）
 
 | 版本 | budget | collaboration | delivery | language | privacy | speakers |
 |---|---|---|---|---|---|---|
-| `p01_fact-compare-s1-summary-task` | 34 | 35 | 47 | 42 | 39 | 36 |
-| `p01_fact-dense-s1-fit-category` | 33 | 37 | 45 | 40 | 39 | 34 |
-| `p01_fact-task-s1-summary-task` | 35 | 33 | 43 | 44 | 40 | 33 |
-| `p01_fact-compare-s1-fit-category` | 35 | 34 | 43 | 41 | 39 | 35 |
-| `p01_fact-dense-s1-summary-category` | 32 | 31 | 46 | 41 | 38 | 38 |
+| `p01_fact-compare-s2-summary-task-split-table` | 42 | 41 | 46 | 47 | 46 | 39 |
+| `p01_fact-compare-s2-fit-category-split-table` | 42 | 41 | 45 | 46 | 46 | 40 |
+| `p01_fact-compare-s2-fit-task-split-table` | 42 | 39 | 44 | 46 | 45 | 40 |
+| `p01_fact-task-s2-summary-task-split-table` | 40 | 43 | 44 | 45 | 46 | 40 |
+| `p01_fact-dense-s1-summary-category-split-both` | 40 | 41 | 44 | 48 | 45 | 37 |
 
-## 第一名诊断：`p01_fact-compare-s1-summary-task`
+## 第一名诊断：`p01_fact-compare-s2-summary-task-split-table`
 
 - 摘要含价格/额度
 - 含问答句
-- 篇幅在甜区
-- 最弱两族：budget 34、collaboration 35
+- 价格/额度/格式同段
+- 最弱两族：speakers 39、collaboration 41

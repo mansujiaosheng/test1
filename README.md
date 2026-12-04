@@ -207,3 +207,5 @@ tests/                离线单测
 - [docs/GEO写作指南.md](docs/GEO写作指南.md) —— 论文方法到写作动作的映射
 - [docs/AI_ENUM_PROMPT.md](docs/AI_ENUM_PROMPT.md) —— 让模型批量产候选稿的提示词模板
 - [docs/OFFLINE_LOOP.md](docs/OFFLINE_LOOP.md) —— 不提交也能迭代的离线循环与校准方法
+- [docs/real_data.md](docs/real_data.md) —— 67 条真实提交记录挖出的规律
+- [docs/PATTERNS.md](docs/PATTERNS.md) —— 提分规律总表（真实数据 + 离线验证互相印证）

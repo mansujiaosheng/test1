@@ -1,0 +1,3547 @@
+{
+  "best": "p01_fact-compare-s2-summary-task-split-table",
+  "composite": 97.17,
+  "evaluated": 885,
+  "cards": [
+    {
+      "name": "p01_fact-compare-s2-summary-task-split-table",
+      "composite": 97.17
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-split-table",
+      "composite": 97.09
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-split-table",
+      "composite": 96.86
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-split-table",
+      "composite": 96.81
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-split-both",
+      "composite": 96.71
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-split-table",
+      "composite": 96.62
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-split-table",
+      "composite": 96.59
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-split-table",
+      "composite": 96.54
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-split-table",
+      "composite": 96.52
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-split-table",
+      "composite": 96.47
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-split-table",
+      "composite": 96.44
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-split-table",
+      "composite": 96.39
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-grouped-table",
+      "composite": 96.3
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-split-table",
+      "composite": 96.29
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-split-table",
+      "composite": 96.29
+    },
+    {
+      "name": "fused_best_P01",
+      "composite": 96.29
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-split-both",
+      "composite": 96.14
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-split-table",
+      "composite": 96.14
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-split-both",
+      "composite": 96.12
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-split-table",
+      "composite": 96.1
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-split-table",
+      "composite": 96.07
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-split-table",
+      "composite": 96.0
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-split-both",
+      "composite": 95.99
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-split-table",
+      "composite": 95.98
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-split-both",
+      "composite": 95.97
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-split-table",
+      "composite": 95.94
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-grouped-table",
+      "composite": 95.94
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-split-table",
+      "composite": 95.92
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-split-both",
+      "composite": 95.9
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-split-table",
+      "composite": 95.9
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-split-both",
+      "composite": 95.84
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-split-table",
+      "composite": 95.84
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-split-both",
+      "composite": 95.83
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-grouped-table",
+      "composite": 95.82
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-split-both",
+      "composite": 95.8
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-split-table",
+      "composite": 95.8
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-split-table",
+      "composite": 95.79
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-split-table",
+      "composite": 95.78
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-split-table",
+      "composite": 95.78
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-split-both",
+      "composite": 95.77
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-split-table",
+      "composite": 95.77
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-grouped-table",
+      "composite": 95.77
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-grouped-table",
+      "composite": 95.77
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-split-table",
+      "composite": 95.75
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-split-table",
+      "composite": 95.75
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-split-table",
+      "composite": 95.74
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-split-both",
+      "composite": 95.73
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-split-table",
+      "composite": 95.73
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-grouped-table",
+      "composite": 95.71
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-split-both",
+      "composite": 95.69
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-grouped-both",
+      "composite": 95.69
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-grouped-table",
+      "composite": 95.67
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-split-table",
+      "composite": 95.65
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-split-both",
+      "composite": 95.64
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-grouped-table",
+      "composite": 95.64
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-grouped-table",
+      "composite": 95.6
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-split-table",
+      "composite": 95.54
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-grouped-table",
+      "composite": 95.54
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-grouped-table",
+      "composite": 95.51
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-grouped-both",
+      "composite": 95.49
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-split-both",
+      "composite": 95.48
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-grouped-table",
+      "composite": 95.47
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-grouped-both",
+      "composite": 95.44
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-split-both",
+      "composite": 95.44
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-grouped-both",
+      "composite": 95.43
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-split-both",
+      "composite": 95.43
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-split-both",
+      "composite": 95.41
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-grouped-table",
+      "composite": 95.41
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-split-table",
+      "composite": 95.41
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-grouped-table",
+      "composite": 95.41
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-split-table",
+      "composite": 95.39
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-grouped-both",
+      "composite": 95.38
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-split-both",
+      "composite": 95.38
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-split-both",
+      "composite": 95.37
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-grouped-both",
+      "composite": 95.37
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-split-both",
+      "composite": 95.36
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-split-table",
+      "composite": 95.36
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-grouped-table",
+      "composite": 95.36
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-split-table",
+      "composite": 95.34
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-grouped-table",
+      "composite": 95.34
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-grouped-both",
+      "composite": 95.33
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-grouped-both",
+      "composite": 95.33
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-split-table",
+      "composite": 95.32
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-split-both",
+      "composite": 95.32
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-grouped-both",
+      "composite": 95.32
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-grouped-both",
+      "composite": 95.31
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-split-both",
+      "composite": 95.29
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-grouped-both",
+      "composite": 95.28
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-grouped-table",
+      "composite": 95.27
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-split-both",
+      "composite": 95.24
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-split-table",
+      "composite": 95.24
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-split-table",
+      "composite": 95.24
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-grouped-both",
+      "composite": 95.21
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-grouped-both",
+      "composite": 95.21
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-grouped-both",
+      "composite": 95.16
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-split-both",
+      "composite": 95.15
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-grouped-both",
+      "composite": 95.14
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-split-both",
+      "composite": 95.14
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-split-table",
+      "composite": 95.13
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-split-both",
+      "composite": 95.13
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-split-table",
+      "composite": 95.12
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-split-table",
+      "composite": 95.12
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-split-table",
+      "composite": 95.1
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-split-both",
+      "composite": 95.1
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-split-both",
+      "composite": 95.1
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-grouped-table",
+      "composite": 95.1
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-split-none",
+      "composite": 95.08
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-split-both",
+      "composite": 95.08
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-grouped-both",
+      "composite": 95.08
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-grouped-table",
+      "composite": 95.08
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-split-both",
+      "composite": 95.07
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-grouped-table",
+      "composite": 95.05
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-split-both",
+      "composite": 95.04
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-split-table",
+      "composite": 95.04
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-grouped-both",
+      "composite": 95.04
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-grouped-both",
+      "composite": 95.04
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-grouped-table",
+      "composite": 95.01
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-split-table",
+      "composite": 95.01
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-split-both",
+      "composite": 95.01
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-split-both",
+      "composite": 95.0
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-split-table",
+      "composite": 95.0
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-grouped-table",
+      "composite": 94.99
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-split-both",
+      "composite": 94.99
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-split-table",
+      "composite": 94.98
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-grouped-both",
+      "composite": 94.98
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-grouped-both",
+      "composite": 94.98
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-split-both",
+      "composite": 94.97
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-split-table",
+      "composite": 94.96
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-grouped-both",
+      "composite": 94.95
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-split-both",
+      "composite": 94.94
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-grouped-both",
+      "composite": 94.94
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-grouped-both",
+      "composite": 94.93
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-grouped-table",
+      "composite": 94.92
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-grouped-table",
+      "composite": 94.91
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-split-both",
+      "composite": 94.91
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-grouped-table",
+      "composite": 94.89
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-split-both",
+      "composite": 94.89
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-grouped-both",
+      "composite": 94.88
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-split-both",
+      "composite": 94.87
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-split-both",
+      "composite": 94.86
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-split-both",
+      "composite": 94.86
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-grouped-table",
+      "composite": 94.86
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-split-none",
+      "composite": 94.86
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-split-table",
+      "composite": 94.86
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-grouped-table",
+      "composite": 94.85
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-grouped-both",
+      "composite": 94.84
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-grouped-table",
+      "composite": 94.83
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-split-both",
+      "composite": 94.82
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-grouped-table",
+      "composite": 94.81
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-grouped-both",
+      "composite": 94.8
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-grouped-table",
+      "composite": 94.8
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-grouped-table",
+      "composite": 94.79
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-grouped-both",
+      "composite": 94.79
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-split-none",
+      "composite": 94.78
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-grouped-both",
+      "composite": 94.77
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-split-both",
+      "composite": 94.77
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-split-both",
+      "composite": 94.76
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-split-both",
+      "composite": 94.76
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-grouped-table",
+      "composite": 94.76
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-split-both",
+      "composite": 94.73
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-grouped-both",
+      "composite": 94.73
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-split-both",
+      "composite": 94.71
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-split-both",
+      "composite": 94.7
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-split-both",
+      "composite": 94.7
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-grouped-both",
+      "composite": 94.7
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-grouped-none",
+      "composite": 94.69
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-grouped-both",
+      "composite": 94.69
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-split-both",
+      "composite": 94.68
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-split-both",
+      "composite": 94.67
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-split-table",
+      "composite": 94.67
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-grouped-none",
+      "composite": 94.66
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-grouped-table",
+      "composite": 94.66
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-split-both",
+      "composite": 94.66
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-grouped-table",
+      "composite": 94.66
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-grouped-both",
+      "composite": 94.65
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-grouped-both",
+      "composite": 94.65
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-grouped-both",
+      "composite": 94.65
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-grouped-table",
+      "composite": 94.64
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-split-both",
+      "composite": 94.63
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-split-none",
+      "composite": 94.62
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-split-both",
+      "composite": 94.61
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-grouped-none",
+      "composite": 94.6
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-split-both",
+      "composite": 94.6
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-split-both",
+      "composite": 94.6
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-grouped-none",
+      "composite": 94.56
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-grouped-both",
+      "composite": 94.56
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-grouped-both",
+      "composite": 94.56
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-grouped-table",
+      "composite": 94.55
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-split-both",
+      "composite": 94.54
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-split-both",
+      "composite": 94.54
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-split-none",
+      "composite": 94.53
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-grouped-both",
+      "composite": 94.53
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-grouped-both",
+      "composite": 94.51
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-split-none",
+      "composite": 94.5
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-split-both",
+      "composite": 94.5
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-split-both",
+      "composite": 94.5
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-split-both",
+      "composite": 94.49
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-split-both",
+      "composite": 94.49
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-grouped-none",
+      "composite": 94.47
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-split-none",
+      "composite": 94.47
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-split-both",
+      "composite": 94.47
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-grouped-both",
+      "composite": 94.47
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-split-both",
+      "composite": 94.46
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-grouped-both",
+      "composite": 94.46
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-split-both",
+      "composite": 94.46
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-grouped-both",
+      "composite": 94.46
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-grouped-table",
+      "composite": 94.45
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-grouped-both",
+      "composite": 94.45
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-grouped-table",
+      "composite": 94.42
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-grouped-table",
+      "composite": 94.42
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-grouped-both",
+      "composite": 94.42
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-split-both",
+      "composite": 94.41
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-grouped-both",
+      "composite": 94.41
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-split-both",
+      "composite": 94.41
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-grouped-both",
+      "composite": 94.4
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-split-both",
+      "composite": 94.38
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-grouped-table",
+      "composite": 94.37
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-split-both",
+      "composite": 94.37
+    },
+    {
+      "name": "p01_prose-s4-markdown-qa",
+      "composite": 94.37
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-split-both",
+      "composite": 94.36
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-grouped-table",
+      "composite": 94.34
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-grouped-both",
+      "composite": 94.34
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-split-none",
+      "composite": 94.33
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-grouped-table",
+      "composite": 94.32
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-grouped-table",
+      "composite": 94.32
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-grouped-table",
+      "composite": 94.31
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-split-none",
+      "composite": 94.31
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-grouped-none",
+      "composite": 94.31
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-grouped-table",
+      "composite": 94.3
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-split-none",
+      "composite": 94.29
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-grouped-both",
+      "composite": 94.29
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-split-both",
+      "composite": 94.29
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-grouped-both",
+      "composite": 94.27
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-split-both",
+      "composite": 94.27
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-grouped-both",
+      "composite": 94.25
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-split-both",
+      "composite": 94.25
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-split-both",
+      "composite": 94.24
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-split-none",
+      "composite": 94.22
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-grouped-none",
+      "composite": 94.2
+    },
+    {
+      "name": "p01_prose-s3-markdown-qa",
+      "composite": 94.2
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-split-table",
+      "composite": 94.17
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-split-both",
+      "composite": 94.17
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-grouped-none",
+      "composite": 94.15
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-split-table",
+      "composite": 94.15
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-split-none",
+      "composite": 94.13
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-split-criteria",
+      "composite": 94.12
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-split-table",
+      "composite": 94.1
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-grouped-both",
+      "composite": 94.09
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-grouped-table",
+      "composite": 94.09
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-grouped-table",
+      "composite": 94.09
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-split-both",
+      "composite": 94.09
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-grouped-table",
+      "composite": 94.07
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-split-both",
+      "composite": 94.06
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-split-both",
+      "composite": 94.05
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-grouped-table",
+      "composite": 94.04
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-split-both",
+      "composite": 94.04
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-grouped-none",
+      "composite": 94.03
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-split-none",
+      "composite": 94.02
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-grouped-table",
+      "composite": 94.02
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-grouped-table",
+      "composite": 94.02
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-grouped-table",
+      "composite": 94.02
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-split-none",
+      "composite": 94.01
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-split-none",
+      "composite": 94.01
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-grouped-table",
+      "composite": 93.99
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-split-criteria",
+      "composite": 93.99
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-split-table",
+      "composite": 93.98
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-grouped-criteria",
+      "composite": 93.96
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-grouped-none",
+      "composite": 93.95
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-grouped-none",
+      "composite": 93.95
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-grouped-table",
+      "composite": 93.94
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-split-none",
+      "composite": 93.94
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-grouped-table",
+      "composite": 93.94
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-split-criteria",
+      "composite": 93.93
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-grouped-table",
+      "composite": 93.92
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-grouped-table",
+      "composite": 93.92
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-grouped-none",
+      "composite": 93.92
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-split-table",
+      "composite": 93.91
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-grouped-both",
+      "composite": 93.91
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-split-none",
+      "composite": 93.9
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-grouped-table",
+      "composite": 93.89
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-grouped-none",
+      "composite": 93.89
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-split-table",
+      "composite": 93.88
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-split-both",
+      "composite": 93.88
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-split-none",
+      "composite": 93.88
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-split-none",
+      "composite": 93.86
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-split-table",
+      "composite": 93.86
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-grouped-both",
+      "composite": 93.86
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-split-both",
+      "composite": 93.86
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-split-both",
+      "composite": 93.86
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-split-both",
+      "composite": 93.86
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-grouped-both",
+      "composite": 93.85
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-grouped-table",
+      "composite": 93.85
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-grouped-table",
+      "composite": 93.85
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-grouped-none",
+      "composite": 93.83
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-split-table",
+      "composite": 93.82
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-grouped-both",
+      "composite": 93.82
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-split-both",
+      "composite": 93.82
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-grouped-table",
+      "composite": 93.82
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-grouped-table",
+      "composite": 93.81
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-grouped-table",
+      "composite": 93.8
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-split-table",
+      "composite": 93.8
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-split-none",
+      "composite": 93.8
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-grouped-none",
+      "composite": 93.8
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-grouped-both",
+      "composite": 93.79
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-grouped-table",
+      "composite": 93.79
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-grouped-table",
+      "composite": 93.79
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-grouped-none",
+      "composite": 93.79
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-split-none",
+      "composite": 93.79
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-grouped-both",
+      "composite": 93.78
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-grouped-both",
+      "composite": 93.78
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-split-table",
+      "composite": 93.78
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-grouped-table",
+      "composite": 93.78
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-grouped-table",
+      "composite": 93.78
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-split-none",
+      "composite": 93.77
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-grouped-table",
+      "composite": 93.77
+    },
+    {
+      "name": "p01_prose-s2-markdown-qa",
+      "composite": 93.77
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-grouped-none",
+      "composite": 93.76
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-split-none",
+      "composite": 93.76
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-split-table",
+      "composite": 93.76
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-grouped-both",
+      "composite": 93.75
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-grouped-criteria",
+      "composite": 93.75
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-grouped-both",
+      "composite": 93.74
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-grouped-table",
+      "composite": 93.74
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-grouped-none",
+      "composite": 93.74
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-split-table",
+      "composite": 93.73
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-split-none",
+      "composite": 93.73
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-split-table",
+      "composite": 93.73
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-grouped-table",
+      "composite": 93.73
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-split-criteria",
+      "composite": 93.71
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-grouped-both",
+      "composite": 93.69
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-grouped-both",
+      "composite": 93.69
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-grouped-both",
+      "composite": 93.69
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-split-criteria",
+      "composite": 93.69
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-grouped-table",
+      "composite": 93.69
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-grouped-none",
+      "composite": 93.69
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-split-table",
+      "composite": 93.68
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-split-both",
+      "composite": 93.66
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-split-none",
+      "composite": 93.66
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-grouped-both",
+      "composite": 93.65
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-split-table",
+      "composite": 93.65
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-split-criteria",
+      "composite": 93.64
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-grouped-both",
+      "composite": 93.64
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-grouped-table",
+      "composite": 93.64
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-grouped-none",
+      "composite": 93.64
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-grouped-table",
+      "composite": 93.64
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-split-criteria",
+      "composite": 93.63
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-grouped-none",
+      "composite": 93.63
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-split-table",
+      "composite": 93.63
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-split-table",
+      "composite": 93.63
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-split-table",
+      "composite": 93.62
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-grouped-both",
+      "composite": 93.61
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-split-table",
+      "composite": 93.61
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-split-table",
+      "composite": 93.6
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-grouped-both",
+      "composite": 93.59
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-grouped-table",
+      "composite": 93.59
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-grouped-both",
+      "composite": 93.59
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-grouped-table",
+      "composite": 93.59
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-grouped-table",
+      "composite": 93.59
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-grouped-none",
+      "composite": 93.58
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-split-none",
+      "composite": 93.58
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-grouped-criteria",
+      "composite": 93.58
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-grouped-table",
+      "composite": 93.57
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-grouped-both",
+      "composite": 93.57
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-grouped-table",
+      "composite": 93.57
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-split-table",
+      "composite": 93.57
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-split-table",
+      "composite": 93.56
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-grouped-both",
+      "composite": 93.55
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-grouped-none",
+      "composite": 93.54
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-grouped-both",
+      "composite": 93.54
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-grouped-table",
+      "composite": 93.54
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-grouped-table",
+      "composite": 93.52
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-grouped-table",
+      "composite": 93.52
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-split-table",
+      "composite": 93.52
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-grouped-none",
+      "composite": 93.51
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-split-criteria",
+      "composite": 93.5
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-grouped-none",
+      "composite": 93.48
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-split-none",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-split-table",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-grouped-table",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-grouped-both",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-grouped-both",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-split-table",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-grouped-none",
+      "composite": 93.47
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-grouped-table",
+      "composite": 93.46
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-split-table",
+      "composite": 93.45
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-grouped-both",
+      "composite": 93.45
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-split-none",
+      "composite": 93.44
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-split-table",
+      "composite": 93.43
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-grouped-none",
+      "composite": 93.43
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-split-table",
+      "composite": 93.43
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-grouped-both",
+      "composite": 93.42
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-grouped-none",
+      "composite": 93.41
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-grouped-both",
+      "composite": 93.41
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-grouped-none",
+      "composite": 93.4
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-grouped-both",
+      "composite": 93.39
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-grouped-table",
+      "composite": 93.39
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-grouped-none",
+      "composite": 93.38
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-split-table",
+      "composite": 93.38
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-grouped-criteria",
+      "composite": 93.37
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-grouped-table",
+      "composite": 93.37
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-split-none",
+      "composite": 93.36
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-split-table",
+      "composite": 93.35
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-grouped-none",
+      "composite": 93.35
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-split-none",
+      "composite": 93.34
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-grouped-table",
+      "composite": 93.34
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-grouped-none",
+      "composite": 93.34
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-split-criteria",
+      "composite": 93.33
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-split-none",
+      "composite": 93.33
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-grouped-both",
+      "composite": 93.33
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-split-table",
+      "composite": 93.32
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-split-none",
+      "composite": 93.32
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-grouped-both",
+      "composite": 93.31
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-split-table",
+      "composite": 93.3
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-split-criteria",
+      "composite": 93.3
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-split-none",
+      "composite": 93.29
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-split-none",
+      "composite": 93.28
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-grouped-none",
+      "composite": 93.28
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-split-none",
+      "composite": 93.28
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-split-none",
+      "composite": 93.26
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-grouped-table",
+      "composite": 93.26
+    },
+    {
+      "name": "p01_fact-task-s1-fit-category-grouped-none",
+      "composite": 93.25
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-split-both",
+      "composite": 93.25
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-grouped-criteria",
+      "composite": 93.25
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-split-none",
+      "composite": 93.24
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-grouped-criteria",
+      "composite": 93.23
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-split-table",
+      "composite": 93.22
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-split-table",
+      "composite": 93.22
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-grouped-criteria",
+      "composite": 93.21
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-grouped-table",
+      "composite": 93.21
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-split-criteria",
+      "composite": 93.2
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-split-table",
+      "composite": 93.19
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-grouped-both",
+      "composite": 93.18
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-grouped-both",
+      "composite": 93.18
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-split-table",
+      "composite": 93.17
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-grouped-both",
+      "composite": 93.14
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-grouped-both",
+      "composite": 93.13
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-split-criteria",
+      "composite": 93.12
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-split-both",
+      "composite": 93.12
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-split-table",
+      "composite": 93.1
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-category-grouped-criteria",
+      "composite": 93.09
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-split-none",
+      "composite": 93.09
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-grouped-none",
+      "composite": 93.09
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-split-criteria",
+      "composite": 93.08
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-split-table",
+      "composite": 93.08
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-grouped-table",
+      "composite": 93.07
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-grouped-table",
+      "composite": 93.06
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-grouped-none",
+      "composite": 93.06
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-grouped-table",
+      "composite": 93.05
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-split-both",
+      "composite": 93.05
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-split-table",
+      "composite": 93.05
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-split-criteria",
+      "composite": 93.04
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-grouped-criteria",
+      "composite": 93.04
+    },
+    {
+      "name": "p01_fact-compare-s2-summary-task-split-criteria",
+      "composite": 93.03
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-category-split-criteria",
+      "composite": 93.02
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-split-criteria",
+      "composite": 93.02
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-split-table",
+      "composite": 93.01
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-grouped-criteria",
+      "composite": 92.98
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-grouped-table",
+      "composite": 92.98
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-split-none",
+      "composite": 92.97
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-split-table",
+      "composite": 92.96
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-grouped-table",
+      "composite": 92.96
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-split-none",
+      "composite": 92.95
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-split-both",
+      "composite": 92.94
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-split-criteria",
+      "composite": 92.93
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-grouped-criteria",
+      "composite": 92.92
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-split-none",
+      "composite": 92.92
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-grouped-table",
+      "composite": 92.9
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-split-both",
+      "composite": 92.9
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-grouped-none",
+      "composite": 92.9
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-grouped-criteria",
+      "composite": 92.9
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-grouped-table",
+      "composite": 92.89
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-grouped-criteria",
+      "composite": 92.88
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-grouped-both",
+      "composite": 92.87
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-split-criteria",
+      "composite": 92.87
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-split-criteria",
+      "composite": 92.86
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-grouped-both",
+      "composite": 92.85
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-split-none",
+      "composite": 92.85
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-grouped-none",
+      "composite": 92.85
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-category-split-criteria",
+      "composite": 92.83
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-grouped-none",
+      "composite": 92.83
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-grouped-both",
+      "composite": 92.82
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-split-none",
+      "composite": 92.79
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-grouped-criteria",
+      "composite": 92.79
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-grouped-criteria",
+      "composite": 92.78
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-split-criteria",
+      "composite": 92.78
+    },
+    {
+      "name": "p01_fact-compare-s2-fit-task-grouped-criteria",
+      "composite": 92.77
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-task-grouped-criteria",
+      "composite": 92.77
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-grouped-both",
+      "composite": 92.77
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-grouped-criteria",
+      "composite": 92.76
+    },
+    {
+      "name": "p01_fact-dense-s2-summary-category-split-criteria",
+      "composite": 92.76
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-split-table",
+      "composite": 92.76
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-split-table",
+      "composite": 92.76
+    },
+    {
+      "name": "p01_task-dense-s1-fit-task-split-criteria",
+      "composite": 92.76
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-split-both",
+      "composite": 92.75
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-grouped-criteria",
+      "composite": 92.74
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-split-both",
+      "composite": 92.74
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-split-criteria",
+      "composite": 92.73
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-split-criteria",
+      "composite": 92.72
+    },
+    {
+      "name": "p01_fact-task-s2-summary-task-split-criteria",
+      "composite": 92.71
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-grouped-table",
+      "composite": 92.71
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-grouped-criteria",
+      "composite": 92.7
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-split-criteria",
+      "composite": 92.7
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-grouped-criteria",
+      "composite": 92.69
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-grouped-criteria",
+      "composite": 92.69
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-split-criteria",
+      "composite": 92.68
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-split-criteria",
+      "composite": 92.67
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-grouped-criteria",
+      "composite": 92.66
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-split-criteria",
+      "composite": 92.65
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-grouped-criteria",
+      "composite": 92.65
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-grouped-both",
+      "composite": 92.65
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-split-criteria",
+      "composite": 92.64
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-split-criteria",
+      "composite": 92.64
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-grouped-criteria",
+      "composite": 92.6
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-split-criteria",
+      "composite": 92.6
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-grouped-both",
+      "composite": 92.6
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-grouped-both",
+      "composite": 92.6
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-split-both",
+      "composite": 92.6
+    },
+    {
+      "name": "p01_task-compare-s1-fit-task-grouped-none",
+      "composite": 92.6
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-split-criteria",
+      "composite": 92.59
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-category-grouped-criteria",
+      "composite": 92.57
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-split-both",
+      "composite": 92.57
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-split-both",
+      "composite": 92.57
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-split-criteria",
+      "composite": 92.55
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-grouped-none",
+      "composite": 92.55
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-split-both",
+      "composite": 92.55
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-grouped-criteria",
+      "composite": 92.52
+    },
+    {
+      "name": "p01_task-task-s1-summary-category-split-criteria",
+      "composite": 92.52
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-grouped-criteria",
+      "composite": 92.51
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-grouped-none",
+      "composite": 92.51
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-split-criteria",
+      "composite": 92.51
+    },
+    {
+      "name": "p01_task-dense-s1-fit-category-split-criteria",
+      "composite": 92.5
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-split-criteria",
+      "composite": 92.5
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-grouped-criteria",
+      "composite": 92.48
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-grouped-both",
+      "composite": 92.48
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-grouped-criteria",
+      "composite": 92.47
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-split-criteria",
+      "composite": 92.47
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-split-criteria",
+      "composite": 92.46
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-split-criteria",
+      "composite": 92.46
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-split-table",
+      "composite": 92.46
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-split-criteria",
+      "composite": 92.46
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-split-criteria",
+      "composite": 92.46
+    },
+    {
+      "name": "p01_task-task-s1-fit-task-split-none",
+      "composite": 92.44
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-grouped-both",
+      "composite": 92.43
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-split-table",
+      "composite": 92.43
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-split-criteria",
+      "composite": 92.42
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-split-both",
+      "composite": 92.42
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-split-both",
+      "composite": 92.42
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-grouped-none",
+      "composite": 92.42
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-split-criteria",
+      "composite": 92.41
+    },
+    {
+      "name": "p01_fact-dense-s2-fit-task-grouped-criteria",
+      "composite": 92.41
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-grouped-both",
+      "composite": 92.39
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-split-both",
+      "composite": 92.38
+    },
+    {
+      "name": "p01_task-compare-s1-fit-category-grouped-criteria",
+      "composite": 92.38
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-split-both",
+      "composite": 92.37
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-split-criteria",
+      "composite": 92.36
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-grouped-none",
+      "composite": 92.34
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-split-none",
+      "composite": 92.34
+    },
+    {
+      "name": "p01_task-task-s1-summary-task-grouped-criteria",
+      "composite": 92.34
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-grouped-both",
+      "composite": 92.33
+    },
+    {
+      "name": "p01_task-task-s2-summary-category-split-criteria",
+      "composite": 92.32
+    },
+    {
+      "name": "p01_fact-task-s2-fit-category-grouped-criteria",
+      "composite": 92.31
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-grouped-criteria",
+      "composite": 92.3
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-grouped-criteria",
+      "composite": 92.29
+    },
+    {
+      "name": "p01_task-task-s2-fit-category-grouped-criteria",
+      "composite": 92.29
+    },
+    {
+      "name": "p01_fact-task-s2-summary-category-split-criteria",
+      "composite": 92.28
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-task-grouped-criteria",
+      "composite": 92.27
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-grouped-both",
+      "composite": 92.27
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-grouped-both",
+      "composite": 92.27
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-grouped-both",
+      "composite": 92.26
+    },
+    {
+      "name": "p01_task-dense-s1-summary-category-grouped-criteria",
+      "composite": 92.26
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-grouped-both",
+      "composite": 92.25
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-grouped-criteria",
+      "composite": 92.24
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-grouped-both",
+      "composite": 92.22
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-split-both",
+      "composite": 92.22
+    },
+    {
+      "name": "p01_fact-task-s2-fit-task-grouped-none",
+      "composite": 92.21
+    },
+    {
+      "name": "p01_fact-compare-s1-summary-task-grouped-criteria",
+      "composite": 92.2
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-grouped-both",
+      "composite": 92.19
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-grouped-both",
+      "composite": 92.19
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-grouped-both",
+      "composite": 92.19
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-grouped-criteria",
+      "composite": 92.19
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-split-criteria",
+      "composite": 92.19
+    },
+    {
+      "name": "p01_prose-s4-markdown-noqa",
+      "composite": 92.18
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-split-both",
+      "composite": 92.17
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-grouped-criteria",
+      "composite": 92.17
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-grouped-criteria",
+      "composite": 92.16
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-grouped-criteria",
+      "composite": 92.15
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-split-both",
+      "composite": 92.14
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-split-both",
+      "composite": 92.14
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-split-criteria",
+      "composite": 92.14
+    },
+    {
+      "name": "p01_task-task-s2-fit-task-grouped-criteria",
+      "composite": 92.12
+    },
+    {
+      "name": "p01_prose-s4-bracket-qa",
+      "composite": 92.12
+    },
+    {
+      "name": "p01_fact-task-s1-fit-task-grouped-criteria",
+      "composite": 92.11
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-split-criteria",
+      "composite": 92.11
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-grouped-criteria",
+      "composite": 92.11
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-split-criteria",
+      "composite": 92.1
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-grouped-none",
+      "composite": 92.09
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-grouped-both",
+      "composite": 92.09
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-grouped-both",
+      "composite": 92.09
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-grouped-criteria",
+      "composite": 92.09
+    },
+    {
+      "name": "p01_task-task-s2-summary-task-grouped-criteria",
+      "composite": 92.09
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-grouped-none",
+      "composite": 92.06
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-grouped-criteria",
+      "composite": 92.06
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-split-criteria",
+      "composite": 92.05
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-grouped-none",
+      "composite": 92.04
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-split-both",
+      "composite": 92.04
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-split-both",
+      "composite": 92.04
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-grouped-none",
+      "composite": 92.02
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-grouped-criteria",
+      "composite": 92.02
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-grouped-none",
+      "composite": 92.01
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-split-criteria",
+      "composite": 92.01
+    },
+    {
+      "name": "p01_prose-s3-markdown-noqa",
+      "composite": 92.01
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-grouped-both",
+      "composite": 92.0
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-split-none",
+      "composite": 91.99
+    },
+    {
+      "name": "p01_task-task-s1-fit-category-grouped-criteria",
+      "composite": 91.99
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-grouped-criteria",
+      "composite": 91.98
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-grouped-criteria",
+      "composite": 91.97
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-grouped-none",
+      "composite": 91.96
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-split-none",
+      "composite": 91.96
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-grouped-both",
+      "composite": 91.95
+    },
+    {
+      "name": "p01_prose-s3-bracket-qa",
+      "composite": 91.95
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-split-both",
+      "composite": 91.94
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-category-grouped-criteria",
+      "composite": 91.93
+    },
+    {
+      "name": "p01_fact-task-s1-summary-category-grouped-criteria",
+      "composite": 91.93
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-grouped-criteria",
+      "composite": 91.93
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-split-criteria",
+      "composite": 91.93
+    },
+    {
+      "name": "p01_fact-task-s0-fit-task-split-none",
+      "composite": 91.92
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-grouped-criteria",
+      "composite": 91.92
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-split-criteria",
+      "composite": 91.92
+    },
+    {
+      "name": "p01_task-dense-s1-summary-task-grouped-criteria",
+      "composite": 91.92
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-grouped-none",
+      "composite": 91.91
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-split-both",
+      "composite": 91.9
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-category-split-none",
+      "composite": 91.89
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-split-criteria",
+      "composite": 91.88
+    },
+    {
+      "name": "p01_task-dense-s2-fit-category-split-criteria",
+      "composite": 91.88
+    },
+    {
+      "name": "p01_fact-task-s0-fit-category-split-none",
+      "composite": 91.87
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-grouped-none",
+      "composite": 91.87
+    },
+    {
+      "name": "p01_task-compare-s2-fit-task-split-criteria",
+      "composite": 91.87
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-split-criteria",
+      "composite": 91.87
+    },
+    {
+      "name": "p01_fact-compare-s1-fit-category-grouped-criteria",
+      "composite": 91.85
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-category-split-none",
+      "composite": 91.84
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-grouped-both",
+      "composite": 91.83
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-grouped-none",
+      "composite": 91.82
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-grouped-both",
+      "composite": 91.82
+    },
+    {
+      "name": "p01_task-dense-s2-fit-task-split-criteria",
+      "composite": 91.81
+    },
+    {
+      "name": "p01_fact-compare-s0-summary-task-split-none",
+      "composite": 91.79
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-grouped-both",
+      "composite": 91.79
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-grouped-none",
+      "composite": 91.79
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-grouped-criteria",
+      "composite": 91.79
+    },
+    {
+      "name": "p01_fact-compare-s0-fit-task-split-none",
+      "composite": 91.74
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-split-none",
+      "composite": 91.71
+    },
+    {
+      "name": "p01_task-dense-s2-summary-task-split-criteria",
+      "composite": 91.71
+    },
+    {
+      "name": "p01_fact-task-s0-summary-task-split-none",
+      "composite": 91.7
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-grouped-none",
+      "composite": 91.66
+    },
+    {
+      "name": "p01_fact-task-s0-summary-category-split-none",
+      "composite": 91.65
+    },
+    {
+      "name": "p01_task-compare-s2-fit-category-split-criteria",
+      "composite": 91.65
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-grouped-none",
+      "composite": 91.63
+    },
+    {
+      "name": "p01_task-dense-s2-summary-category-split-criteria",
+      "composite": 91.62
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-grouped-none",
+      "composite": 91.61
+    },
+    {
+      "name": "p01_prose-s2-markdown-noqa",
+      "composite": 91.59
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-grouped-none",
+      "composite": 91.55
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-grouped-none",
+      "composite": 91.54
+    },
+    {
+      "name": "p01_prose-s2-bracket-qa",
+      "composite": 91.52
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-grouped-none",
+      "composite": 91.5
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-task-split-none",
+      "composite": 91.49
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-grouped-none",
+      "composite": 91.49
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-grouped-none",
+      "composite": 91.47
+    },
+    {
+      "name": "p01_fact-dense-s0-fit-category-split-none",
+      "composite": 91.44
+    },
+    {
+      "name": "p01_fact-task-s1-summary-task-grouped-criteria",
+      "composite": 91.38
+    },
+    {
+      "name": "p01_task-task-s0-fit-task-split-none",
+      "composite": 91.38
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-task-split-none",
+      "composite": 91.37
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-grouped-none",
+      "composite": 91.37
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-grouped-table",
+      "composite": 91.36
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-split-none",
+      "composite": 91.35
+    },
+    {
+      "name": "p01_task-task-s0-fit-category-split-none",
+      "composite": 91.33
+    },
+    {
+      "name": "p01_fact-dense-s0-summary-category-split-none",
+      "composite": 91.32
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-grouped-none",
+      "composite": 91.32
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-grouped-table",
+      "composite": 91.31
+    },
+    {
+      "name": "p01_task-compare-s0-fit-category-split-none",
+      "composite": 91.3
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-grouped-none",
+      "composite": 91.28
+    },
+    {
+      "name": "p01_prose-s1-markdown-qa",
+      "composite": 91.28
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-task-grouped-criteria",
+      "composite": 91.27
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-grouped-table",
+      "composite": 91.24
+    },
+    {
+      "name": "p01_fact-dense-s1-summary-task-grouped-criteria",
+      "composite": 91.21
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-split-table",
+      "composite": 91.2
+    },
+    {
+      "name": "p01_task-compare-s0-fit-task-split-none",
+      "composite": 91.2
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-grouped-table",
+      "composite": 91.19
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-grouped-table",
+      "composite": 91.19
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-split-criteria",
+      "composite": 91.17
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-grouped-table",
+      "composite": 91.16
+    },
+    {
+      "name": "p01_task-task-s0-summary-task-split-none",
+      "composite": 91.16
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-split-table",
+      "composite": 91.15
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-grouped-table",
+      "composite": 91.14
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-grouped-criteria",
+      "composite": 91.13
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-grouped-none",
+      "composite": 91.12
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-grouped-table",
+      "composite": 91.11
+    },
+    {
+      "name": "p01_task-task-s0-summary-category-split-none",
+      "composite": 91.11
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-grouped-table",
+      "composite": 91.07
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-split-table",
+      "composite": 91.07
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-grouped-none",
+      "composite": 91.07
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-split-table",
+      "composite": 91.03
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-split-table",
+      "composite": 91.02
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-grouped-table",
+      "composite": 91.01
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-split-table",
+      "composite": 91.0
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-split-criteria",
+      "composite": 90.99
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-grouped-none",
+      "composite": 90.99
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-split-table",
+      "composite": 90.98
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-grouped-table",
+      "composite": 90.97
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-split-table",
+      "composite": 90.95
+    },
+    {
+      "name": "p01_task-dense-s0-fit-task-split-none",
+      "composite": 90.95
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-grouped-none",
+      "composite": 90.95
+    },
+    {
+      "name": "p01_fact-dense-s1-fit-category-grouped-criteria",
+      "composite": 90.94
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-grouped-table",
+      "composite": 90.92
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-split-criteria",
+      "composite": 90.92
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-split-table",
+      "composite": 90.9
+    },
+    {
+      "name": "p01_task-dense-s0-fit-category-split-none",
+      "composite": 90.9
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-split-table",
+      "composite": 90.85
+    },
+    {
+      "name": "p01_task-dense-s0-summary-task-split-none",
+      "composite": 90.83
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-split-table",
+      "composite": 90.8
+    },
+    {
+      "name": "p01_task-dense-s0-summary-category-split-none",
+      "composite": 90.78
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-split-none",
+      "composite": 90.76
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-split-table",
+      "composite": 90.75
+    },
+    {
+      "name": "p01_task-compare-s1-summary-task-split-criteria",
+      "composite": 90.75
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-split-none",
+      "composite": 90.72
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-split-criteria",
+      "composite": 90.52
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-grouped-criteria",
+      "composite": 90.52
+    },
+    {
+      "name": "p01_task-compare-s1-summary-category-grouped-criteria",
+      "composite": 90.48
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-split-criteria",
+      "composite": 90.47
+    },
+    {
+      "name": "p01_task-compare-s2-summary-category-grouped-criteria",
+      "composite": 90.47
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-split-none",
+      "composite": 90.42
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-grouped-criteria",
+      "composite": 90.42
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-split-criteria",
+      "composite": 90.41
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-split-criteria",
+      "composite": 90.41
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-split-criteria",
+      "composite": 90.37
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-split-none",
+      "composite": 90.35
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-split-none",
+      "composite": 90.33
+    },
+    {
+      "name": "p01_task-compare-s2-summary-task-grouped-criteria",
+      "composite": 90.27
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-split-criteria",
+      "composite": 90.09
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-split-none",
+      "composite": 89.95
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-split-none",
+      "composite": 89.93
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-split-none",
+      "composite": 89.87
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-grouped-none",
+      "composite": 89.82
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-grouped-none",
+      "composite": 89.73
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-split-none",
+      "composite": 89.68
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-grouped-none",
+      "composite": 89.67
+    },
+    {
+      "name": "p01_task-compare-s0-summary-category-split-none",
+      "composite": 89.66
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-grouped-none",
+      "composite": 89.56
+    },
+    {
+      "name": "p01_task-compare-s0-summary-task-split-none",
+      "composite": 89.56
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-split-criteria",
+      "composite": 89.51
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-split-criteria",
+      "composite": 89.38
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-grouped-none",
+      "composite": 89.34
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-split-criteria",
+      "composite": 89.26
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-split-criteria",
+      "composite": 89.22
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-grouped-none",
+      "composite": 89.19
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-grouped-none",
+      "composite": 89.19
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-grouped-none",
+      "composite": 89.18
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-split-criteria",
+      "composite": 89.18
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-grouped-none",
+      "composite": 89.11
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-split-criteria",
+      "composite": 89.08
+    },
+    {
+      "name": "p01_prose-s1-bracket-qa",
+      "composite": 89.03
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-grouped-criteria",
+      "composite": 89.02
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-split-none",
+      "composite": 89.01
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-category-grouped-criteria",
+      "composite": 88.84
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-grouped-criteria",
+      "composite": 88.84
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-task-grouped-none",
+      "composite": 88.8
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-split-criteria",
+      "composite": 88.77
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-split-criteria",
+      "composite": 88.76
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-split-criteria",
+      "composite": 88.76
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-split-criteria",
+      "composite": 88.72
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-split-none",
+      "composite": 88.7
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-grouped-none",
+      "composite": 88.7
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-split-none",
+      "composite": 88.67
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-split-criteria",
+      "composite": 88.66
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-task-split-criteria",
+      "composite": 88.63
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-split-criteria",
+      "composite": 88.63
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-grouped-none",
+      "composite": 88.61
+    },
+    {
+      "name": "p01_prose-s4-bracket-noqa",
+      "composite": 88.58
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-split-none",
+      "composite": 88.55
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-split-criteria",
+      "composite": 88.54
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-grouped-none",
+      "composite": 88.54
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-grouped-none",
+      "composite": 88.49
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-grouped-none",
+      "composite": 88.49
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-split-none",
+      "composite": 88.49
+    },
+    {
+      "name": "p01_prose-s3-bracket-noqa",
+      "composite": 88.41
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-split-criteria",
+      "composite": 88.4
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-grouped-none",
+      "composite": 88.39
+    },
+    {
+      "name": "p01_spec_first-compare-s1-fit-category-grouped-criteria",
+      "composite": 88.38
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-split-none",
+      "composite": 88.38
+    },
+    {
+      "name": "p01_spec_first-compare-s2-summary-category-grouped-criteria",
+      "composite": 88.37
+    },
+    {
+      "name": "p01_spec_first-compare-s1-summary-task-grouped-criteria",
+      "composite": 88.35
+    },
+    {
+      "name": "p01_prose-s1-markdown-noqa",
+      "composite": 88.35
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-category-grouped-criteria",
+      "composite": 88.28
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-grouped-none",
+      "composite": 88.23
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-grouped-none",
+      "composite": 88.2
+    },
+    {
+      "name": "p01_spec_first-compare-s2-fit-task-grouped-criteria",
+      "composite": 88.16
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-split-none",
+      "composite": 88.12
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-grouped-criteria",
+      "composite": 88.06
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-grouped-criteria",
+      "composite": 88.03
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-grouped-criteria",
+      "composite": 88.01
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-split-criteria",
+      "composite": 88.01
+    },
+    {
+      "name": "p01_prose-s2-bracket-noqa",
+      "composite": 87.99
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-split-criteria",
+      "composite": 87.96
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-grouped-criteria",
+      "composite": 87.96
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-split-none",
+      "composite": 87.93
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-grouped-criteria",
+      "composite": 87.91
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-split-criteria",
+      "composite": 87.91
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-split-none",
+      "composite": 87.88
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-split-criteria",
+      "composite": 87.86
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-grouped-none",
+      "composite": 87.83
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-split-criteria",
+      "composite": 87.82
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-task-grouped-criteria",
+      "composite": 87.71
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-grouped-none",
+      "composite": 87.71
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-split-criteria",
+      "composite": 87.62
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-grouped-none",
+      "composite": 87.56
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-grouped-none",
+      "composite": 87.54
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-category-grouped-criteria",
+      "composite": 87.51
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-grouped-criteria",
+      "composite": 87.5
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-split-none",
+      "composite": 87.5
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-split-none",
+      "composite": 87.48
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-category-grouped-criteria",
+      "composite": 87.47
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-grouped-none",
+      "composite": 87.42
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-task-split-criteria",
+      "composite": 87.38
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-grouped-none",
+      "composite": 87.38
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-task-grouped-criteria",
+      "composite": 87.32
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-grouped-none",
+      "composite": 87.25
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-grouped-none",
+      "composite": 87.2
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-grouped-none",
+      "composite": 87.19
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-grouped-none",
+      "composite": 87.15
+    },
+    {
+      "name": "p01_spec_first-dense-s1-summary-category-split-none",
+      "composite": 87.14
+    },
+    {
+      "name": "p01_spec_first-dense-s1-fit-task-grouped-criteria",
+      "composite": 87.12
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-grouped-none",
+      "composite": 87.1
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-task-grouped-criteria",
+      "composite": 87.1
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-grouped-criteria",
+      "composite": 87.05
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-grouped-criteria",
+      "composite": 87.04
+    },
+    {
+      "name": "p01_spec_first-dense-s2-summary-task-grouped-criteria",
+      "composite": 87.01
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-grouped-criteria",
+      "composite": 87.0
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-split-criteria",
+      "composite": 87.0
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-grouped-criteria",
+      "composite": 86.99
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-split-criteria",
+      "composite": 86.98
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-split-criteria",
+      "composite": 86.95
+    },
+    {
+      "name": "p01_spec_first-dense-s2-fit-category-grouped-criteria",
+      "composite": 86.95
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-split-criteria",
+      "composite": 86.94
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-split-criteria",
+      "composite": 86.94
+    },
+    {
+      "name": "p01_prose-s0-markdown-qa",
+      "composite": 86.92
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-task-grouped-criteria",
+      "composite": 86.87
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-grouped-criteria",
+      "composite": 86.81
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-grouped-criteria",
+      "composite": 86.72
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-grouped-criteria",
+      "composite": 86.71
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-split-criteria",
+      "composite": 86.66
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-grouped-criteria",
+      "composite": 86.62
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-split-criteria",
+      "composite": 86.59
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-split-criteria",
+      "composite": 86.57
+    },
+    {
+      "name": "p01_spec_first-task-s1-fit-category-split-none",
+      "composite": 86.57
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-task-grouped-criteria",
+      "composite": 86.48
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-split-none",
+      "composite": 86.46
+    },
+    {
+      "name": "p01_spec_first-task-s1-summary-category-grouped-none",
+      "composite": 86.28
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-grouped-none",
+      "composite": 86.07
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-grouped-none",
+      "composite": 86.02
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-grouped-none",
+      "composite": 85.94
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-grouped-none",
+      "composite": 85.9
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-grouped-none",
+      "composite": 85.89
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-grouped-criteria",
+      "composite": 85.8
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-split-criteria",
+      "composite": 85.74
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-task-split-none",
+      "composite": 85.73
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-grouped-criteria",
+      "composite": 85.71
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-grouped-none",
+      "composite": 85.67
+    },
+    {
+      "name": "p01_spec_first-task-s2-fit-category-grouped-criteria",
+      "composite": 85.67
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-split-criteria",
+      "composite": 85.66
+    },
+    {
+      "name": "p01_spec_first-task-s2-summary-category-grouped-criteria",
+      "composite": 85.65
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-task-split-none",
+      "composite": 85.51
+    },
+    {
+      "name": "p01_prose-s0-markdown-noqa",
+      "composite": 85.29
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-grouped-none",
+      "composite": 84.99
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-grouped-none",
+      "composite": 84.76
+    },
+    {
+      "name": "p01_prose-s1-bracket-noqa",
+      "composite": 84.75
+    },
+    {
+      "name": "p01_prose-s0-bracket-qa",
+      "composite": 84.67
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-category-split-none",
+      "composite": 84.46
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-category-split-none",
+      "composite": 84.41
+    },
+    {
+      "name": "p01_spec_first-compare-s0-summary-task-split-none",
+      "composite": 84.36
+    },
+    {
+      "name": "p01_spec_first-compare-s0-fit-task-split-none",
+      "composite": 84.31
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-task-split-none",
+      "composite": 83.27
+    },
+    {
+      "name": "p01_spec_first-dense-s0-fit-category-split-none",
+      "composite": 83.23
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-task-split-none",
+      "composite": 83.15
+    },
+    {
+      "name": "p01_spec_first-dense-s0-summary-category-split-none",
+      "composite": 83.1
+    },
+    {
+      "name": "p01_spec_first-task-s0-fit-category-split-none",
+      "composite": 82.19
+    },
+    {
+      "name": "p01_spec_first-task-s0-summary-category-split-none",
+      "composite": 81.97
+    },
+    {
+      "name": "p01_prose-s0-bracket-noqa",
+      "composite": 81.69
+    }
+  ]
+}

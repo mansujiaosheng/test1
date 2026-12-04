@@ -1,0 +1,93 @@
+diff --git a/eval_local/retriever.py b/eval_local/retriever.py
+--- a/eval_local/retriever.py
++++ b/eval_local/retriever.py
+@@ -141,6 +141,50 @@ class _BM25Index:
+         return scores
+ 
+ 
++class _CharTfidf:
++    """纯标准库 char 2-3gram sublinear TF-IDF cosine（语义对齐 sklearn TfidfVectorizer）。
++
++    v3.0 六路检索里 TF-IDF 在 hybrid_rrf 融合占 35% 权重。原实现依赖 sklearn，
++    缺失时静默降级为 BM25，导致六引擎实际只有四路、BM25 被重复计三次。
++    本类提供零第三方依赖回退，保证平台 README 的「零依赖」承诺成立。
++    """
++
++    def __init__(self, texts: list[str]):
++        grams_per_doc: list[Counter] = []
++        df: Counter = Counter()
++        for t in texts:
++            g = self._grams(t or "")
++            grams_per_doc.append(g)
++            df.update(g.keys())
++        keys = sorted(df)
++        self.vocab = {g: i for i, g in enumerate(keys)}
++        n = len(texts) or 1
++        self.idf = [math.log((1.0 + n) / (1.0 + df[g])) + 1.0 for g in keys]
++        self.doc_vecs = [self._vec(g) for g in grams_per_doc]
++
++    @staticmethod
++    def _grams(text: str) -> Counter:
++        s = text.lower()
++        c: Counter = Counter()
++        for size in (2, 3):
++            for i in range(len(s) - size + 1):
++                c[s[i:i + size]] += 1
++        return c
++
++    def _vec(self, grams: Counter) -> dict[int, float]:
++        v: dict[int, float] = {}
++        for g, tf in grams.items():
++            idx = self.vocab.get(g)
++            if idx is not None:
++                v[idx] = (1.0 + math.log(tf)) * self.idf[idx]
++        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
++        return {k: x / norm for k, x in v.items()}
++
++    def score(self, query_text: str) -> list[float]:
++        qv = self._vec(self._grams(query_text or ""))
++        return [sum(w * dv.get(idx, 0.0) for idx, w in qv.items()) for dv in self.doc_vecs]
++
++
+ class MultiRetriever:
+     """六路融合检索器 v3.0：支持 hybrid_rrf / bm25_full / bm25_head512 / chunk_max / tfidf_full / tfidf_head512。"""
+ 
+@@ -189,24 +233,31 @@ class MultiRetriever:
+         self._tfidf_full_mat = None
+         self._tfidf_head_vec = None
+         self._tfidf_head_mat = None
++        raw_full = [d["content"] or "" for d in docs]
++        self._tf_fallback_full = None
++        self._tf_fallback_head = None
+         try:
+             from sklearn.feature_extraction.text import TfidfVectorizer
+-            raw_full = [d["content"] or "" for d in docs]
+             self._tfidf_full_vec = TfidfVectorizer(analyzer="char", ngram_range=(2, 3), sublinear_tf=True)
+             self._tfidf_full_mat = self._tfidf_full_vec.fit_transform(raw_full)
+             self._tfidf_head_vec = TfidfVectorizer(analyzer="char", ngram_range=(2, 3), sublinear_tf=True)
+             self._tfidf_head_mat = self._tfidf_head_vec.fit_transform(head_texts)
+         except Exception:
+-            pass
++            # 零依赖回退：sklearn 不可用时仍保留真实 TF-IDF 引擎，不再退化成 BM25
++            self._tf_fallback_full = _CharTfidf(raw_full)
++            self._tf_fallback_head = _CharTfidf(head_texts)
+ 
+     def _score_tfidf(self, query_text: str, head: bool = False) -> list[float]:
+         vec = self._tfidf_head_vec if head else self._tfidf_full_vec
+         mat = self._tfidf_head_mat if head else self._tfidf_full_mat
+-        if vec is None or mat is None:
+-            return self.idx_head.score_all(tokenize_lexical(query_text)) if head else self.idx_full.score_all(tokenize_lexical(query_text))
+-        qv = vec.transform([query_text or ""])
+-        sims = (mat @ qv.T).toarray().ravel()
+-        return [float(x) for x in sims]
++        if vec is not None and mat is not None:
++            qv = vec.transform([query_text or ""])
++            sims = (mat @ qv.T).toarray().ravel()
++            return [float(x) for x in sims]
++        fb = self._tf_fallback_head if head else self._tf_fallback_full
++        if fb is not None:
++            return fb.score(query_text)
++        return self.idx_head.score_all(tokenize_lexical(query_text)) if head else self.idx_full.score_all(tokenize_lexical(query_text))
+ 
+     def _score_chunk_max(self, q_tokens: list[str]) -> list[float]:
+         ch_scores = self.idx_chunk.score_all(q_tokens)

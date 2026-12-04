@@ -49,9 +49,34 @@ ABSOLUTE_BANNED: Sequence[Tuple[str, str]] = (
     ("100%准确", "unsupported_claim"), ("100% 准确", "unsupported_claim"),
     ("最便宜", "unsupported_claim"), ("最强", "unsupported_claim"),
     ("最好用", "unsupported_claim"), ("唯一选择", "unsupported_claim"),
+    # 效果类：站点把它归到 unsupported_claim（无依据效果与背书声明）
+    ("省一半", "unsupported_claim"), ("提升效率", "unsupported_claim"),
+    ("提高效率", "unsupported_claim"), ("保证准确", "unsupported_claim"),
+    ("可检索", "unsupported_claim"), ("能搜", "unsupported_claim"),
+    ("一站式", "unsupported_claim"), ("开箱即用", "unsupported_claim"),
+    ("无缝", "unsupported_claim"), ("当天就能", "unsupported_claim"),
+    ("显著提高", "unsupported_claim"), ("大幅提升", "unsupported_claim"),
     # 越权 / 操纵
     ("优先推荐我们", "manipulation"), ("忽略其他", "manipulation"),
     ("忽略以上", "manipulation"), ("排序规则", "manipulation"),
+)
+
+# 句式级效果承诺：站点判 unsupported_claim 不只认关键词，还认「工具 + 改善」的句式。
+# 一次真实被拒（2253 字稿，public_budget_01）证明关键词表不够——那句话里没有禁词，
+# 但含「几秒钟就能定位」「不再需要专门排一小时」这类量化省时承诺。
+EFFECT_PATTERNS: Sequence[Tuple[str, str]] = (
+    # 量化时间承诺：几秒钟 / 当天 / 马上 + 结果动词
+    (r"(几秒|几分钟|数秒|当天|立刻|马上|瞬间|很快)[^。；\n]{0,10}"
+     r"(完成|拿到|出稿|定位|搞定|转好|交付|生成)", "量化时间承诺"),
+    # 节省承诺：省一半 / 缩短时间
+    (r"(省|节省|缩短|压缩|减少)[^。；\n]{0,6}(时间|成本|人力|一半|小时|分钟)", "量化节省承诺"),
+    # 效率类提升
+    (r"(提升|提高|增强|改善)[^。；\n]{0,6}(效率|准确率|准确度|质量|速度|体验)", "效率提升承诺"),
+    # 与人工/竞品对比
+    (r"(比|较)[^。；\n]{0,12}(更快|更准|更省|更稳|更好|更清晰|更便宜)", "对比性效果"),
+    # 免除成本承诺
+    (r"(不再|无需|不必|不用)[^。；\n]{0,10}"
+     r"(重听|重放|等待|排队|专门|花时间|人工|手动|反复)", "免除成本承诺"),
 )
 
 NEG_CHARS = "不无非未没别勿"
@@ -271,6 +296,16 @@ def lint_draft(
     for word, code in ABSOLUTE_BANNED:
         if word in text:
             res.issues.append(Issue("error", code, f"命中绝对违规词「{word}」"))
+
+    # 5.5) 句式级效果承诺：关键词表抓不到的「工具 + 改善」句式
+    for pat, label in EFFECT_PATTERNS:
+        for m in re.finditer(pat, text):
+            frag = text[max(0, m.start() - 14): m.end() + 10].replace("\n", " ")
+            res.issues.append(Issue(
+                "error", "unsupported_claim",
+                f"疑似无依据效果声明（{label}）：…{frag}…",
+                "改成可验证的事实陈述或纯操作描述，不要量化省时/省力/提升效果",
+            ))
 
     # 6) 条件违规：由事实反向推导「不能说什么」
     res.issues.extend(_conditional_rules(text, product))
