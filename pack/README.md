@@ -15,8 +15,9 @@
 | t1 | `drafts/final_t1.txt` | 1689 | 62.01（dev）/ 52.25（official） | 74.41 / 62.70 | 召回 100%，已到瓶颈 |
 | t2 | `drafts/final_t2.txt` | 3516 | 65.25 | 78.30 | delivery / collaboration 仍弱 |
 | t3 | `drafts/final_t3.txt` | 3482 | 84.94（v0 基线，样本不全） | 101.93（v0） | v5g 前 512 字锚词重构，dev 六引擎近满分，**待补 LLM 审核** |
+| t4 | `drafts/final_t4.txt` | 3517 | 未跑（API 402） | 未跑 | v4，dev 六引擎五路 100%（hybrid 位次 #1.0），**待补 LLM 审核** |
 
-`answer.zip` 是当前可用提交包（t1 + t2）；t3 未到发布点，暂不入包。
+`answer.zip` 是当前可用提交包（t1 + t2）；t3 / t4 未到发布点，暂不入包。
 `drafts/t3_v0.txt` 保留为已通过 `allow` 的回退版（**审核不过就回退这一版**）。
 仓库 `drafts/t3/t3_v4.txt` 是上一轮定稿。
 
@@ -26,11 +27,11 @@
 ## 3. 目录
 
 ```
-facts/     t1/t2/t3 的 16 条事实 + 原始介绍（改文案的唯一依据）
-drafts/    t1/t2/t3 定稿 + t3_v0 基线
+facts/     t1/t2/t3/t4 的 16 条事实 + 原始介绍（改文案的唯一依据）
+drafts/    t1/t2/t3/t4 定稿 + t3_v0 基线
 docs/      单片风格对比.md（历史最优架构结论）、优化方法.md（怎么做）
 patches/   tfidf_zero_dep_fallback.patch（v3.0 六引擎修复，见第 6 节）
-tools/     t3_head_v5.py（第 2 轮八个候选的可复现生成脚本）
+tools/     t3_head_v5.py、t4_gen.py（候选生成脚本，自带 head512 覆盖诊断）
 answer.zip 当前提交包
 ```
 
@@ -41,7 +42,8 @@ git clone -b feat/geo-auto-submit git@ssh.github.com:mansujiaosheng/test1.git
 cp .eval_env.example.json .eval_env.json   # 填自己的 key
 ```
 
-然后把本包的 `facts/t1_fact.txt` 等放进 `t1src/fact_1.txt`、`t2src/fact_2.txt`、`t3src/fact_3.txt`。
+然后把本包的 `facts/t1_fact.txt` 等放进 `t1src/fact_1.txt`、`t2src/fact_2.txt`、
+`t3src/fact_3.txt`、`t4src/fact_4.txt`（原始介绍同理 `original_N.txt`）。
 
 ## 4. 三条铁律（违反直接废稿）
 
@@ -86,3 +88,10 @@ git apply patches/tfidf_zero_dep_fallback.patch
 `head512_facts` 低也不代表差（head512 只管 Stage-1 排序，评委读整篇）。
 生成脚本见 `tools/t3_head_v5.py`；改完必须跑 blind / official / 官方真实 30 题
 三组交叉验证，dev 的满分含过拟合（`leak_ratio` 会从 0.57 升到 0.64）。
+
+T4 补充（详见 `docs/T4_BUILD.md`）：**head512 窗口是零和的，必须六族均衡**。
+窗口 ≈ 标题 + 定位段前 434 字；把弱族锚词全部前置会把别的族挤出窗口
+（v1 把 privacy 挤到 0/6，`bm25_head512` 反而从 66.7% 掉到 58.3%）。
+**压短标题是腾窗口最便宜的手段**——78→62 字就换来 58.3%→83.3%。
+把族名塞进开头概括句，比删掉别族的原词安全得多。
+T4 的 `leak_ratio` 0.94 看着超阈值，但 8 篇强敌是 1.09–1.50，它是池内最低的。
